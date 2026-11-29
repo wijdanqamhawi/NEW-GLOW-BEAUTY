@@ -11,6 +11,7 @@ import ResetPassword from "./pages/ResetPassword";
 import ProductDetails from "./pages/ProductDetails";
 import Products from "./components/Products";
 import Categories from "./components/Categories";
+import Cart from "./pages/Cart";
 
 const router = createBrowserRouter([
   {
@@ -57,6 +58,10 @@ const router = createBrowserRouter([
       {
         path: "/categories",
         element: <Categories />,
+      },
+      {
+        path: "/cart",
+        element: <Cart />,
       },
     ],
   },

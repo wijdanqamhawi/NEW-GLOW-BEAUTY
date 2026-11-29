@@ -11,3 +11,9 @@ export const addToCart = async (productId) => {
 
   return response.data;
 };
+
+export const getItems = async () => {
+  const response = await authAxiosInstance.get("/Carts");
+
+  return response.data;
+};

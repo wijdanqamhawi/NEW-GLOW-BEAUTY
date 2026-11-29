@@ -1,16 +1,11 @@
-import axiosInstance from "./axiosInstance";
+import authAxiosInstance from "./authAxiosInstance";
 
-export const addToCart = async (productId, token) => {
-  const response = await axiosInstance.post(
+export const addToCart = async (productId) => {
+  const response = await authAxiosInstance.post(
     "/Carts",
     {
       ProductId: productId,
       Count: 1,
-    },
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
     }
   );
 

@@ -2,7 +2,7 @@ import axios from "axios";
 import { useAuthStore } from "../store/useAuthStore";
 
 const authAxiosInstance = axios.create({
-  baseURL: "https://knowledgeshop.runasp.net/api",
+  baseURL: import.meta.env.VITE_BASEURL,
   headers: {
     "Accept-Language": "en",
   },

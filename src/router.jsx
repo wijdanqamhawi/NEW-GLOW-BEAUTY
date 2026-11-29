@@ -1,4 +1,3 @@
-
 import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import AuthLayout from "./layouts/AuthLayout";
@@ -11,6 +10,7 @@ import SendCode from "./pages/SendCode";
 import ResetPassword from "./pages/ResetPassword";
 import ProductDetails from "./pages/ProductDetails";
 import Products from "./components/Products";
+import Categories from "./components/Categories";
 
 const router = createBrowserRouter([
   {
@@ -53,6 +53,10 @@ const router = createBrowserRouter([
       {
         path: "/products/:id",
         element: <ProductDetails />,
+      },
+      {
+        path: "/categories",
+        element: <Categories />,
       },
     ],
   },

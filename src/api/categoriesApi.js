@@ -1,14 +1,7 @@
-import axios from "axios";
+import axiosInstance from "./axiosInstance";
 
 export const getCategories = async () => {
-  const response = await axios.get(
-    "https://knowledgeshop.runasp.net/api/Categories",
-    {
-      headers: {
-        "Accept-Language": "en",
-      },
-    }
-  );
+  const response = await axiosInstance.get("/Categories");
 
   return response.data.response.data;
 };

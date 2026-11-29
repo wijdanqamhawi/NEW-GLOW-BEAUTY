@@ -1,8 +1,8 @@
-import axios from "axios";
+import axiosInstance from "./axiosInstance";
 
 export const addToCart = async (productId, token) => {
-  const response = await axios.post(
-    "https://knowledgeshop.runasp.net/api/Carts",
+  const response = await axiosInstance.post(
+    "/Carts",
     {
       ProductId: productId,
       Count: 1,

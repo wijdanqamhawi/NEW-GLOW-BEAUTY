@@ -8,3 +8,12 @@ export const sendCode = async (data) => {
 
   return response.data;
 };
+
+export const resetPassword = async (data) => {
+  const response = await axiosInstance.patch(
+    "/auth/Account/ResetPassword",
+    data
+  );
+
+  return response.data;
+};

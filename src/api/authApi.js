@@ -29,3 +29,12 @@ export const login = async (data) => {
 
   return response.data;
 };
+
+export const register = async (data) => {
+  const response = await axiosInstance.post(
+    "/auth/Account/Register",
+    data
+  );
+
+  return response.data;
+};

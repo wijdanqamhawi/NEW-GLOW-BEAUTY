@@ -17,3 +17,14 @@ export const getItems = async () => {
 
   return response.data;
 };
+
+export const updateQuantity = async (productId, count) => {
+  const response = await authAxiosInstance.patch(
+    `/Carts/${productId}`,
+    {
+      count: count,
+    }
+  );
+
+  return response.data;
+};

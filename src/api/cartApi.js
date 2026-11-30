@@ -37,3 +37,10 @@ export const removeItem = async (productId) => {
   return response.data;
 };
 
+export const clearCart = async () => {
+  const response = await authAxiosInstance.delete(
+    "/Carts/clear"
+  );
+
+  return response.data;
+};

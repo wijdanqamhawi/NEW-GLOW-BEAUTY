@@ -28,3 +28,12 @@ export const updateQuantity = async (productId, count) => {
 
   return response.data;
 };
+
+export const removeItem = async (productId) => {
+  const response = await authAxiosInstance.delete(
+    `/Carts/${productId}`
+  );
+
+  return response.data;
+};
+

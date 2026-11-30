@@ -1,12 +1,18 @@
 import { Box, Paper, Typography, IconButton } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
+import DeleteIcon from "@mui/icons-material/Delete";
+
 import useUpdateQuantity from "../hooks/useUpdateQuantity";
+import useRemoveItem from "../hooks/useRemoveItem";
 
 export default function CartItem({ item }) {
 
   const { mutate: updateQuantity, isPending } =
     useUpdateQuantity();
+
+  const { mutate: removeItem, isPending: isRemoving } =
+    useRemoveItem();
 
   const handleIncrease = () => {
     updateQuantity({
@@ -22,6 +28,10 @@ export default function CartItem({ item }) {
         count: item.count - 1,
       });
     }
+  };
+
+  const handleRemove = () => {
+    removeItem(item.productId);
   };
 
   return (
@@ -64,7 +74,7 @@ export default function CartItem({ item }) {
         <IconButton
           aria-label="Decrease quantity"
           onClick={handleDecrease}
-          disabled={isPending || item.count <= 1}
+          disabled={isPending || isRemoving || item.count <= 1}
           sx={{ color: "#B85C83" }}
         >
           <RemoveIcon />
@@ -77,7 +87,7 @@ export default function CartItem({ item }) {
         <IconButton
           aria-label="Increase quantity"
           onClick={handleIncrease}
-          disabled={isPending}
+          disabled={isPending || isRemoving}
           sx={{ color: "#B85C83" }}
         >
           <AddIcon />
@@ -92,6 +102,21 @@ export default function CartItem({ item }) {
       >
         Total: ${item.totalPrice}
       </Typography>
+
+      <IconButton
+        aria-label="Remove item"
+        onClick={handleRemove}
+        disabled={isRemoving || isPending}
+        sx={{
+          color: "#B85C83",
+          "&:hover": {
+            backgroundColor: "#FCE4EC",
+          },
+        }}
+      >
+        <DeleteIcon />
+      </IconButton>
+
     </Paper>
   );
 }

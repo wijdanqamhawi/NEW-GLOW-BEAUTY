@@ -37,45 +37,32 @@ export default function RegisterUI({
     mb: 1.3,
 
     "& .MuiOutlinedInput-root": {
-      color: "#F7EAF1",
+      color: "text.primary",
       backgroundColor: "transparent",
-      borderRadius: "9px",
       fontSize: 12,
-
-      "& fieldset": {
-        borderColor: "#75616F",
-      },
-
-      "&:hover fieldset": {
-        borderColor: "#C993B0",
-      },
-
-      "&.Mui-focused fieldset": {
-        borderColor: "#E7AFCB",
-      },
     },
 
     "& .MuiInputLabel-root": {
-      color: "#E6D2DE",
       fontSize: 12,
     },
 
-    "& .MuiInputLabel-root.Mui-focused": {
-      color: "#F0BDD5",
-    },
-
-    "& .MuiInputBase-input::placeholder": {
-      color: "#B9A5B1",
-      opacity: 1,
-    },
-
     "& .MuiFormHelperText-root": {
-      color: "#FF9AAB",
       fontSize: 11,
     },
   };
 
-  const inputIconColor = "#C6A9BA";
+  const inputIconColor = "text.secondary";
+
+  const socialButtonStyle = {
+    color: "text.primary",
+    borderColor: "divider",
+    fontSize: 11,
+
+    "&:hover": {
+      borderColor: "primary.main",
+      backgroundColor: "action.hover",
+    },
+  };
 
   return (
     <Box
@@ -84,7 +71,7 @@ export default function RegisterUI({
         minHeight: "100vh",
         marginLeft: "calc(50% - 50vw)",
         display: "flex",
-        backgroundColor: "#241A23",
+        backgroundColor: "background.default",
         overflowX: "hidden",
       }}
     >
@@ -109,8 +96,14 @@ export default function RegisterUI({
         sx={{
           width: { xs: "100%", md: "calc(62% - 30px)" },
           minHeight: "100vh",
-          background:
-            "linear-gradient(135deg, #241A23 0%, #2C202B 100%)",
+
+          background: (theme) =>
+            `linear-gradient(
+              135deg,
+              ${theme.palette.background.default} 0%,
+              ${theme.palette.background.paper} 100%
+            )`,
+
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -126,10 +119,11 @@ export default function RegisterUI({
               width: "100%",
               maxWidth: 430,
               mx: "auto",
-              backgroundColor: "#322630",
-              border: "1px solid #50404E",
+              backgroundColor: "background.paper",
+              border: 1,
+              borderColor: "divider",
               borderRadius: "22px",
-              boxShadow: "0 16px 45px rgba(0,0,0,0.18)",
+              boxShadow: 3,
               p: { xs: 2.5, sm: 3 },
               boxSizing: "border-box",
             }}
@@ -148,7 +142,7 @@ export default function RegisterUI({
                   width: 30,
                   height: 30,
                   borderRadius: "50%",
-                  backgroundColor: "#8E4D70",
+                  backgroundColor: "primary.main",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -156,7 +150,7 @@ export default function RegisterUI({
               >
                 <SpaOutlined
                   sx={{
-                    color: "#F9D7E7",
+                    color: "primary.contrastText",
                     fontSize: 18,
                   }}
                 />
@@ -164,7 +158,7 @@ export default function RegisterUI({
 
               <Typography
                 sx={{
-                  color: "#FFFFFF",
+                  color: "text.primary",
                   fontSize: 14,
                   fontWeight: 700,
                 }}
@@ -178,7 +172,7 @@ export default function RegisterUI({
               component="h1"
               sx={{
                 textAlign: "center",
-                color: "#FFFFFF",
+                color: "text.primary",
                 fontSize: 23,
                 fontWeight: 700,
                 mb: 0.5,
@@ -190,7 +184,7 @@ export default function RegisterUI({
             <Typography
               sx={{
                 textAlign: "center",
-                color: "#C4B0BE",
+                color: "text.secondary",
                 fontSize: 11,
                 mb: 2,
               }}
@@ -341,20 +335,17 @@ export default function RegisterUI({
                 control={
                   <Checkbox
                     size="small"
+                    color="primary"
                     sx={{
-                      color: "#E8A9C9",
                       p: 0.5,
                       mr: 1,
-                      "&.Mui-checked": {
-                        color: "#E8A9C9",
-                      },
                     }}
                   />
                 }
                 label={
                   <Typography
                     sx={{
-                      color: "#CDB8C5",
+                      color: "text.secondary",
                       fontSize: "11px",
                       lineHeight: 1.6,
                       textAlign: "left",
@@ -381,20 +372,14 @@ export default function RegisterUI({
               <Button
                 type="submit"
                 variant="contained"
+                color="primary"
                 fullWidth
                 disabled={isSubmitting}
                 startIcon={<FavoriteBorderOutlined />}
                 sx={{
                   py: 1.2,
-                  borderRadius: "30px",
-                  backgroundColor: "#EAB0CE",
-                  color: "#35212F",
                   fontSize: 12,
                   fontWeight: 700,
-                  textTransform: "none",
-                  "&:hover": {
-                    backgroundColor: "#F3C4DD",
-                  },
                 }}
               >
                 {isSubmitting
@@ -405,10 +390,10 @@ export default function RegisterUI({
               <Divider
                 sx={{
                   my: 2.2,
-                  color: "#C8AFBE",
+                  color: "text.secondary",
                   fontSize: 10,
                   "&::before, &::after": {
-                    borderColor: "#665361",
+                    borderColor: "divider",
                   },
                 }}
               >
@@ -424,13 +409,7 @@ export default function RegisterUI({
                 <Button
                   variant="outlined"
                   fullWidth
-                  sx={{
-                    color: "#FFFFFF",
-                    borderColor: "#8A6A7F",
-                    borderRadius: "30px",
-                    fontSize: 11,
-                    textTransform: "none",
-                  }}
+                  sx={socialButtonStyle}
                 >
                   <Google
                     sx={{
@@ -445,13 +424,7 @@ export default function RegisterUI({
                 <Button
                   variant="outlined"
                   fullWidth
-                  sx={{
-                    color: "#FFFFFF",
-                    borderColor: "#8A6A7F",
-                    borderRadius: "30px",
-                    fontSize: 11,
-                    textTransform: "none",
-                  }}
+                  sx={socialButtonStyle}
                 >
                   <Apple
                     sx={{
@@ -467,21 +440,26 @@ export default function RegisterUI({
                 sx={{
                   textAlign: "center",
                   mt: 2.5,
-                  color: "#C9B3C1",
+                  color: "text.secondary",
                   fontSize: 11,
                 }}
               >
                 Already have an account?{" "}
-                <Link
+
+                <Box
+                  component={Link}
                   to="/login"
-                  style={{
-                    color: "#E9A9CA",
+                  sx={{
+                    color: "primary.main",
                     fontWeight: 700,
                     textDecoration: "none",
+                    "&:hover": {
+                      color: "primary.dark",
+                    },
                   }}
                 >
                   Login here
-                </Link>
+                </Box>
               </Typography>
             </Box>
           </Box>

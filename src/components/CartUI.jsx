@@ -18,7 +18,6 @@ export default function CartUI({
   isError,
   error,
 }) {
-
   const { mutate: clearCart, isPending: isClearing } =
     useClearCart();
 
@@ -32,7 +31,7 @@ export default function CartUI({
         sx={{
           textAlign: "center",
           py: 10,
-          backgroundColor: "#FFF7FA",
+          backgroundColor: "background.default",
         }}
       >
         <Typography variant="h5" sx={{ mb: 3 }}>
@@ -43,14 +42,8 @@ export default function CartUI({
           component={Link}
           to="/login"
           variant="contained"
-          sx={{
-            backgroundColor: "#B85C83",
-            borderRadius: "30px",
-            px: 5,
-            "&:hover": {
-              backgroundColor: "#9D456B",
-            },
-          }}
+          color="primary"
+          sx={{ px: 5 }}
         >
           Login
         </Button>
@@ -76,7 +69,7 @@ export default function CartUI({
         sx={{
           textAlign: "center",
           py: 10,
-          backgroundColor: "#FFF7FA",
+          backgroundColor: "background.default",
         }}
       >
         <Typography variant="h5" sx={{ mb: 3 }}>
@@ -87,14 +80,8 @@ export default function CartUI({
           component={Link}
           to="/products"
           variant="contained"
-          sx={{
-            backgroundColor: "#B85C83",
-            borderRadius: "30px",
-            px: 5,
-            "&:hover": {
-              backgroundColor: "#9D456B",
-            },
-          }}
+          color="primary"
+          sx={{ px: 5 }}
         >
           Shop Now
         </Button>
@@ -113,11 +100,10 @@ export default function CartUI({
         gap: 4,
         p: 4,
         minHeight: "60vh",
-        backgroundColor: "#FFF7FA",
+        backgroundColor: "background.default",
       }}
     >
       <Box>
-
         <Box
           sx={{
             display: "flex",
@@ -128,22 +114,20 @@ export default function CartUI({
         >
           <Typography
             variant="h4"
-            sx={{ color: "#30212A" }}
+            color="text.primary"
           >
             Shopping Cart
           </Typography>
 
           <Button
             variant="outlined"
+            color="primary"
             onClick={handleClearCart}
             disabled={isClearing}
             sx={{
-              color: "#B85C83",
-              borderColor: "#B85C83",
-              borderRadius: "30px",
               "&:hover": {
-                borderColor: "#9D456B",
-                backgroundColor: "#FCE4EC",
+                borderColor: "primary.dark",
+                backgroundColor: "action.hover",
               },
             }}
           >
@@ -160,7 +144,6 @@ export default function CartUI({
       </Box>
 
       <CartSummary cartTotal={data?.cartTotal ?? 0} />
-
     </Box>
   );
 }

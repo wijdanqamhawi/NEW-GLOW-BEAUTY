@@ -1,4 +1,3 @@
-
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
@@ -24,21 +23,26 @@ export default function Products() {
   }
 
   return (
-    <Box sx={{ p: 4 }}>
+    <Box
+      sx={{
+        p: 4,
+        backgroundColor: "background.default",
+      }}
+    >
       <Typography
         variant="h4"
-        sx={{
-          mb: 3,
-          color: "#B85C83",
-          fontWeight: 600,
-        }}
+        color="primary.main"
+        sx={{ mb: 3 }}
       >
         Our Products
       </Typography>
 
       <Grid container spacing={3}>
         {data.map((product) => (
-          <Grid key={product.id} size={{ xs: 12, sm: 6, md: 3 }}>
+          <Grid
+            key={product.id}
+            size={{ xs: 12, sm: 6, md: 3 }}
+          >
             <ProductCard product={product} />
           </Grid>
         ))}

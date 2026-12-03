@@ -1,4 +1,3 @@
-
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import IconButton from "@mui/material/IconButton";
@@ -13,12 +12,20 @@ import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 export default function Footer() {
   const linkStyle = {
     display: "block",
-    color: "#8C6D7C",
+    color: "text.secondary",
     fontSize: 12,
     textDecoration: "none",
     mb: 0.8,
     "&:hover": {
-      color: "#B85C83",
+      color: "primary.main",
+    },
+  };
+
+  const socialIconStyle = {
+    backgroundColor: "action.hover",
+    color: "primary.main",
+    "&:hover": {
+      backgroundColor: "action.selected",
     },
   };
 
@@ -26,11 +33,12 @@ export default function Footer() {
     <Box
       component="footer"
       sx={{
-        backgroundColor: "#FFF0F5",
+        backgroundColor: "background.default",
         px: { xs: 3, md: 7 },
         pt: 5,
         pb: 4,
-        borderTop: "1px solid #F3DFE7",
+        borderTop: 1,
+        borderColor: "divider",
       }}
     >
       <Box
@@ -46,7 +54,6 @@ export default function Footer() {
           mx: "auto",
         }}
       >
-    
         <Box>
           <Box
             sx={{
@@ -72,7 +79,7 @@ export default function Footer() {
                 fontFamily: "Georgia, serif",
                 fontSize: 18,
                 fontWeight: 600,
-                color: "#33232B",
+                color: "text.primary",
               }}
             >
               Glow & Beauty
@@ -81,7 +88,7 @@ export default function Footer() {
 
           <Typography
             sx={{
-              color: "#927684",
+              color: "text.secondary",
               fontSize: 12,
               lineHeight: 1.9,
               maxWidth: 260,
@@ -93,18 +100,11 @@ export default function Footer() {
             natural radiance.
           </Typography>
 
-        
           <Box sx={{ display: "flex", gap: 1 }}>
             <IconButton
               aria-label="Instagram"
               size="small"
-              sx={{
-                backgroundColor: "#FCE3EC",
-                color: "#B85C83",
-                "&:hover": {
-                  backgroundColor: "#F4C9D9",
-                },
-              }}
+              sx={socialIconStyle}
             >
               <InstagramIcon sx={{ fontSize: 17 }} />
             </IconButton>
@@ -112,13 +112,7 @@ export default function Footer() {
             <IconButton
               aria-label="Pinterest"
               size="small"
-              sx={{
-                backgroundColor: "#FCE3EC",
-                color: "#B85C83",
-                "&:hover": {
-                  backgroundColor: "#F4C9D9",
-                },
-              }}
+              sx={socialIconStyle}
             >
               <PinterestIcon sx={{ fontSize: 17 }} />
             </IconButton>
@@ -126,24 +120,17 @@ export default function Footer() {
             <IconButton
               aria-label="Email"
               size="small"
-              sx={{
-                backgroundColor: "#FCE3EC",
-                color: "#B85C83",
-                "&:hover": {
-                  backgroundColor: "#F4C9D9",
-                },
-              }}
+              sx={socialIconStyle}
             >
               <EmailOutlinedIcon sx={{ fontSize: 17 }} />
             </IconButton>
           </Box>
         </Box>
 
-     
         <Box>
           <Typography
             sx={{
-              color: "#33232B",
+              color: "text.primary",
               fontWeight: 600,
               fontSize: 13,
               mb: 2,
@@ -169,11 +156,10 @@ export default function Footer() {
           </Link>
         </Box>
 
-      
         <Box>
           <Typography
             sx={{
-              color: "#33232B",
+              color: "text.primary",
               fontWeight: 600,
               fontSize: 13,
               mb: 2,
@@ -223,11 +209,10 @@ export default function Footer() {
           </Link>
         </Box>
 
-       
         <Box>
           <Typography
             sx={{
-              color: "#33232B",
+              color: "text.primary",
               fontWeight: 600,
               fontSize: 13,
               mb: 2,

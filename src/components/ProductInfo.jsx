@@ -1,74 +1,68 @@
-
 import {
   Typography,
   Rating,
   Button,
 } from "@mui/material";
 
+import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
 import useAddToCart from "../hooks/useAddToCart";
-import { toast,Slide } from "react-toastify";
+import { toast, Slide } from "react-toastify";
 
 export default function ProductInfo({ product }) {
   const token = useAuthStore((state) => state.token);
 
   const navigate = useNavigate();
+  const theme = useTheme();
 
   const {
     mutate: addToCart,
     isPending: addToCartPending,
   } = useAddToCart();
 
- const handleAddToCart = () => {
-  if (!token) {
-  toast.error("Please login first!", {
-    position: "top-right",
-    autoClose: 5000,
-    theme: "dark",
-    transition: Slide,
-  });
-
-  navigate("/login");
-  return;
-}
-  addToCart(product.id, {
-   onSuccess: () => {
-  toast.success("Product added to cart successfully!", {
+  const toastOptions = {
     position: "top-right",
     autoClose: 5000,
     hideProgressBar: false,
     closeOnClick: false,
     pauseOnHover: true,
     draggable: true,
-    progress: undefined,
-    theme: "dark",
+    theme: theme.palette.mode,
     transition: Slide,
-  });
-},
+  };
 
-    onError: () => {
-      toast.error("Failed to add product!", {
-        position: "top-right",
-        autoClose: 5000,
-        hideProgressBar: false,
-        closeOnClick: false,
-        pauseOnHover: true,
-        draggable: true,
-        progress: undefined,
-        theme: "dark",
-        transition: Slide,
-      });
-    },
-  });
-};
+  const handleAddToCart = () => {
+    if (!token) {
+      toast.error("Please login first!", toastOptions);
+
+      navigate("/login");
+      return;
+    }
+
+    addToCart(product.id, {
+      onSuccess: () => {
+        toast.success(
+          "Product added to cart successfully!",
+          toastOptions
+        );
+      },
+
+      onError: () => {
+        toast.error(
+          "Failed to add product!",
+          toastOptions
+        );
+      },
+    });
+  };
 
   return (
     <>
       <Typography
         variant="h4"
+        color="text.primary"
         sx={{
-          color: "#33232B",
           fontWeight: 700,
           mb: 2,
         }}
@@ -84,8 +78,8 @@ export default function ProductInfo({ product }) {
 
       <Typography
         variant="h5"
+        color="primary.main"
         sx={{
-          color: "#B85C83",
           fontWeight: 700,
           mb: 3,
         }}
@@ -94,8 +88,8 @@ export default function ProductInfo({ product }) {
       </Typography>
 
       <Typography
+        color="text.secondary"
         sx={{
-          color: "#8C6D7C",
           lineHeight: 1.9,
           mb: 3,
         }}
@@ -105,17 +99,12 @@ export default function ProductInfo({ product }) {
 
       <Button
         variant="contained"
+        color="primary"
         onClick={handleAddToCart}
         disabled={addToCartPending}
         sx={{
-          backgroundColor: "#B85C83",
-          borderRadius: "30px",
           px: 5,
           py: 1.5,
-          textTransform: "none",
-          "&:hover": {
-            backgroundColor: "#9D456B",
-          },
         }}
       >
         {addToCartPending ? "Adding..." : "Add to Cart"}

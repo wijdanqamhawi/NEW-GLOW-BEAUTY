@@ -1,4 +1,3 @@
-
 import { Box, Typography } from "@mui/material";
 import ReviewItem from "./ReviewItem";
 
@@ -7,9 +6,9 @@ export default function ProductReviews({ reviews }) {
     <Box sx={{ mt: 6 }}>
       <Typography
         variant="h5"
+        color="text.primary"
         sx={{
           mb: 3,
-          color: "#33232B",
           fontWeight: 700,
         }}
       >
@@ -24,7 +23,7 @@ export default function ProductReviews({ reviews }) {
           />
         ))
       ) : (
-        <Typography sx={{ color: "#8C6D7C" }}>
+        <Typography color="text.secondary">
           No reviews yet.
         </Typography>
       )}

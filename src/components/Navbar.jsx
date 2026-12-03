@@ -1,4 +1,3 @@
-
 import { useAuthStore } from "../store/useAuthStore";
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -11,7 +10,7 @@ export default function Navbar() {
   const navigate = useNavigate();
 
   const token = useAuthStore((state) => state.token);
-const logout = useAuthStore((state) => state.logout);
+  const logout = useAuthStore((state) => state.logout);
 
   const Logout = () => {
     logout();
@@ -22,10 +21,11 @@ const logout = useAuthStore((state) => state.logout);
     <AppBar
       position="static"
       sx={{
-        backgroundColor: "#FFFFFF",
-        color: "#33232B",
+        backgroundColor: "background.paper",
+        color: "text.primary",
         boxShadow: "none",
-        borderBottom: "1px solid #F4E8ED",
+        borderBottom: 1,
+        borderColor: "divider",
       }}
     >
       <Toolbar>
@@ -35,7 +35,7 @@ const logout = useAuthStore((state) => state.logout);
           to="/home"
           sx={{
             textDecoration: "none",
-            color: "#B85C83",
+            color: "primary.main",
             fontWeight: 700,
           }}
         >

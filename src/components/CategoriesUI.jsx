@@ -4,7 +4,13 @@ import CategoryItem from "./CategoryItem";
 
 export default function CategoriesUI({ categories }) {
   return (
-    <Box sx={{ p: 4 }}>
+    <Box
+      sx={{
+        p: 4,
+        backgroundColor: "background.default",
+        color: "text.primary",
+      }}
+    >
       <Typography variant="h4" sx={{ mb: 3 }}>
         Categories
       </Typography>

@@ -11,16 +11,17 @@ export default function CartSummary({ cartTotal }) {
     <Paper
       elevation={2}
       sx={{
-        backgroundColor: "white",
-        borderRadius: "18px",
-        border: "1px solid #F0DCE5",
+        backgroundColor: "background.paper",
+        border: 1,
+        borderColor: "divider",
         p: 3,
         alignSelf: "start",
       }}
     >
       <Typography
         variant="h5"
-        sx={{ mb: 2, color: "#30212A" }}
+        color="text.primary"
+        sx={{ mb: 2 }}
       >
         Order Summary
       </Typography>
@@ -41,7 +42,7 @@ export default function CartSummary({ cartTotal }) {
         <Typography
           variant="h6"
           sx={{
-            color: "#B85C83",
+            color: "primary.main",
             fontWeight: 700,
           }}
         >
@@ -52,14 +53,8 @@ export default function CartSummary({ cartTotal }) {
       <Button
         fullWidth
         variant="contained"
-        sx={{
-          backgroundColor: "#B85C83",
-          borderRadius: "30px",
-          py: 1.5,
-          "&:hover": {
-            backgroundColor: "#9D456B",
-          },
-        }}
+        color="primary"
+        sx={{ py: 1.5 }}
       >
         Checkout
       </Button>

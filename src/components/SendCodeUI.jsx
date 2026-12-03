@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 import {
@@ -33,7 +32,7 @@ export default function SendCodeUI({
         width: "100vw",
         marginLeft: "calc(50% - 50vw)",
         display: "flex",
-        backgroundColor: "#FFF7FA",
+        backgroundColor: "background.default",
         overflowX: "hidden",
       }}
     >
@@ -68,8 +67,8 @@ export default function SendCodeUI({
         <Container maxWidth="sm">
           <Box
             sx={{
-              backgroundColor: "#FFFFFF",
-              boxShadow: "0 18px 55px rgba(184,92,131,0.08)",
+              backgroundColor: "background.paper",
+              boxShadow: 3,
               borderRadius: "28px",
               p: { xs: 3, sm: 4 },
               maxWidth: "500px",
@@ -80,14 +79,14 @@ export default function SendCodeUI({
               <SpaOutlined
                 sx={{
                   fontSize: 28,
-                  color: "#B85C83",
+                  color: "primary.main",
                 }}
               />
 
               <Typography
                 sx={{
                   fontSize: 11,
-                  color: "#9B5874",
+                  color: "primary.dark",
                   fontWeight: 700,
                 }}
               >
@@ -101,7 +100,7 @@ export default function SendCodeUI({
               sx={{
                 textAlign: "center",
                 fontWeight: 700,
-                color: "#30212A",
+                color: "text.primary",
                 fontSize: 30,
                 mb: 1,
               }}
@@ -112,7 +111,7 @@ export default function SendCodeUI({
             <Typography
               sx={{
                 textAlign: "center",
-                color: "#957987",
+                color: "text.secondary",
                 fontSize: 13,
                 mb: 3,
               }}
@@ -148,7 +147,7 @@ export default function SendCodeUI({
                       <InputAdornment position="start">
                         <EmailOutlined
                           sx={{
-                            color: "#927684",
+                            color: "text.secondary",
                             fontSize: 19,
                           }}
                         />
@@ -156,29 +155,18 @@ export default function SendCodeUI({
                     ),
                   },
                 }}
-                sx={{
-                  "& .MuiOutlinedInput-root": {
-                    borderRadius: "9px",
-                  },
-                }}
               />
 
               <Button
                 type="submit"
                 variant="contained"
+                color="primary"
                 fullWidth
                 disabled={isSubmitting}
                 startIcon={<MarkEmailReadOutlined />}
                 sx={{
                   mt: 2,
                   py: 1.3,
-                  backgroundColor: "#B85C83",
-                  borderRadius: "30px",
-                  textTransform: "none",
-                  fontWeight: 600,
-                  "&:hover": {
-                    backgroundColor: "#9D456B",
-                  },
                 }}
               >
                 {isSubmitting ? "Sending..." : "Send Code"}
@@ -187,13 +175,10 @@ export default function SendCodeUI({
               <Button
                 component={Link}
                 to="/login"
+                color="primary"
                 fullWidth
                 startIcon={<ArrowBackOutlined />}
-                sx={{
-                  mt: 2,
-                  color: "#B85C83",
-                  textTransform: "none",
-                }}
+                sx={{ mt: 2 }}
               >
                 Back to Login
               </Button>

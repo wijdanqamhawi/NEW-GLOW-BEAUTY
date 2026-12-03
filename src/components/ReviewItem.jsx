@@ -1,4 +1,3 @@
-
 import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
@@ -10,24 +9,23 @@ export default function ReviewItem({ review }) {
       sx={{
         p: 3,
         mb: 2,
-        borderRadius: "15px",
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "background.paper",
       }}
     >
       <Box sx={{ mb: 1 }}>
         <Typography
+          color="text.primary"
           sx={{
             fontWeight: 600,
-            color: "#33232B",
           }}
         >
           {review.userName}
         </Typography>
 
         <Typography
+          color="text.secondary"
           sx={{
             fontSize: 12,
-            color: "#8C6D7C",
           }}
         >
           {review.createdAt
@@ -42,7 +40,7 @@ export default function ReviewItem({ review }) {
         sx={{ mb: 1 }}
       />
 
-      <Typography sx={{ color: "#8C6D7C" }}>
+      <Typography color="text.secondary">
         {review.comment}
       </Typography>
     </Paper>

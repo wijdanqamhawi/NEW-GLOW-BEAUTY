@@ -39,7 +39,7 @@ export default function LoginUI({
         marginLeft: "calc(50% - 50vw)",
         display: "flex",
         alignItems: "stretch",
-        backgroundColor: "#FFF7FA",
+        backgroundColor: "background.default",
         overflowX: "hidden",
         boxSizing: "border-box",
       }}
@@ -80,7 +80,7 @@ export default function LoginUI({
             top: 30,
             right: 35,
             fontSize: 19,
-            color: "#795B69",
+            color: "text.secondary",
           }}
         />
 
@@ -93,8 +93,8 @@ export default function LoginUI({
         >
           <Box
             sx={{
-              backgroundColor: "white",
-              boxShadow: "0 18px 55px rgba(184, 92, 131, 0.08)",
+              backgroundColor: "background.paper",
+              boxShadow: 3,
               p: { xs: 3, sm: 4 },
               borderRadius: "28px",
               width: "100%",
@@ -109,20 +109,23 @@ export default function LoginUI({
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 1,
-                  backgroundColor: "#FCE9F0",
+                  backgroundColor: "action.hover",
                   borderRadius: "30px",
                   px: 2,
                   py: 0.8,
                 }}
               >
                 <SpaOutlined
-                  sx={{ color: "#B85C83", fontSize: 18 }}
+                  sx={{
+                    color: "primary.main",
+                    fontSize: 18,
+                  }}
                 />
 
                 <Typography
                   sx={{
                     fontSize: 10,
-                    color: "#9B5874",
+                    color: "primary.dark",
                     fontWeight: 700,
                     letterSpacing: 0.7,
                   }}
@@ -139,7 +142,7 @@ export default function LoginUI({
                 textAlign: "center",
                 mb: 1,
                 fontWeight: 700,
-                color: "#30212A",
+                color: "text.primary",
                 fontSize: { xs: 29, sm: 34 },
               }}
             >
@@ -149,7 +152,7 @@ export default function LoginUI({
             <Typography
               sx={{
                 textAlign: "center",
-                color: "#957987",
+                color: "text.secondary",
                 fontSize: 12,
                 mb: 3,
               }}
@@ -169,10 +172,7 @@ export default function LoginUI({
               </Alert>
             )}
 
-            <Box
-              component="form"
-              onSubmit={onSubmit}
-            >
+            <Box component="form" onSubmit={onSubmit}>
               <TextField
                 label="EMAIL ADDRESS"
                 placeholder="Enter your email address"
@@ -189,7 +189,7 @@ export default function LoginUI({
                         <EmailOutlined
                           sx={{
                             fontSize: 19,
-                            color: "#927684",
+                            color: "text.secondary",
                           }}
                         />
                       </InputAdornment>
@@ -223,7 +223,7 @@ export default function LoginUI({
                         <LockOutlined
                           sx={{
                             fontSize: 19,
-                            color: "#927684",
+                            color: "text.secondary",
                           }}
                         />
                       </InputAdornment>
@@ -253,12 +253,10 @@ export default function LoginUI({
                   control={
                     <Checkbox
                       size="small"
+                      color="primary"
                       {...register("rememberMe")}
                       sx={{
-                        color: "#B85C83",
-                        "&.Mui-checked": {
-                          color: "#B85C83",
-                        },
+                        color: "primary.main",
                       }}
                     />
                   }
@@ -272,8 +270,8 @@ export default function LoginUI({
                 <Button
                   component={Link}
                   to="/send-code"
+                  color="primary"
                   sx={{
-                    color: "#B85C83",
                     fontSize: 11,
                     textTransform: "none",
                     minWidth: 0,
@@ -286,19 +284,16 @@ export default function LoginUI({
               <Button
                 type="submit"
                 variant="contained"
+                color="primary"
                 fullWidth
                 disabled={isSubmitting}
                 startIcon={<LoginOutlined />}
                 sx={{
                   mt: 1,
                   py: 1.3,
-                  backgroundColor: "#B85C83",
                   borderRadius: "30px",
                   textTransform: "none",
                   fontWeight: 600,
-                  "&:hover": {
-                    backgroundColor: "#9D456B",
-                  },
                 }}
               >
                 {isSubmitting
@@ -309,7 +304,7 @@ export default function LoginUI({
               <Divider
                 sx={{
                   my: 3,
-                  color: "#9B8791",
+                  color: "text.secondary",
                   fontSize: 11,
                 }}
               >
@@ -330,8 +325,8 @@ export default function LoginUI({
                   }
                   sx={{
                     borderRadius: "30px",
-                    borderColor: "#EBDCE3",
-                    color: "#51434A",
+                    borderColor: "divider",
+                    color: "text.primary",
                     textTransform: "none",
                     fontSize: 12,
                   }}
@@ -352,8 +347,8 @@ export default function LoginUI({
                   }
                   sx={{
                     borderRadius: "30px",
-                    borderColor: "#EBDCE3",
-                    color: "#51434A",
+                    borderColor: "divider",
+                    color: "text.primary",
                     textTransform: "none",
                     fontSize: 12,
                   }}
@@ -367,20 +362,22 @@ export default function LoginUI({
                   textAlign: "center",
                   mt: 3,
                   fontSize: 12,
-                  color: "#927684",
+                  color: "text.secondary",
                 }}
               >
                 Don't have an account yet?{" "}
-                <Link
+
+                <Box
+                  component={Link}
                   to="/register"
-                  style={{
-                    color: "#B85C83",
+                  sx={{
+                    color: "primary.main",
                     textDecoration: "none",
                     fontWeight: 600,
                   }}
                 >
                   Create Account
-                </Link>
+                </Box>
               </Typography>
             </Box>
           </Box>

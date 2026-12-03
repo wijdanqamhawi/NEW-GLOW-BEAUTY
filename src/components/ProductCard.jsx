@@ -1,4 +1,3 @@
-
 import Card from "@mui/material/Card";
 import CardActionArea from "@mui/material/CardActionArea";
 import CardMedia from "@mui/material/CardMedia";
@@ -11,8 +10,7 @@ export default function ProductCard({ product }) {
   return (
     <Card
       sx={{
-        borderRadius: "15px",
-        backgroundColor: "#FFF7FA",
+        backgroundColor: "background.default",
         height: "100%",
       }}
     >
@@ -31,7 +29,10 @@ export default function ProductCard({ product }) {
         />
 
         <CardContent>
-          <Typography variant="h6">
+          <Typography
+            variant="h6"
+            color="text.primary"
+          >
             {product.name}
           </Typography>
 
@@ -43,7 +44,7 @@ export default function ProductCard({ product }) {
           <Typography
             variant="h6"
             sx={{
-              color: "#B85C83",
+              color: "primary.main",
               mt: 1,
             }}
           >

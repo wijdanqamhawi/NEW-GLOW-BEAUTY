@@ -38,9 +38,9 @@ export default function CartItem({ item }) {
     <Paper
       elevation={2}
       sx={{
-        backgroundColor: "white",
-        borderRadius: "18px",
-        border: "1px solid #F0DCE5",
+        backgroundColor: "background.paper",
+        border: 1,
+        borderColor: "divider",
         p: 3,
         mb: 2,
         display: "flex",
@@ -51,15 +51,13 @@ export default function CartItem({ item }) {
       <Box>
         <Typography
           variant="h6"
-          sx={{
-            color: "#30212A",
-            fontWeight: 600,
-          }}
+          color="text.primary"
+          sx={{ fontWeight: 600 }}
         >
           {item.productName}
         </Typography>
 
-        <Typography>
+        <Typography color="text.secondary">
           ${item.price} each
         </Typography>
       </Box>
@@ -73,22 +71,22 @@ export default function CartItem({ item }) {
       >
         <IconButton
           aria-label="Decrease quantity"
+          color="primary"
           onClick={handleDecrease}
           disabled={isPending || isRemoving || item.count <= 1}
-          sx={{ color: "#B85C83" }}
         >
           <RemoveIcon />
         </IconButton>
 
-        <Typography>
+        <Typography color="text.primary">
           {item.count}
         </Typography>
 
         <IconButton
           aria-label="Increase quantity"
+          color="primary"
           onClick={handleIncrease}
           disabled={isPending || isRemoving}
-          sx={{ color: "#B85C83" }}
         >
           <AddIcon />
         </IconButton>
@@ -96,7 +94,7 @@ export default function CartItem({ item }) {
 
       <Typography
         sx={{
-          color: "#B85C83",
+          color: "primary.main",
           fontWeight: 700,
         }}
       >
@@ -105,12 +103,12 @@ export default function CartItem({ item }) {
 
       <IconButton
         aria-label="Remove item"
+        color="primary"
         onClick={handleRemove}
         disabled={isRemoving || isPending}
         sx={{
-          color: "#B85C83",
           "&:hover": {
-            backgroundColor: "#FCE4EC",
+            backgroundColor: "action.hover",
           },
         }}
       >

@@ -1,11 +1,10 @@
-
 import { Box, CardMedia } from "@mui/material";
 
 export default function ProductImage({ product }) {
   return (
     <Box
       sx={{
-        backgroundColor: "#FFFFFF",
+        backgroundColor: "background.paper",
         borderRadius: "20px",
         p: 3,
       }}

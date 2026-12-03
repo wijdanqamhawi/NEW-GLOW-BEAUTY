@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 
 import {
@@ -29,8 +28,7 @@ export default function ResetPasswordUI({
   const fieldStyle = {
     mb: 2,
     "& .MuiOutlinedInput-root": {
-      borderRadius: "12px",
-      backgroundColor: "#FFFFFF",
+      backgroundColor: "background.paper",
     },
   };
 
@@ -41,14 +39,14 @@ export default function ResetPasswordUI({
         width: "100vw",
         marginLeft: "calc(50% - 50vw)",
         display: "flex",
-        backgroundColor: "#F9F4F6",
+        backgroundColor: "background.default",
       }}
     >
       <Box
         sx={{
           width: "42%",
           display: { xs: "none", md: "block" },
-          backgroundColor: "#D8C3CA",
+          backgroundColor: "action.selected",
           backgroundImage: 'url("/images/login-beauty.png")',
           backgroundSize: "auto 85%",
           backgroundPosition: "center bottom",
@@ -71,10 +69,10 @@ export default function ResetPasswordUI({
         <Container maxWidth="xs">
           <Box
             sx={{
-              backgroundColor: "#FFFFFF",
+              backgroundColor: "background.paper",
               p: 4,
               borderRadius: "20px",
-              boxShadow: "0 10px 35px rgba(0,0,0,0.07)",
+              boxShadow: 3,
             }}
           >
             <Box
@@ -86,9 +84,12 @@ export default function ResetPasswordUI({
                 mb: 2,
               }}
             >
-              <SpaOutlined sx={{ color: "#9E6484" }} />
+              <SpaOutlined color="primary" />
 
-              <Typography fontWeight={700} color="#69465A">
+              <Typography
+                fontWeight={700}
+                color="text.primary"
+              >
                 Glow & Beauty
               </Typography>
             </Box>
@@ -97,14 +98,16 @@ export default function ResetPasswordUI({
               variant="h5"
               fontWeight={700}
               textAlign="center"
-              sx={{ mb: 1, color: "#392B35" }}
+              color="text.primary"
+              sx={{ mb: 1 }}
             >
               Reset Password
             </Typography>
 
             <Typography
               textAlign="center"
-              sx={{ mb: 3, color: "#887680", fontSize: 13 }}
+              color="text.secondary"
+              sx={{ mb: 3, fontSize: 13 }}
             >
               Enter your email, verification code,
               and new password.
@@ -135,7 +138,7 @@ export default function ResetPasswordUI({
                   input: {
                     startAdornment: (
                       <InputAdornment position="start">
-                        <EmailOutlined sx={{ color: "#A87992" }} />
+                        <EmailOutlined color="primary" />
                       </InputAdornment>
                     ),
                   },
@@ -155,7 +158,7 @@ export default function ResetPasswordUI({
                   input: {
                     startAdornment: (
                       <InputAdornment position="start">
-                        <PinOutlined sx={{ color: "#A87992" }} />
+                        <PinOutlined color="primary" />
                       </InputAdornment>
                     ),
                   },
@@ -176,7 +179,7 @@ export default function ResetPasswordUI({
                   input: {
                     startAdornment: (
                       <InputAdornment position="start">
-                        <LockOutlined sx={{ color: "#A87992" }} />
+                        <LockOutlined color="primary" />
                       </InputAdornment>
                     ),
                   },
@@ -187,18 +190,12 @@ export default function ResetPasswordUI({
               <Button
                 type="submit"
                 variant="contained"
+                color="primary"
                 fullWidth
                 disabled={isSubmitting}
                 sx={{
                   mt: 1,
                   py: 1.2,
-                  borderRadius: "25px",
-                  backgroundColor: "#A87992",
-                  textTransform: "none",
-                  fontWeight: 700,
-                  "&:hover": {
-                    backgroundColor: "#8F607B",
-                  },
                 }}
               >
                 {isSubmitting ? "Loading..." : "Reset Password"}
@@ -209,16 +206,20 @@ export default function ResetPasswordUI({
               textAlign="center"
               sx={{ mt: 3, fontSize: 13 }}
             >
-              <Link
+              <Box
+                component={Link}
                 to="/login"
-                style={{
-                  color: "#9E6484",
+                sx={{
+                  color: "primary.main",
                   textDecoration: "none",
                   fontWeight: 600,
+                  "&:hover": {
+                    color: "primary.dark",
+                  },
                 }}
               >
                 Back to Login
-              </Link>
+              </Box>
             </Typography>
           </Box>
         </Container>

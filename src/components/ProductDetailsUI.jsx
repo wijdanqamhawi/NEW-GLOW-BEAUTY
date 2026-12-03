@@ -40,7 +40,7 @@ export default function ProductDetailsUI({
     <Box
       sx={{
         minHeight: "100vh",
-        backgroundColor: "#FFF7FA",
+        backgroundColor: "background.default",
         py: 6,
       }}
     >

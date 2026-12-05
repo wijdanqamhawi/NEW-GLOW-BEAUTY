@@ -1,4 +1,11 @@
-import { Box, Paper, Typography, IconButton } from "@mui/material";
+import {
+  Box,
+  Paper,
+  Typography,
+  IconButton,
+  Tooltip,
+} from "@mui/material";
+
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -69,27 +76,35 @@ export default function CartItem({ item }) {
           gap: 1,
         }}
       >
-        <IconButton
-          aria-label="Decrease quantity"
-          color="primary"
-          onClick={handleDecrease}
-          disabled={isPending || isRemoving || item.count <= 1}
-        >
-          <RemoveIcon />
-        </IconButton>
+        <Tooltip title="Decrease quantity" arrow>
+          <span>
+            <IconButton
+              aria-label="Decrease quantity"
+              color="primary"
+              onClick={handleDecrease}
+              disabled={isPending || isRemoving || item.count <= 1}
+            >
+              <RemoveIcon />
+            </IconButton>
+          </span>
+        </Tooltip>
 
         <Typography color="text.primary">
           {item.count}
         </Typography>
 
-        <IconButton
-          aria-label="Increase quantity"
-          color="primary"
-          onClick={handleIncrease}
-          disabled={isPending || isRemoving}
-        >
-          <AddIcon />
-        </IconButton>
+        <Tooltip title="Increase quantity" arrow>
+          <span>
+            <IconButton
+              aria-label="Increase quantity"
+              color="primary"
+              onClick={handleIncrease}
+              disabled={isPending || isRemoving}
+            >
+              <AddIcon />
+            </IconButton>
+          </span>
+        </Tooltip>
       </Box>
 
       <Typography
@@ -101,19 +116,23 @@ export default function CartItem({ item }) {
         Total: ${item.totalPrice}
       </Typography>
 
-      <IconButton
-        aria-label="Remove item"
-        color="primary"
-        onClick={handleRemove}
-        disabled={isRemoving || isPending}
-        sx={{
-          "&:hover": {
-            backgroundColor: "action.hover",
-          },
-        }}
-      >
-        <DeleteIcon />
-      </IconButton>
+      <Tooltip title="Remove product" arrow>
+        <span>
+          <IconButton
+            aria-label="Remove item"
+            color="primary"
+            onClick={handleRemove}
+            disabled={isRemoving || isPending}
+            sx={{
+              "&:hover": {
+                backgroundColor: "action.hover",
+              },
+            }}
+          >
+            <DeleteIcon />
+          </IconButton>
+        </span>
+      </Tooltip>
 
     </Paper>
   );

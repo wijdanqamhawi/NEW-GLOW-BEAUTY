@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import IconButton from "@mui/material/IconButton";
 import Link from "@mui/material/Link";
+import Tooltip from "@mui/material/Tooltip";
 
 import { Link as RouterLink } from "react-router-dom";
 
@@ -101,29 +102,37 @@ export default function Footer() {
           </Typography>
 
           <Box sx={{ display: "flex", gap: 1 }}>
-            <IconButton
-              aria-label="Instagram"
-              size="small"
-              sx={socialIconStyle}
-            >
-              <InstagramIcon sx={{ fontSize: 17 }} />
-            </IconButton>
 
-            <IconButton
-              aria-label="Pinterest"
-              size="small"
-              sx={socialIconStyle}
-            >
-              <PinterestIcon sx={{ fontSize: 17 }} />
-            </IconButton>
+            <Tooltip title="Instagram" placement="top" arrow>
+              <IconButton
+                aria-label="Instagram"
+                size="small"
+                sx={socialIconStyle}
+              >
+                <InstagramIcon sx={{ fontSize: 17 }} />
+              </IconButton>
+            </Tooltip>
 
-            <IconButton
-              aria-label="Email"
-              size="small"
-              sx={socialIconStyle}
-            >
-              <EmailOutlinedIcon sx={{ fontSize: 17 }} />
-            </IconButton>
+            <Tooltip title="Pinterest" placement="top" arrow>
+              <IconButton
+                aria-label="Pinterest"
+                size="small"
+                sx={socialIconStyle}
+              >
+                <PinterestIcon sx={{ fontSize: 17 }} />
+              </IconButton>
+            </Tooltip>
+
+            <Tooltip title="Email" placement="top" arrow>
+              <IconButton
+                aria-label="Email"
+                size="small"
+                sx={socialIconStyle}
+              >
+                <EmailOutlinedIcon sx={{ fontSize: 17 }} />
+              </IconButton>
+            </Tooltip>
+
           </Box>
         </Box>
 

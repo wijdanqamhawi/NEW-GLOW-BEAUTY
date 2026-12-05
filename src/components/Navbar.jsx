@@ -7,6 +7,7 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
+import Tooltip from "@mui/material/Tooltip";
 
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
@@ -99,23 +100,32 @@ export default function Navbar() {
             </>
           )}
 
-          <IconButton
-            onClick={toggleMode}
-            color="primary"
-            aria-label={
+          <Tooltip
+            title={
               mode === "light"
                 ? "Switch to dark mode"
                 : "Switch to light mode"
             }
-            sx={{ ml: 1 }}
+            placement="bottom-end"
+            arrow
           >
-            {mode === "light" ? (
-              <DarkModeIcon />
-            ) : (
-              <LightModeIcon />
-            )}
-          </IconButton>
-
+            <IconButton
+              onClick={toggleMode}
+              color="primary"
+              aria-label={
+                mode === "light"
+                  ? "Switch to dark mode"
+                  : "Switch to light mode"
+              }
+              sx={{ ml: 1 }}
+            >
+              {mode === "light" ? (
+                <DarkModeIcon />
+              ) : (
+                <LightModeIcon />
+              )}
+            </IconButton>
+          </Tooltip>
         </Box>
       </Toolbar>
     </AppBar>

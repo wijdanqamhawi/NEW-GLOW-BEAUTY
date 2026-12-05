@@ -1,9 +1,16 @@
 import { useAuthStore } from "../store/useAuthStore";
+import { useThemeStore } from "../store/useThemeStore";
+
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+
+import DarkModeIcon from "@mui/icons-material/DarkMode";
+import LightModeIcon from "@mui/icons-material/LightMode";
+
 import { Link, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
@@ -11,6 +18,9 @@ export default function Navbar() {
 
   const token = useAuthStore((state) => state.token);
   const logout = useAuthStore((state) => state.logout);
+
+  const mode = useThemeStore((state) => state.mode);
+  const toggleMode = useThemeStore((state) => state.toggleMode);
 
   const Logout = () => {
     logout();
@@ -22,6 +32,7 @@ export default function Navbar() {
       position="static"
       sx={{
         backgroundColor: "background.paper",
+        backgroundImage: "none",
         color: "text.primary",
         boxShadow: "none",
         borderBottom: 1,
@@ -47,6 +58,7 @@ export default function Navbar() {
             flexGrow: 1,
             display: "flex",
             justifyContent: "flex-end",
+            alignItems: "center",
           }}
         >
           <Button color="inherit" component={Link} to="/home">
@@ -86,6 +98,24 @@ export default function Navbar() {
               </Button>
             </>
           )}
+
+          <IconButton
+            onClick={toggleMode}
+            color="primary"
+            aria-label={
+              mode === "light"
+                ? "Switch to dark mode"
+                : "Switch to light mode"
+            }
+            sx={{ ml: 1 }}
+          >
+            {mode === "light" ? (
+              <DarkModeIcon />
+            ) : (
+              <LightModeIcon />
+            )}
+          </IconButton>
+
         </Box>
       </Toolbar>
     </AppBar>

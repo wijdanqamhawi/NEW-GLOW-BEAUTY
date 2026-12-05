@@ -176,9 +176,7 @@ export default function LoginUI({
               <TextField
                 label="EMAIL ADDRESS"
                 placeholder="Enter your email address"
-                fullWidth
                 margin="normal"
-                size="small"
                 {...register("email")}
                 error={!!errors.email}
                 helperText={errors.email?.message}
@@ -200,9 +198,6 @@ export default function LoginUI({
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "9px",
                   },
-                  "& .MuiInputLabel-root": {
-                    fontSize: 12,
-                  },
                 }}
               />
 
@@ -210,9 +205,7 @@ export default function LoginUI({
                 label="PASSWORD"
                 placeholder="Enter your password"
                 type="password"
-                fullWidth
                 margin="normal"
-                size="small"
                 {...register("password")}
                 error={!!errors.password}
                 helperText={errors.password?.message}
@@ -234,9 +227,6 @@ export default function LoginUI({
                   "& .MuiOutlinedInput-root": {
                     borderRadius: "9px",
                   },
-                  "& .MuiInputLabel-root": {
-                    fontSize: 12,
-                  },
                 }}
               />
 
@@ -252,8 +242,6 @@ export default function LoginUI({
                 <FormControlLabel
                   control={
                     <Checkbox
-                      size="small"
-                      color="primary"
                       {...register("rememberMe")}
                       sx={{
                         color: "primary.main",
@@ -273,7 +261,6 @@ export default function LoginUI({
                   color="primary"
                   sx={{
                     fontSize: 11,
-                    textTransform: "none",
                     minWidth: 0,
                   }}
                 >
@@ -291,9 +278,6 @@ export default function LoginUI({
                 sx={{
                   mt: 1,
                   py: 1.3,
-                  borderRadius: "30px",
-                  textTransform: "none",
-                  fontWeight: 600,
                 }}
               >
                 {isSubmitting
@@ -324,10 +308,8 @@ export default function LoginUI({
                     />
                   }
                   sx={{
-                    borderRadius: "30px",
                     borderColor: "divider",
                     color: "text.primary",
-                    textTransform: "none",
                     fontSize: 12,
                   }}
                 >
@@ -346,10 +328,8 @@ export default function LoginUI({
                     />
                   }
                   sx={{
-                    borderRadius: "30px",
                     borderColor: "divider",
                     color: "text.primary",
-                    textTransform: "none",
                     fontSize: 12,
                   }}
                 >

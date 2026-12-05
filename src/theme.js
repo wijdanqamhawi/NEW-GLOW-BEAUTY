@@ -146,6 +146,51 @@ export const getTheme = (mode = "light") => {
     },
 
     components: {
+      MuiTextField: {
+        defaultProps: {
+          fullWidth: true,
+          size: "small",
+        },
+      },
+
+      MuiInputLabel: {
+        styleOverrides: {
+          root: {
+            fontSize: 12,
+          },
+        },
+      },
+
+      MuiFormHelperText: {
+        styleOverrides: {
+          root: {
+            fontSize: 11,
+          },
+        },
+      },
+
+      MuiTooltip: {
+        defaultProps: {
+          arrow: true,
+        },
+      },
+
+      MuiCheckbox: {
+        defaultProps: {
+          color: "primary",
+          size: "small",
+        },
+      },
+
+      MuiAppBar: {
+        styleOverrides: {
+          root: {
+            boxShadow: "none",
+            backgroundImage: "none",
+          },
+        },
+      },
+
       MuiButton: {
         styleOverrides: {
           root: {

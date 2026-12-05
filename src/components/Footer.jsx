@@ -103,7 +103,7 @@ export default function Footer() {
 
           <Box sx={{ display: "flex", gap: 1 }}>
 
-            <Tooltip title="Instagram" placement="top" arrow>
+            <Tooltip title="Instagram" placement="top">
               <IconButton
                 aria-label="Instagram"
                 size="small"
@@ -113,7 +113,7 @@ export default function Footer() {
               </IconButton>
             </Tooltip>
 
-            <Tooltip title="Pinterest" placement="top" arrow>
+            <Tooltip title="Pinterest" placement="top">
               <IconButton
                 aria-label="Pinterest"
                 size="small"
@@ -123,7 +123,7 @@ export default function Footer() {
               </IconButton>
             </Tooltip>
 
-            <Tooltip title="Email" placement="top" arrow>
+            <Tooltip title="Email" placement="top">
               <IconButton
                 aria-label="Email"
                 size="small"

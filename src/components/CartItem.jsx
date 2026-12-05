@@ -76,7 +76,7 @@ export default function CartItem({ item }) {
           gap: 1,
         }}
       >
-        <Tooltip title="Decrease quantity" arrow>
+        <Tooltip title="Decrease quantity">
           <span>
             <IconButton
               aria-label="Decrease quantity"
@@ -93,7 +93,7 @@ export default function CartItem({ item }) {
           {item.count}
         </Typography>
 
-        <Tooltip title="Increase quantity" arrow>
+        <Tooltip title="Increase quantity">
           <span>
             <IconButton
               aria-label="Increase quantity"
@@ -116,7 +116,7 @@ export default function CartItem({ item }) {
         Total: ${item.totalPrice}
       </Typography>
 
-      <Tooltip title="Remove product" arrow>
+      <Tooltip title="Remove product">
         <span>
           <IconButton
             aria-label="Remove item"

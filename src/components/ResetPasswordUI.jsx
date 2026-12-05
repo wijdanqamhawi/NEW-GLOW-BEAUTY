@@ -129,8 +129,6 @@ export default function ResetPasswordUI({
               <TextField
                 label="Email Address"
                 placeholder="Enter your email"
-                fullWidth
-                size="small"
                 {...register("email")}
                 error={!!errors.email}
                 helperText={errors.email?.message}
@@ -149,8 +147,6 @@ export default function ResetPasswordUI({
               <TextField
                 label="Verification Code"
                 placeholder="Enter verification code"
-                fullWidth
-                size="small"
                 {...register("code")}
                 error={!!errors.code}
                 helperText={errors.code?.message}
@@ -170,8 +166,6 @@ export default function ResetPasswordUI({
                 label="New Password"
                 placeholder="Enter new password"
                 type="password"
-                fullWidth
-                size="small"
                 {...register("newPassword")}
                 error={!!errors.newPassword}
                 helperText={errors.newPassword?.message}

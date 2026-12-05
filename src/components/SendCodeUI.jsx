@@ -135,9 +135,7 @@ export default function SendCodeUI({
               <TextField
                 label="EMAIL ADDRESS"
                 placeholder="Enter your email address"
-                fullWidth
                 margin="normal"
-                size="small"
                 {...register("email")}
                 error={!!errors.email}
                 helperText={errors.email?.message}

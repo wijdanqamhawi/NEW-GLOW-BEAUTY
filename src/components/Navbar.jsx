@@ -33,9 +33,7 @@ export default function Navbar() {
       position="static"
       sx={{
         backgroundColor: "background.paper",
-        backgroundImage: "none",
         color: "text.primary",
-        boxShadow: "none",
         borderBottom: 1,
         borderColor: "divider",
       }}
@@ -107,7 +105,6 @@ export default function Navbar() {
                 : "Switch to light mode"
             }
             placement="bottom-end"
-            arrow
           >
             <IconButton
               onClick={toggleMode}

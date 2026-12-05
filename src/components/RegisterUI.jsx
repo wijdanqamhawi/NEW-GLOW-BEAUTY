@@ -41,14 +41,6 @@ export default function RegisterUI({
       backgroundColor: "transparent",
       fontSize: 12,
     },
-
-    "& .MuiInputLabel-root": {
-      fontSize: 12,
-    },
-
-    "& .MuiFormHelperText-root": {
-      fontSize: 11,
-    },
   };
 
   const inputIconColor = "text.secondary";
@@ -208,8 +200,6 @@ export default function RegisterUI({
               <TextField
                 label="Full Name"
                 placeholder="Enter your full name"
-                fullWidth
-                size="small"
                 {...register("fullName")}
                 error={!!errors.fullName}
                 helperText={errors.fullName?.message}
@@ -233,8 +223,6 @@ export default function RegisterUI({
               <TextField
                 label="User Name"
                 placeholder="Choose a username"
-                fullWidth
-                size="small"
                 {...register("userName")}
                 error={!!errors.userName}
                 helperText={errors.userName?.message}
@@ -258,8 +246,6 @@ export default function RegisterUI({
               <TextField
                 label="Email Address"
                 placeholder="Enter your email address"
-                fullWidth
-                size="small"
                 {...register("email")}
                 error={!!errors.email}
                 helperText={errors.email?.message}
@@ -284,8 +270,6 @@ export default function RegisterUI({
                 label="Password"
                 placeholder="Create password"
                 type="password"
-                fullWidth
-                size="small"
                 {...register("password")}
                 error={!!errors.password}
                 helperText={errors.password?.message}
@@ -309,8 +293,6 @@ export default function RegisterUI({
               <TextField
                 label="Phone Number"
                 placeholder="05XXXXXXXX"
-                fullWidth
-                size="small"
                 {...register("phoneNumber")}
                 error={!!errors.phoneNumber}
                 helperText={errors.phoneNumber?.message}
@@ -334,8 +316,6 @@ export default function RegisterUI({
               <FormControlLabel
                 control={
                   <Checkbox
-                    size="small"
-                    color="primary"
                     sx={{
                       p: 0.5,
                       mr: 1,

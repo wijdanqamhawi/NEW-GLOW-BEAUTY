@@ -5,7 +5,7 @@ import CartUI from "../components/CartUI";
 export default function Cart() {
   const token = useAuthStore((state) => state.token);
 
-  const { data, isPending, isError, error } = useCart();
+  const { data, isPending, isError } = useCart();
 
   return (
     <CartUI
@@ -13,7 +13,6 @@ export default function Cart() {
       data={data}
       isPending={isPending}
       isError={isError}
-      error={error}
     />
   );
 }

@@ -1,12 +1,14 @@
-
 import Alert from "@mui/material/Alert";
 import CircularProgress from "@mui/material/CircularProgress";
+import { useTranslation } from "react-i18next";
 
 import useCategories from "../hooks/useCategories";
 import CategoriesUI from "./CategoriesUI";
 
 export default function Categories() {
-  const { data, isPending, isError, error } = useCategories();
+  const { t } = useTranslation();
+
+  const { data, isPending, isError } = useCategories();
 
   if (isPending) {
     return <CircularProgress />;
@@ -15,7 +17,7 @@ export default function Categories() {
   if (isError) {
     return (
       <Alert severity="error">
-        Failed to load categories: {error.message}
+        {t("categories.loadError")}
       </Alert>
     );
   }

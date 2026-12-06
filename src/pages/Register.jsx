@@ -2,12 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
 
 import { registerSchema } from "../validations/authSchemas";
 import useRegister from "../hooks/useRegister";
 import RegisterUI from "../components/RegisterUI";
 
 export default function Register() {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
 
   const { mutateAsync: registerRequest } = useRegister();
@@ -32,25 +35,15 @@ export default function Register() {
       const response = await registerRequest(data);
 
       if (response?.success === false) {
-        setServerError(
-          response?.message || "Registration Failed"
-        );
+        setServerError(t("register.failed"));
         return;
       }
 
       setSuccess(true);
       navigate("/login");
 
-    } catch (err) {
-      const responseData = err.response?.data;
-
-      setServerError(
-        (Array.isArray(responseData?.errors)
-          ? responseData.errors.join(" ")
-          : null) ||
-        responseData?.message ||
-        "Registration Failed"
-      );
+    } catch {
+      setServerError(t("register.failed"));
     }
   };
 

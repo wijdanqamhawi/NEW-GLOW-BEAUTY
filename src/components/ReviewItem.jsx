@@ -2,8 +2,11 @@ import Box from "@mui/material/Box";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Rating from "@mui/material/Rating";
+import { useTranslation } from "react-i18next";
 
 export default function ReviewItem({ review }) {
+  const { i18n } = useTranslation();
+
   return (
     <Paper
       sx={{
@@ -29,7 +32,9 @@ export default function ReviewItem({ review }) {
           }}
         >
           {review.createdAt
-            ? new Date(review.createdAt).toLocaleDateString()
+            ? new Date(review.createdAt).toLocaleDateString(
+                i18n.language === "ar" ? "ar-PS" : "en-US"
+              )
             : ""}
         </Typography>
       </Box>

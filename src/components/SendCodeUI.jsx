@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Box,
@@ -25,6 +26,8 @@ export default function SendCodeUI({
   success,
   onSubmit,
 }) {
+  const { t, i18n } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -90,7 +93,7 @@ export default function SendCodeUI({
                   fontWeight: 700,
                 }}
               >
-                GLOW & BEAUTY ATELIER
+                {t("login.brand")}
               </Typography>
             </Box>
 
@@ -105,7 +108,7 @@ export default function SendCodeUI({
                 mb: 1,
               }}
             >
-              Forgot Password?
+              {t("sendCode.title")}
             </Typography>
 
             <Typography
@@ -116,7 +119,7 @@ export default function SendCodeUI({
                 mb: 3,
               }}
             >
-              Enter your email address to receive a verification code.
+              {t("sendCode.subtitle")}
             </Typography>
 
             {serverError && (
@@ -127,18 +130,22 @@ export default function SendCodeUI({
 
             {success && (
               <Alert severity="success" sx={{ mb: 2 }}>
-                Verification code requested successfully.
+                {t("sendCode.success")}
               </Alert>
             )}
 
             <Box component="form" onSubmit={onSubmit}>
               <TextField
-                label="EMAIL ADDRESS"
-                placeholder="Enter your email address"
+                label={t("sendCode.email")}
+                placeholder={t("sendCode.emailPlaceholder")}
                 margin="normal"
                 {...register("email")}
                 error={!!errors.email}
-                helperText={errors.email?.message}
+                helperText={
+                  errors.email?.message
+                    ? t(errors.email.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -167,7 +174,9 @@ export default function SendCodeUI({
                   py: 1.3,
                 }}
               >
-                {isSubmitting ? "Sending..." : "Send Code"}
+                {isSubmitting
+                  ? t("sendCode.sending")
+                  : t("sendCode.submit")}
               </Button>
 
               <Button
@@ -175,10 +184,19 @@ export default function SendCodeUI({
                 to="/login"
                 color="primary"
                 fullWidth
-                startIcon={<ArrowBackOutlined />}
+                startIcon={
+                  <ArrowBackOutlined
+                    sx={{
+                      transform:
+                        i18n.dir() === "rtl"
+                          ? "rotate(180deg)"
+                          : "none",
+                    }}
+                  />
+                }
                 sx={{ mt: 2 }}
               >
-                Back to Login
+                {t("sendCode.backToLogin")}
               </Button>
             </Box>
           </Box>

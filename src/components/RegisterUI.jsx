@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Container,
@@ -33,6 +34,8 @@ export default function RegisterUI({
   success,
   onSubmit,
 }) {
+  const { t } = useTranslation();
+
   const fieldStyle = {
     mb: 1.3,
 
@@ -155,7 +158,7 @@ export default function RegisterUI({
                   fontWeight: 700,
                 }}
               >
-                Glow & Beauty
+                {t("register.brand")}
               </Typography>
             </Box>
 
@@ -170,7 +173,7 @@ export default function RegisterUI({
                 mb: 0.5,
               }}
             >
-              Create Your Account
+              {t("register.title")}
             </Typography>
 
             <Typography
@@ -181,7 +184,7 @@ export default function RegisterUI({
                 mb: 2,
               }}
             >
-              Join Glow & Beauty and start your customized beauty journey.
+              {t("register.subtitle")}
             </Typography>
 
             {serverError && (
@@ -192,17 +195,21 @@ export default function RegisterUI({
 
             {success && (
               <Alert severity="success" sx={{ mb: 2 }}>
-                Registration successful!
+                {t("register.success")}
               </Alert>
             )}
 
             <Box component="form" onSubmit={onSubmit}>
               <TextField
-                label="Full Name"
-                placeholder="Enter your full name"
+                label={t("register.fullName")}
+                placeholder={t("register.fullNamePlaceholder")}
                 {...register("fullName")}
                 error={!!errors.fullName}
-                helperText={errors.fullName?.message}
+                helperText={
+                  errors.fullName?.message
+                    ? t(errors.fullName.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -221,11 +228,15 @@ export default function RegisterUI({
               />
 
               <TextField
-                label="User Name"
-                placeholder="Choose a username"
+                label={t("register.userName")}
+                placeholder={t("register.userNamePlaceholder")}
                 {...register("userName")}
                 error={!!errors.userName}
-                helperText={errors.userName?.message}
+                helperText={
+                  errors.userName?.message
+                    ? t(errors.userName.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -244,11 +255,15 @@ export default function RegisterUI({
               />
 
               <TextField
-                label="Email Address"
-                placeholder="Enter your email address"
+                label={t("register.email")}
+                placeholder={t("register.emailPlaceholder")}
                 {...register("email")}
                 error={!!errors.email}
-                helperText={errors.email?.message}
+                helperText={
+                  errors.email?.message
+                    ? t(errors.email.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -267,12 +282,16 @@ export default function RegisterUI({
               />
 
               <TextField
-                label="Password"
-                placeholder="Create password"
+                label={t("register.password")}
+                placeholder={t("register.passwordPlaceholder")}
                 type="password"
                 {...register("password")}
                 error={!!errors.password}
-                helperText={errors.password?.message}
+                helperText={
+                  errors.password?.message
+                    ? t(errors.password.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -291,11 +310,15 @@ export default function RegisterUI({
               />
 
               <TextField
-                label="Phone Number"
+                label={t("register.phoneNumber")}
                 placeholder="05XXXXXXXX"
                 {...register("phoneNumber")}
                 error={!!errors.phoneNumber}
-                helperText={errors.phoneNumber?.message}
+                helperText={
+                  errors.phoneNumber?.message
+                    ? t(errors.phoneNumber.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -328,11 +351,10 @@ export default function RegisterUI({
                       color: "text.secondary",
                       fontSize: "11px",
                       lineHeight: 1.6,
-                      textAlign: "left",
+                      textAlign: "start",
                     }}
                   >
-                    I agree to the Terms of Service, Privacy Policy,
-                    and exclusive boutique rewards.
+                    {t("register.terms")}
                   </Typography>
                 }
                 sx={{
@@ -363,8 +385,8 @@ export default function RegisterUI({
                 }}
               >
                 {isSubmitting
-                  ? "Loading..."
-                  : "Create Account & Claim 15% Off"}
+                  ? t("common.loading")
+                  : t("register.submit")}
               </Button>
 
               <Divider
@@ -377,7 +399,7 @@ export default function RegisterUI({
                   },
                 }}
               >
-                OR CONTINUE WITH
+                {t("register.orContinueWith")}
               </Divider>
 
               <Box
@@ -398,7 +420,7 @@ export default function RegisterUI({
                       mr: 1,
                     }}
                   />
-                  Google
+                  {t("register.google")}
                 </Button>
 
                 <Button
@@ -412,7 +434,7 @@ export default function RegisterUI({
                       mr: 1,
                     }}
                   />
-                  Apple
+                  {t("register.apple")}
                 </Button>
               </Box>
 
@@ -424,7 +446,7 @@ export default function RegisterUI({
                   fontSize: 11,
                 }}
               >
-                Already have an account?{" "}
+                {t("register.haveAccount")}{" "}
 
                 <Box
                   component={Link}
@@ -438,7 +460,7 @@ export default function RegisterUI({
                     },
                   }}
                 >
-                  Login here
+                  {t("register.login")}
                 </Box>
               </Typography>
             </Box>

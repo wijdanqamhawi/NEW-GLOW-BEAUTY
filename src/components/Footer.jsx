@@ -5,12 +5,15 @@ import Link from "@mui/material/Link";
 import Tooltip from "@mui/material/Tooltip";
 
 import { Link as RouterLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import InstagramIcon from "@mui/icons-material/Instagram";
 import PinterestIcon from "@mui/icons-material/Pinterest";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   const linkStyle = {
     display: "block",
     color: "text.secondary",
@@ -67,7 +70,7 @@ export default function Footer() {
             <Box
               component="img"
               src="/images/logo.svg"
-              alt="Glow & Beauty Logo"
+              alt={t("footer.brand")}
               sx={{
                 width: 65,
                 height: 45,
@@ -83,7 +86,7 @@ export default function Footer() {
                 color: "text.primary",
               }}
             >
-              Glow & Beauty
+              {t("footer.brand")}
             </Typography>
           </Box>
 
@@ -96,16 +99,17 @@ export default function Footer() {
               mb: 2,
             }}
           >
-            Your Beauty. Your Glow. Curated luxury skincare,
-            makeup, and fragrances made to illuminate your
-            natural radiance.
+            {t("footer.description")}
           </Typography>
 
           <Box sx={{ display: "flex", gap: 1 }}>
 
-            <Tooltip title="Instagram" placement="top">
+            <Tooltip
+              title={t("footer.instagram")}
+              placement="top"
+            >
               <IconButton
-                aria-label="Instagram"
+                aria-label={t("footer.instagram")}
                 size="small"
                 sx={socialIconStyle}
               >
@@ -113,9 +117,12 @@ export default function Footer() {
               </IconButton>
             </Tooltip>
 
-            <Tooltip title="Pinterest" placement="top">
+            <Tooltip
+              title={t("footer.pinterest")}
+              placement="top"
+            >
               <IconButton
-                aria-label="Pinterest"
+                aria-label={t("footer.pinterest")}
                 size="small"
                 sx={socialIconStyle}
               >
@@ -123,9 +130,12 @@ export default function Footer() {
               </IconButton>
             </Tooltip>
 
-            <Tooltip title="Email" placement="top">
+            <Tooltip
+              title={t("footer.email")}
+              placement="top"
+            >
               <IconButton
-                aria-label="Email"
+                aria-label={t("footer.email")}
                 size="small"
                 sx={socialIconStyle}
               >
@@ -145,23 +155,23 @@ export default function Footer() {
               mb: 2,
             }}
           >
-            Quick Links
+            {t("footer.quickLinks")}
           </Typography>
 
           <Link component={RouterLink} to="/home" sx={linkStyle}>
-            Home
+            {t("footer.home")}
           </Link>
 
           <Link component={RouterLink} to="/categories" sx={linkStyle}>
-            Categories
+            {t("footer.categories")}
           </Link>
 
           <Link component={RouterLink} to="/products" sx={linkStyle}>
-            All Products
+            {t("footer.products")}
           </Link>
 
           <Link component={RouterLink} to="/about" sx={linkStyle}>
-            About Us
+            {t("footer.about")}
           </Link>
         </Box>
 
@@ -174,7 +184,7 @@ export default function Footer() {
               mb: 2,
             }}
           >
-            Categories
+            {t("footer.categories")}
           </Typography>
 
           <Link
@@ -182,7 +192,7 @@ export default function Footer() {
             to="/products/category/skincare"
             sx={linkStyle}
           >
-            Skincare
+            {t("footer.skincare")}
           </Link>
 
           <Link
@@ -190,7 +200,7 @@ export default function Footer() {
             to="/products/category/makeup"
             sx={linkStyle}
           >
-            Makeup
+            {t("footer.makeup")}
           </Link>
 
           <Link
@@ -198,7 +208,7 @@ export default function Footer() {
             to="/products/category/haircare"
             sx={linkStyle}
           >
-            Haircare
+            {t("footer.haircare")}
           </Link>
 
           <Link
@@ -206,7 +216,7 @@ export default function Footer() {
             to="/products/category/perfumes"
             sx={linkStyle}
           >
-            Perfumes
+            {t("footer.perfumes")}
           </Link>
 
           <Link
@@ -214,7 +224,7 @@ export default function Footer() {
             to="/products/category/body-care"
             sx={linkStyle}
           >
-            Body Care
+            {t("footer.bodyCare")}
           </Link>
         </Box>
 
@@ -227,7 +237,7 @@ export default function Footer() {
               mb: 2,
             }}
           >
-            Customer Support
+            {t("footer.customerSupport")}
           </Typography>
 
           <Link
@@ -235,7 +245,7 @@ export default function Footer() {
             to="/shipping-policy"
             sx={linkStyle}
           >
-            Shipping Policy
+            {t("footer.shippingPolicy")}
           </Link>
 
           <Link
@@ -243,7 +253,7 @@ export default function Footer() {
             to="/returns"
             sx={linkStyle}
           >
-            Returns & Exchanges
+            {t("footer.returns")}
           </Link>
 
           <Link
@@ -251,7 +261,7 @@ export default function Footer() {
             to="/faq"
             sx={linkStyle}
           >
-            FAQ
+            {t("footer.faq")}
           </Link>
 
           <Link
@@ -259,7 +269,7 @@ export default function Footer() {
             to="/orders"
             sx={linkStyle}
           >
-            Order Status
+            {t("footer.orderStatus")}
           </Link>
         </Box>
       </Box>

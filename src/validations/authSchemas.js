@@ -1,16 +1,15 @@
-
 import * as yup from "yup";
 
 export const loginSchema = yup.object({
   email: yup
     .string()
-    .required("Email is required")
-    .email("Please enter a valid email address"),
+    .required("validation.emailRequired")
+    .email("validation.invalidEmail"),
 
   password: yup
     .string()
-    .required("Password is required")
-    .min(6, "Password must be at least 6 characters"),
+    .required("validation.passwordRequired")
+    .min(6, "validation.passwordMin"),
 
   rememberMe: yup.boolean().default(false),
 });
@@ -18,45 +17,46 @@ export const loginSchema = yup.object({
 export const registerSchema = yup.object({
   fullName: yup
     .string()
-    .required("Full name is required"),
+    .required("validation.fullNameRequired"),
 
   userName: yup
     .string()
-    .required("User name is required"),
+    .required("validation.userNameRequired"),
 
   email: yup
     .string()
-    .required("Email is required")
-    .email("Please enter a valid email address"),
+    .required("validation.emailRequired")
+    .email("validation.invalidEmail"),
 
   password: yup
     .string()
-    .required("Password is required")
-    .min(6, "Password must be at least 6 characters"),
+    .required("validation.passwordRequired")
+    .min(6, "validation.passwordMin"),
 
   phoneNumber: yup
     .string()
-    .required("Phone number is required"),
+    .required("validation.phoneRequired"),
 });
 
 export const sendCodeSchema = yup.object({
   email: yup
     .string()
-    .required("Email is Required")
-    .email("Invalid Email Format"),
+    .required("validation.emailRequired")
+    .email("validation.invalidEmail"),
 });
+
 export const resetPasswordSchema = yup.object({
   email: yup
     .string()
-    .required("Email is Required")
-    .email("Invalid Email Format"),
+    .required("validation.emailRequired")
+    .email("validation.invalidEmail"),
 
   code: yup
     .string()
-    .required("Verification Code is Required"),
+    .required("validation.codeRequired"),
 
   newPassword: yup
     .string()
-    .required("New Password is Required")
-    .min(6, "Password must be at least 6 characters"),
+    .required("validation.newPasswordRequired")
+    .min(6, "validation.passwordMin"),
 });

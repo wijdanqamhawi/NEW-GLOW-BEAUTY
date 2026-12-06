@@ -1,14 +1,16 @@
-
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
 
 import { resetPasswordSchema } from "../validations/authSchemas";
 import useResetPassword from "../hooks/useResetPassword";
 import ResetPasswordUI from "../components/ResetPasswordUI";
 
 export default function ResetPassword() {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -37,25 +39,15 @@ export default function ResetPassword() {
       const response = await resetPassword(data);
 
       if (response?.success === false) {
-        setServerError(
-          response?.message || "Reset Password Failed"
-        );
+        setServerError(t("resetPassword.failed"));
         return;
       }
 
       setSuccess(true);
       navigate("/login");
 
-    } catch (err) {
-      const responseData = err.response?.data;
-
-      setServerError(
-        (Array.isArray(responseData?.errors)
-          ? responseData.errors.join(" ")
-          : null) ||
-        responseData?.message ||
-        "Reset Password Failed"
-      );
+    } catch {
+      setServerError(t("resetPassword.failed"));
     }
   };
 

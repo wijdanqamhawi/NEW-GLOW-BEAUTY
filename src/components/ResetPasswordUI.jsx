@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Box,
@@ -25,6 +26,8 @@ export default function ResetPasswordUI({
   success,
   onSubmit,
 }) {
+  const { t } = useTranslation();
+
   const fieldStyle = {
     mb: 2,
     "& .MuiOutlinedInput-root": {
@@ -90,7 +93,7 @@ export default function ResetPasswordUI({
                 fontWeight={700}
                 color="text.primary"
               >
-                Glow & Beauty
+                {t("register.brand")}
               </Typography>
             </Box>
 
@@ -101,7 +104,7 @@ export default function ResetPasswordUI({
               color="text.primary"
               sx={{ mb: 1 }}
             >
-              Reset Password
+              {t("resetPassword.title")}
             </Typography>
 
             <Typography
@@ -109,8 +112,7 @@ export default function ResetPasswordUI({
               color="text.secondary"
               sx={{ mb: 3, fontSize: 13 }}
             >
-              Enter your email, verification code,
-              and new password.
+              {t("resetPassword.subtitle")}
             </Typography>
 
             {serverError && (
@@ -121,17 +123,21 @@ export default function ResetPasswordUI({
 
             {success && (
               <Alert severity="success" sx={{ mb: 2 }}>
-                Password reset successfully!
+                {t("resetPassword.success")}
               </Alert>
             )}
 
             <Box component="form" onSubmit={onSubmit}>
               <TextField
-                label="Email Address"
-                placeholder="Enter your email"
+                label={t("resetPassword.email")}
+                placeholder={t("resetPassword.emailPlaceholder")}
                 {...register("email")}
                 error={!!errors.email}
-                helperText={errors.email?.message}
+                helperText={
+                  errors.email?.message
+                    ? t(errors.email.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -145,11 +151,15 @@ export default function ResetPasswordUI({
               />
 
               <TextField
-                label="Verification Code"
-                placeholder="Enter verification code"
+                label={t("resetPassword.code")}
+                placeholder={t("resetPassword.codePlaceholder")}
                 {...register("code")}
                 error={!!errors.code}
-                helperText={errors.code?.message}
+                helperText={
+                  errors.code?.message
+                    ? t(errors.code.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -163,12 +173,16 @@ export default function ResetPasswordUI({
               />
 
               <TextField
-                label="New Password"
-                placeholder="Enter new password"
+                label={t("resetPassword.newPassword")}
+                placeholder={t("resetPassword.passwordPlaceholder")}
                 type="password"
                 {...register("newPassword")}
                 error={!!errors.newPassword}
-                helperText={errors.newPassword?.message}
+                helperText={
+                  errors.newPassword?.message
+                    ? t(errors.newPassword.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -192,7 +206,9 @@ export default function ResetPasswordUI({
                   py: 1.2,
                 }}
               >
-                {isSubmitting ? "Loading..." : "Reset Password"}
+                {isSubmitting
+                  ? t("common.loading")
+                  : t("resetPassword.submit")}
               </Button>
             </Box>
 
@@ -212,7 +228,7 @@ export default function ResetPasswordUI({
                   },
                 }}
               >
-                Back to Login
+                {t("resetPassword.backToLogin")}
               </Box>
             </Typography>
           </Box>

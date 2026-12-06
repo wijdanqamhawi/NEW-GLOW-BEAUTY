@@ -6,6 +6,7 @@ import {
   Alert,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import CartItem from "./CartItem";
 import CartSummary from "./CartSummary";
@@ -16,8 +17,9 @@ export default function CartUI({
   data,
   isPending,
   isError,
-  error,
 }) {
+  const { t } = useTranslation();
+
   const { mutate: clearCart, isPending: isClearing } =
     useClearCart();
 
@@ -35,7 +37,7 @@ export default function CartUI({
         }}
       >
         <Typography variant="h5" sx={{ mb: 3 }}>
-          Please login to view your cart
+          {t("cart.loginRequired")}
         </Typography>
 
         <Button
@@ -45,7 +47,7 @@ export default function CartUI({
           color="primary"
           sx={{ px: 5 }}
         >
-          Login
+          {t("cart.login")}
         </Button>
       </Box>
     );
@@ -58,7 +60,7 @@ export default function CartUI({
   if (isError) {
     return (
       <Alert severity="error">
-        Failed to load cart items: {error?.message}
+        {t("cart.loadError")}
       </Alert>
     );
   }
@@ -73,7 +75,7 @@ export default function CartUI({
         }}
       >
         <Typography variant="h5" sx={{ mb: 3 }}>
-          Your cart is empty
+          {t("cart.empty")}
         </Typography>
 
         <Button
@@ -83,7 +85,7 @@ export default function CartUI({
           color="primary"
           sx={{ px: 5 }}
         >
-          Shop Now
+          {t("cart.shopNow")}
         </Button>
       </Box>
     );
@@ -116,7 +118,7 @@ export default function CartUI({
             variant="h4"
             color="text.primary"
           >
-            Shopping Cart
+            {t("cart.title")}
           </Typography>
 
           <Button
@@ -131,7 +133,9 @@ export default function CartUI({
               },
             }}
           >
-            {isClearing ? "Clearing..." : "Clear Cart"}
+            {isClearing
+              ? t("cart.clearing")
+              : t("cart.clearCart")}
           </Button>
         </Box>
 

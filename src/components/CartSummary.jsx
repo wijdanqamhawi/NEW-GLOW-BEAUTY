@@ -6,7 +6,11 @@ import {
   Button,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
+
 export default function CartSummary({ cartTotal }) {
+  const { t } = useTranslation();
+
   return (
     <Paper
       elevation={2}
@@ -23,7 +27,7 @@ export default function CartSummary({ cartTotal }) {
         color="text.primary"
         sx={{ mb: 2 }}
       >
-        Order Summary
+        {t("cart.orderSummary")}
       </Typography>
 
       <Divider />
@@ -36,7 +40,7 @@ export default function CartSummary({ cartTotal }) {
         }}
       >
         <Typography variant="h6">
-          Total Price
+          {t("cart.totalPrice")}
         </Typography>
 
         <Typography
@@ -56,7 +60,7 @@ export default function CartSummary({ cartTotal }) {
         color="primary"
         sx={{ py: 1.5 }}
       >
-        Checkout
+        {t("cart.checkout")}
       </Button>
     </Paper>
   );

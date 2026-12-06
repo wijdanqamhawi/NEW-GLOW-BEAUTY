@@ -3,12 +3,15 @@ import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
 import Alert from "@mui/material/Alert";
 import CircularProgress from "@mui/material/CircularProgress";
+import { useTranslation } from "react-i18next";
 
 import useProducts from "../hooks/useProducts";
 import ProductCard from "./ProductCard";
 
 export default function Products() {
-  const { data, isPending, isError, error } = useProducts();
+  const { t } = useTranslation();
+
+  const { data, isPending, isError } = useProducts();
 
   if (isPending) {
     return <CircularProgress />;
@@ -17,7 +20,7 @@ export default function Products() {
   if (isError) {
     return (
       <Alert severity="error">
-        Failed to load products: {error.message}
+        {t("products.loadError")}
       </Alert>
     );
   }
@@ -34,7 +37,7 @@ export default function Products() {
         color="primary.main"
         sx={{ mb: 3 }}
       >
-        Our Products
+        {t("products.ourProducts")}
       </Typography>
 
       <Grid container spacing={3}>

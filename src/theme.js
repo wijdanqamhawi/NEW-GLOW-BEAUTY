@@ -102,8 +102,13 @@ const darkPalette = {
   },
 };
 
-export const getTheme = (mode = "light") => {
+export const getTheme = (
+  mode = "light",
+  direction = "ltr"
+) => {
   return createTheme({
+    direction: direction,
+
     spacing: 8,
 
     palette: mode === "light" ? lightPalette : darkPalette,
@@ -227,4 +232,3 @@ export const getTheme = (mode = "light") => {
     },
   });
 };
-

@@ -2,12 +2,15 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
 
 import useSendCode from "../hooks/useSendCode";
 import { sendCodeSchema } from "../validations/authSchemas";
 import SendCodeUI from "../components/SendCodeUI";
 
 export default function SendCode() {
+  const { t } = useTranslation();
+
   const navigate = useNavigate();
 
   const { mutateAsync: sendCode } = useSendCode();
@@ -39,9 +42,7 @@ export default function SendCode() {
     } catch (err) {
       console.log(err.response);
 
-      setServerError(
-        "Unable to send verification code. Please check your email and try again."
-      );
+      setServerError(t("sendCode.failed"));
     }
   };
 
@@ -56,3 +57,5 @@ export default function SendCode() {
     />
   );
 }
+
+

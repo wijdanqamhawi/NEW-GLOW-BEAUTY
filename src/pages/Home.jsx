@@ -1,10 +1,14 @@
 import { Box, Typography, Alert } from "@mui/material";
 import { useAuthStore } from "../store/useAuthStore";
+import { useTranslation } from "react-i18next";
+
 import Categories from "../components/Categories";
 import Products from "../components/Products";
 
 function Home() {
   const token = useAuthStore((state) => state.token);
+
+  const { t } = useTranslation();
 
   return (
     <Box
@@ -16,7 +20,7 @@ function Home() {
     >
       {token ? (
         <Alert severity="success">
-          Welcome Back!
+          {t("home.welcomeBack")}
         </Alert>
       ) : null}
 
@@ -27,14 +31,14 @@ function Home() {
           fontWeight: 700,
         }}
       >
-        Welcome to Glow & Beauty
+        {t("home.title")}
       </Typography>
 
       <Typography
         color="text.secondary"
         sx={{ mt: 2 }}
       >
-        Discover your favorite beauty products.
+        {t("home.subtitle")}
       </Typography>
 
       <Categories />

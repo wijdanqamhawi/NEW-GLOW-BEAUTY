@@ -6,6 +6,8 @@ import {
   Tooltip,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
+
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -14,6 +16,7 @@ import useUpdateQuantity from "../hooks/useUpdateQuantity";
 import useRemoveItem from "../hooks/useRemoveItem";
 
 export default function CartItem({ item }) {
+  const { t } = useTranslation();
 
   const { mutate: updateQuantity, isPending } =
     useUpdateQuantity();
@@ -65,7 +68,7 @@ export default function CartItem({ item }) {
         </Typography>
 
         <Typography color="text.secondary">
-          ${item.price} each
+          ${item.price} {t("cart.each")}
         </Typography>
       </Box>
 
@@ -76,10 +79,10 @@ export default function CartItem({ item }) {
           gap: 1,
         }}
       >
-        <Tooltip title="Decrease quantity">
+        <Tooltip title={t("cart.decreaseQuantity")}>
           <span>
             <IconButton
-              aria-label="Decrease quantity"
+              aria-label={t("cart.decreaseQuantity")}
               color="primary"
               onClick={handleDecrease}
               disabled={isPending || isRemoving || item.count <= 1}
@@ -93,10 +96,10 @@ export default function CartItem({ item }) {
           {item.count}
         </Typography>
 
-        <Tooltip title="Increase quantity">
+        <Tooltip title={t("cart.increaseQuantity")}>
           <span>
             <IconButton
-              aria-label="Increase quantity"
+              aria-label={t("cart.increaseQuantity")}
               color="primary"
               onClick={handleIncrease}
               disabled={isPending || isRemoving}
@@ -113,13 +116,13 @@ export default function CartItem({ item }) {
           fontWeight: 700,
         }}
       >
-        Total: ${item.totalPrice}
+        {t("cart.total")}: ${item.totalPrice}
       </Typography>
 
-      <Tooltip title="Remove product">
+      <Tooltip title={t("cart.removeProduct")}>
         <span>
           <IconButton
-            aria-label="Remove item"
+            aria-label={t("cart.removeProduct")}
             color="primary"
             onClick={handleRemove}
             disabled={isRemoving || isPending}
@@ -133,7 +136,6 @@ export default function CartItem({ item }) {
           </IconButton>
         </span>
       </Tooltip>
-
     </Paper>
   );
 }

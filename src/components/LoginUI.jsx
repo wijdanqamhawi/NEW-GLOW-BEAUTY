@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import {
   Container,
@@ -31,6 +32,8 @@ export default function LoginUI({
   success,
   onSubmit,
 }) {
+  const { t } = useTranslation();
+
   return (
     <Box
       sx={{
@@ -130,7 +133,7 @@ export default function LoginUI({
                     letterSpacing: 0.7,
                   }}
                 >
-                  GLOW & BEAUTY ATELIER
+                  {t("login.brand")}
                 </Typography>
               </Box>
             </Box>
@@ -146,7 +149,7 @@ export default function LoginUI({
                 fontSize: { xs: 29, sm: 34 },
               }}
             >
-              Welcome Back
+              {t("login.title")}
             </Typography>
 
             <Typography
@@ -157,7 +160,7 @@ export default function LoginUI({
                 mb: 3,
               }}
             >
-              Sign in to continue your personalized beauty ritual
+              {t("login.subtitle")}
             </Typography>
 
             {serverError && (
@@ -168,18 +171,22 @@ export default function LoginUI({
 
             {success && (
               <Alert severity="success" sx={{ mb: 2 }}>
-                Login successful!
+                {t("login.success")}
               </Alert>
             )}
 
             <Box component="form" onSubmit={onSubmit}>
               <TextField
-                label="EMAIL ADDRESS"
-                placeholder="Enter your email address"
+                label={t("login.email")}
+                placeholder={t("login.emailPlaceholder")}
                 margin="normal"
                 {...register("email")}
                 error={!!errors.email}
-                helperText={errors.email?.message}
+                helperText={
+                  errors.email?.message
+                    ? t(errors.email.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -202,13 +209,17 @@ export default function LoginUI({
               />
 
               <TextField
-                label="PASSWORD"
-                placeholder="Enter your password"
+                label={t("login.password")}
+                placeholder={t("login.passwordPlaceholder")}
                 type="password"
                 margin="normal"
                 {...register("password")}
                 error={!!errors.password}
-                helperText={errors.password?.message}
+                helperText={
+                  errors.password?.message
+                    ? t(errors.password.message)
+                    : ""
+                }
                 slotProps={{
                   input: {
                     startAdornment: (
@@ -250,7 +261,7 @@ export default function LoginUI({
                   }
                   label={
                     <Typography sx={{ fontSize: 12 }}>
-                      Remember me
+                      {t("login.rememberMe")}
                     </Typography>
                   }
                 />
@@ -264,7 +275,7 @@ export default function LoginUI({
                     minWidth: 0,
                   }}
                 >
-                  Forgot Password?
+                  {t("login.forgotPassword")}
                 </Button>
               </Box>
 
@@ -281,8 +292,8 @@ export default function LoginUI({
                 }}
               >
                 {isSubmitting
-                  ? "Loading..."
-                  : "Sign In to Account"}
+                  ? t("common.loading")
+                  : t("login.submit")}
               </Button>
 
               <Divider
@@ -292,7 +303,7 @@ export default function LoginUI({
                   fontSize: 11,
                 }}
               >
-                OR SIGN IN WITH
+                {t("login.orContinueWith")}
               </Divider>
 
               <Box sx={{ display: "flex", gap: 2 }}>
@@ -313,7 +324,7 @@ export default function LoginUI({
                     fontSize: 12,
                   }}
                 >
-                  Google
+                  {t("login.google")}
                 </Button>
 
                 <Button
@@ -333,7 +344,7 @@ export default function LoginUI({
                     fontSize: 12,
                   }}
                 >
-                  Facebook
+                  {t("login.facebook")}
                 </Button>
               </Box>
 
@@ -345,7 +356,7 @@ export default function LoginUI({
                   color: "text.secondary",
                 }}
               >
-                Don't have an account yet?{" "}
+                {t("login.noAccount")}{" "}
 
                 <Box
                   component={Link}
@@ -356,7 +367,7 @@ export default function LoginUI({
                     fontWeight: 600,
                   }}
                 >
-                  Create Account
+                  {t("login.createAccount")}
                 </Box>
               </Typography>
             </Box>

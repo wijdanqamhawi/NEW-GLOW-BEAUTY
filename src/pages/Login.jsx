@@ -3,12 +3,15 @@ import { useAuthStore } from "../store/useAuthStore";
 import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useTranslation } from "react-i18next";
 
 import { loginSchema } from "../validations/authSchemas";
 import useLogin from "../hooks/useLogin";
 import LoginUI from "../components/LoginUI";
 
 export default function Login() {
+  const { t } = useTranslation();
+
   const [serverError, setServerError] = useState(null);
   const [success, setSuccess] = useState(false);
 
@@ -35,16 +38,14 @@ export default function Login() {
       const response = await loginRequest(data);
 
       if (response?.success === false) {
-        setServerError(
-          response?.message || "Login Failed"
-        );
+        setServerError(t("login.failed"));
         return;
       }
 
       const newToken = response?.accessToken;
 
       if (!newToken) {
-        setServerError("Access token not found");
+        setServerError(t("login.tokenNotFound"));
         return;
       }
 
@@ -54,16 +55,7 @@ export default function Login() {
       navigate("/home");
 
     } catch (err) {
-      const message = err.response?.data?.message;
-      const responseErrors = err.response?.data?.errors;
-
-      setServerError(
-        message ||
-        (Array.isArray(responseErrors)
-          ? responseErrors.join(" ")
-          : null) ||
-        "Login Failed"
-      );
+      setServerError(t("login.failed"));
     }
   };
 

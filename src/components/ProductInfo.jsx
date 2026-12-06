@@ -4,6 +4,7 @@ import {
   Button,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
 import { useTheme } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "../store/useAuthStore";
@@ -11,6 +12,8 @@ import useAddToCart from "../hooks/useAddToCart";
 import { toast, Slide } from "react-toastify";
 
 export default function ProductInfo({ product }) {
+  const { t } = useTranslation();
+
   const token = useAuthStore((state) => state.token);
 
   const navigate = useNavigate();
@@ -34,7 +37,10 @@ export default function ProductInfo({ product }) {
 
   const handleAddToCart = () => {
     if (!token) {
-      toast.error("Please login first!", toastOptions);
+      toast.error(
+        t("products.loginRequired"),
+        toastOptions
+      );
 
       navigate("/login");
       return;
@@ -43,14 +49,14 @@ export default function ProductInfo({ product }) {
     addToCart(product.id, {
       onSuccess: () => {
         toast.success(
-          "Product added to cart successfully!",
+          t("products.addedToCart"),
           toastOptions
         );
       },
 
       onError: () => {
         toast.error(
-          "Failed to add product!",
+          t("products.addToCartError"),
           toastOptions
         );
       },
@@ -107,7 +113,9 @@ export default function ProductInfo({ product }) {
           py: 1.5,
         }}
       >
-        {addToCartPending ? "Adding..." : "Add to Cart"}
+        {addToCartPending
+          ? t("products.adding")
+          : t("products.addToCart")}
       </Button>
     </>
   );

@@ -1,7 +1,10 @@
 import { Box, Typography } from "@mui/material";
+import { useTranslation } from "react-i18next";
 import ReviewItem from "./ReviewItem";
 
 export default function ProductReviews({ reviews }) {
+  const { t } = useTranslation();
+
   return (
     <Box sx={{ mt: 6 }}>
       <Typography
@@ -12,7 +15,7 @@ export default function ProductReviews({ reviews }) {
           fontWeight: 700,
         }}
       >
-        Customer Reviews
+        {t("reviews.title")}
       </Typography>
 
       {Array.isArray(reviews) && reviews.length > 0 ? (
@@ -24,7 +27,7 @@ export default function ProductReviews({ reviews }) {
         ))
       ) : (
         <Typography color="text.secondary">
-          No reviews yet.
+          {t("reviews.empty")}
         </Typography>
       )}
     </Box>

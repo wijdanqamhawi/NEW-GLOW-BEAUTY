@@ -1,5 +1,8 @@
 import { useAuthStore } from "../store/useAuthStore";
 import { useThemeStore } from "../store/useThemeStore";
+import { useLanguageStore } from "../store/useLanguageStore";
+
+import { useTranslation } from "react-i18next";
 
 import AppBar from "@mui/material/AppBar";
 import Toolbar from "@mui/material/Toolbar";
@@ -11,17 +14,25 @@ import Tooltip from "@mui/material/Tooltip";
 
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
+import LanguageIcon from "@mui/icons-material/Language";
 
 import { Link, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
   const navigate = useNavigate();
 
+  const { t } = useTranslation();
+
   const token = useAuthStore((state) => state.token);
   const logout = useAuthStore((state) => state.logout);
 
   const mode = useThemeStore((state) => state.mode);
   const toggleMode = useThemeStore((state) => state.toggleMode);
+
+  const language = useLanguageStore((state) => state.language);
+  const toggleLanguage = useLanguageStore(
+    (state) => state.toggleLanguage
+  );
 
   const Logout = () => {
     logout();
@@ -49,7 +60,7 @@ export default function Navbar() {
             fontWeight: 700,
           }}
         >
-          Glow Beauty
+          {t("navbar.brand")}
         </Typography>
 
         <Box
@@ -61,48 +72,71 @@ export default function Navbar() {
           }}
         >
           <Button color="inherit" component={Link} to="/home">
-            Home
+            {t("navbar.home")}
           </Button>
 
           <Button color="inherit" component={Link} to="/categories">
-            Categories
+            {t("navbar.categories")}
           </Button>
 
           <Button color="inherit" component={Link} to="/products">
-            All Products
+            {t("navbar.products")}
           </Button>
 
           {token ? (
             <>
               <Button color="inherit" component={Link} to="/cart">
-                Cart
+                {t("navbar.cart")}
               </Button>
 
               <Button color="inherit" component={Link} to="/profile">
-                Profile
+                {t("navbar.profile")}
               </Button>
 
               <Button color="inherit" onClick={Logout}>
-                Logout
+                {t("navbar.logout")}
               </Button>
             </>
           ) : (
             <>
               <Button color="inherit" component={Link} to="/login">
-                Login
+                {t("navbar.login")}
               </Button>
 
               <Button color="inherit" component={Link} to="/register">
-                Register
+                {t("navbar.register")}
               </Button>
             </>
           )}
 
           <Tooltip
             title={
+              language === "en"
+                ? t("navbar.switchToArabic")
+                : t("navbar.switchToEnglish")
+            }
+            placement="bottom-end"
+          >
+            <Button
+              onClick={toggleLanguage}
+              color="primary"
+              startIcon={<LanguageIcon />}
+              aria-label={
+                language === "en"
+                  ? t("navbar.switchToArabic")
+                  : t("navbar.switchToEnglish")
+              }
+              sx={{ ml: 1, px: 1.5 }}
+            >
+          {language === "en" ? "EN" : "AR"}
+            </Button>
+          </Tooltip>
+
+          <Tooltip
+            title={
               mode === "light"
-                ? "Switch to dark mode"
-                : "Switch to light mode"
+                ? t("navbar.darkMode")
+                : t("navbar.lightMode")
             }
             placement="bottom-end"
           >
@@ -111,8 +145,8 @@ export default function Navbar() {
               color="primary"
               aria-label={
                 mode === "light"
-                  ? "Switch to dark mode"
-                  : "Switch to light mode"
+                  ? t("navbar.darkMode")
+                  : t("navbar.lightMode")
               }
               sx={{ ml: 1 }}
             >

@@ -6,6 +6,8 @@ import {
   Alert,
 } from "@mui/material";
 
+import { useTranslation } from "react-i18next";
+
 import ProductImage from "./ProductImage";
 import ProductInfo from "./ProductInfo";
 import ProductReviews from "./ProductReviews";
@@ -14,8 +16,9 @@ export default function ProductDetailsUI({
   product,
   isPending,
   isError,
-  error,
 }) {
+  const { t } = useTranslation();
+
   if (isPending) {
     return <CircularProgress />;
   }
@@ -23,7 +26,7 @@ export default function ProductDetailsUI({
   if (isError) {
     return (
       <Alert severity="error">
-        Failed to load product: {error.message}
+        {t("products.loadProductError")}
       </Alert>
     );
   }
@@ -31,7 +34,7 @@ export default function ProductDetailsUI({
   if (!product) {
     return (
       <Alert severity="warning">
-        Product not found.
+        {t("products.notFound")}
       </Alert>
     );
   }

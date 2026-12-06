@@ -36,7 +36,7 @@ export default function Navbar() {
 
   const Logout = () => {
     logout();
-    navigate("/login");
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -128,7 +128,7 @@ export default function Navbar() {
               }
               sx={{ ml: 1, px: 1.5 }}
             >
-          {language === "en" ? "EN" : "AR"}
+              {language === "en" ? "EN" : "AR"}
             </Button>
           </Tooltip>
 

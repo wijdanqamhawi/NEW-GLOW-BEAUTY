@@ -13,7 +13,6 @@ import CartSummary from "./CartSummary";
 import useClearCart from "../hooks/useClearCart";
 
 export default function CartUI({
-  token,
   data,
   isPending,
   isError,
@@ -26,32 +25,6 @@ export default function CartUI({
   const handleClearCart = () => {
     clearCart();
   };
-
-  if (!token) {
-    return (
-      <Box
-        sx={{
-          textAlign: "center",
-          py: 10,
-          backgroundColor: "background.default",
-        }}
-      >
-        <Typography variant="h5" sx={{ mb: 3 }}>
-          {t("cart.loginRequired")}
-        </Typography>
-
-        <Button
-          component={Link}
-          to="/login"
-          variant="contained"
-          color="primary"
-          sx={{ px: 5 }}
-        >
-          {t("cart.login")}
-        </Button>
-      </Box>
-    );
-  }
 
   if (isPending) {
     return <CircularProgress />;

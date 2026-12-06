@@ -52,7 +52,7 @@ export default function Login() {
       login(newToken);
 
       setSuccess(true);
-      navigate("/home");
+      navigate("/home", { replace: true });
 
     } catch (err) {
       setServerError(t("login.failed"));

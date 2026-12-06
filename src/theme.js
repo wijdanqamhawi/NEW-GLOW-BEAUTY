@@ -114,7 +114,7 @@ export const getTheme = (
     palette: mode === "light" ? lightPalette : darkPalette,
 
     typography: {
-      fontFamily: '"Roboto", "Arial", sans-serif',
+     fontFamily: direction === "rtl"? "Cairo, sans-serif": "Roboto, Arial, sans-serif",
 
       h1: {
         fontWeight: 700,

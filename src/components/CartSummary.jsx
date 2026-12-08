@@ -7,6 +7,7 @@ import {
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 export default function CartSummary({ cartTotal }) {
   const { t } = useTranslation();
@@ -55,6 +56,8 @@ export default function CartSummary({ cartTotal }) {
       </Box>
 
       <Button
+        component={Link}
+        to="/checkout"
         fullWidth
         variant="contained"
         color="primary"

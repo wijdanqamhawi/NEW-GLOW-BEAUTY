@@ -13,6 +13,7 @@ import ProductDetails from "./pages/ProductDetails";
 import Products from "./components/Products";
 import Categories from "./components/Categories";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 
 const router = createBrowserRouter([
   {
@@ -65,6 +66,14 @@ const router = createBrowserRouter([
         element: (
           <ProtectedRouter>
             <Cart />
+          </ProtectedRouter>
+        ),
+      },
+      {
+        path: "/checkout",
+        element: (
+          <ProtectedRouter>
+            <Checkout />
           </ProtectedRouter>
         ),
       },

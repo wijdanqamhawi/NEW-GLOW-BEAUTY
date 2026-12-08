@@ -1,0 +1,279 @@
+import {
+  Box,
+  Container,
+  Paper,
+  Typography,
+  Button,
+  Radio,
+  RadioGroup,
+  FormControlLabel,
+  Divider,
+  CircularProgress,
+  Alert,
+} from "@mui/material";
+
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+
+import PaymentsOutlinedIcon from "@mui/icons-material/PaymentsOutlined";
+import CreditCardOutlinedIcon from "@mui/icons-material/CreditCardOutlined";
+
+export default function CheckoutUI({
+  cart,
+  paymentMethod,
+  setPaymentMethod,
+  handleCheckout,
+  isPending,
+  isError,
+  isCartPending,
+  isCartError,
+}) {
+  const { t } = useTranslation();
+
+  if (isCartPending) {
+    return <CircularProgress />;
+  }
+
+  if (isCartError) {
+    return (
+      <Alert severity="error">
+        {t("cart.loadError")}
+      </Alert>
+    );
+  }
+
+  if (!cart?.items?.length) {
+    return (
+      <Box sx={{ textAlign: "center", py: 10 }}>
+        <Typography variant="h5" sx={{ mb: 3 }}>
+          {t("cart.empty")}
+        </Typography>
+
+        <Button
+          component={Link}
+          to="/products"
+          variant="contained"
+          color="primary"
+        >
+          {t("cart.shopNow")}
+        </Button>
+      </Box>
+    );
+  }
+
+  return (
+    <Box
+      sx={{
+        backgroundColor: "background.default",
+        minHeight: "70vh",
+        py: 6,
+      }}
+    >
+      <Container maxWidth="lg">
+        <Typography
+          variant="h4"
+          color="primary.main"
+          sx={{ mb: 4, fontWeight: 700 }}
+        >
+          {t("checkout.title")}
+        </Typography>
+
+        <Box
+          sx={{
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              md: "1fr 1fr",
+            },
+            gap: 4,
+            alignItems: "start",
+          }}
+        >
+          <Paper
+            elevation={2}
+            sx={{
+              p: 3,
+              border: 1,
+              borderColor: "divider",
+              backgroundColor: "background.paper",
+            }}
+          >
+            <Typography
+              variant="h5"
+              color="text.primary"
+              sx={{ mb: 3 }}
+            >
+              {t("checkout.paymentMethod")}
+            </Typography>
+
+            <RadioGroup
+              value={paymentMethod}
+              onChange={(e) =>
+                setPaymentMethod(e.target.value)
+              }
+            >
+              <Box
+                sx={{
+                  border: 1,
+                  borderColor:
+                    paymentMethod === "Cash"
+                      ? "primary.main"
+                      : "divider",
+                  backgroundColor:
+                    paymentMethod === "Cash"
+                      ? "action.selected"
+                      : "background.paper",
+                  borderRadius: 3,
+                  p: 2,
+                  mb: 2,
+                }}
+              >
+                <FormControlLabel
+                  value="Cash"
+                  disabled={isPending}
+                  control={<Radio color="primary" />}
+                  label={
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 2,
+                      }}
+                    >
+                      <PaymentsOutlinedIcon color="primary" />
+
+                      <Typography color="text.primary">
+                        {t("checkout.cash")}
+                      </Typography>
+                    </Box>
+                  }
+                />
+              </Box>
+
+              <Box
+                sx={{
+                  border: 1,
+                  borderColor:
+                    paymentMethod === "Visa"
+                      ? "primary.main"
+                      : "divider",
+                  backgroundColor:
+                    paymentMethod === "Visa"
+                      ? "action.selected"
+                      : "background.paper",
+                  borderRadius: 3,
+                  p: 2,
+                }}
+              >
+                <FormControlLabel
+                  value="Visa"
+                  disabled={isPending}
+                  control={<Radio color="primary" />}
+                  label={
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 2,
+                      }}
+                    >
+                      <CreditCardOutlinedIcon color="primary" />
+
+                      <Typography color="text.primary">
+                        {t("checkout.visa")}
+                      </Typography>
+                    </Box>
+                  }
+                />
+              </Box>
+            </RadioGroup>
+          </Paper>
+
+          <Paper
+            elevation={2}
+            sx={{
+              p: 3,
+              border: 1,
+              borderColor: "divider",
+              backgroundColor: "background.paper",
+            }}
+          >
+            <Typography
+              variant="h5"
+              color="text.primary"
+              sx={{ mb: 3 }}
+            >
+              {t("cart.orderSummary")}
+            </Typography>
+
+            {cart.items.map((item) => (
+              <Box
+                key={item.productId}
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  gap: 2,
+                  mb: 2,
+                }}
+              >
+                <Typography color="text.secondary">
+                  {item.productName} × {item.count}
+                </Typography>
+
+                <Typography color="text.primary">
+                  ${item.totalPrice}
+                </Typography>
+              </Box>
+            ))}
+
+            <Divider sx={{ my: 3 }} />
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                mb: 3,
+              }}
+            >
+              <Typography
+                variant="h6"
+                color="text.primary"
+              >
+                {t("cart.totalPrice")}
+              </Typography>
+
+              <Typography
+                variant="h6"
+                color="primary.main"
+                sx={{ fontWeight: 700 }}
+              >
+                ${cart.cartTotal ?? 0}
+              </Typography>
+            </Box>
+
+            {isError && (
+              <Alert severity="error" sx={{ mb: 2 }}>
+                {t("common.error")}
+              </Alert>
+            )}
+
+            <Button
+              fullWidth
+              variant="contained"
+              color="primary"
+              onClick={handleCheckout}
+              disabled={isPending}
+              sx={{ py: 1.5 }}
+            >
+              {isPending
+                ? t("common.loading")
+                : t("checkout.placeOrder")}
+            </Button>
+          </Paper>
+        </Box>
+      </Container>
+    </Box>
+  );
+}

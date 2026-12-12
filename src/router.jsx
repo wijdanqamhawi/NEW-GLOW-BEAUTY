@@ -15,6 +15,10 @@ import Categories from "./components/Categories";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 
+import ProfileLayout from "./pages/profile/ProfileLayout";
+import ProfileInfo from "./pages/profile/ProfileInfo";
+import ProfileOrders from "./pages/profile/ProfileOrders";
+
 const router = createBrowserRouter([
   {
     element: <AuthLayout />,
@@ -76,6 +80,24 @@ const router = createBrowserRouter([
             <Checkout />
           </ProtectedRouter>
         ),
+      },
+      {
+        path: "/profile",
+        element: (
+          <ProtectedRouter>
+            <ProfileLayout />
+          </ProtectedRouter>
+        ),
+        children: [
+          {
+            index: true,
+            element: <ProfileInfo />,
+          },
+          {
+            path: "orders",
+            element: <ProfileOrders />,
+          },
+        ],
       },
     ],
   },

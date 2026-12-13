@@ -135,7 +135,8 @@
     "comment": "Comment",
     "commentPlaceholder": "Write your review",
     "submit": "Submit Review",
-    "success": "Review submitted successfully!"
+    "success": "Review submitted successfully!",
+    "notEligible": "You can only review products you have received."
   },
   "cart": {
     "title": "Shopping Cart",
@@ -185,22 +186,22 @@
     "changePassword": "Change Password"
   },
   "orders": {
-  "title": "My Orders",
-  "orderId": "Order ID",
-  "date": "Order Date",
-  "status": "Order Status",
-  "total": "Total",
-  "pending": "Pending",
-  "completed": "Completed",
-  "cancelled": "Cancelled",
-  "empty": "No orders found",
-  "details": "Order Details",
-  "paymentStatus": "Payment Status",
-  "paid": "Paid",
-  "unpaid": "Unpaid",
-  "unknown": "Unknown",
-  "active": "Active"
-},
+    "title": "My Orders",
+    "orderId": "Order ID",
+    "date": "Order Date",
+    "status": "Order Status",
+    "total": "Total",
+    "pending": "Pending",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "empty": "No orders found",
+    "details": "Order Details",
+    "paymentStatus": "Payment Status",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "unknown": "Unknown",
+    "active": "Active"
+  },
   "footer": {
     "brand": "Glow & Beauty",
     "description": "Your Beauty. Your Glow. Curated luxury skincare, makeup, and fragrances made to illuminate your natural radiance.",

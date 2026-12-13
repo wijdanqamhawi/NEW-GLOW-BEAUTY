@@ -62,7 +62,10 @@ export default function ProductDetailsUI({
           </Grid>
         </Grid>
 
-        <ProductReviews reviews={product.reviews} />
+        <ProductReviews
+          reviews={product.reviews}
+          productId={product.id}
+        />
       </Container>
     </Box>
   );

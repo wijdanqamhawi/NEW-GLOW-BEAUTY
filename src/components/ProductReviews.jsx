@@ -1,8 +1,9 @@
 import { Box, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 import ReviewItem from "./ReviewItem";
+import AddReview from "./AddReview";
 
-export default function ProductReviews({ reviews }) {
+export default function ProductReviews({ reviews, productId }) {
   const { t } = useTranslation();
 
   return (
@@ -30,6 +31,8 @@ export default function ProductReviews({ reviews }) {
           {t("reviews.empty")}
         </Typography>
       )}
+
+      <AddReview productId={productId} />
     </Box>
   );
 }

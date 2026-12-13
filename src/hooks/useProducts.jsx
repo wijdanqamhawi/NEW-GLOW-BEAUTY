@@ -6,16 +6,28 @@ import {
 
 import { useLanguageStore } from "../store/useLanguageStore";
 
-export default function useProducts(categoryId = null) {
+export default function useProducts(
+  categoryId = null,
+  sortBy = null,
+  ascending = true
+) {
   const language = useLanguageStore((state) => state.language);
 
   return useQuery({
-    queryKey: ["products", language, categoryId],
+    queryKey: [
+      "products",
+      language,
+      categoryId,
+      sortBy,
+      ascending,
+    ],
 
     queryFn: () =>
       categoryId
         ? getProductsByCategory(categoryId)
-        : getProducts(),
+        : getProducts(
+            sortBy ? { sortBy, ascending } : {}
+          ),
 
     staleTime: 1000 * 60 * 5,
   });

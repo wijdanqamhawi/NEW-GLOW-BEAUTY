@@ -1,7 +1,9 @@
 import axiosInstance from "./axiosInstance";
 
-export const getProducts = async () => {
-  const response = await axiosInstance.get("/Products");
+export const getProducts = async (params = {}) => {
+  const response = await axiosInstance.get("/Products", {
+    params,
+  });
 
   return response.data.response.data;
 };

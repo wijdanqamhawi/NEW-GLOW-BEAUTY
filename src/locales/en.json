@@ -97,6 +97,8 @@
     "haircare": "Haircare",
     "perfumes": "Perfumes",
     "bodyCare": "Body Care",
+    "beautyProducts": "Beauty Products",
+    "beautyCare": "Beauty & Care",
     "loadError": "Failed to load categories"
   },
   "products": {
@@ -129,7 +131,17 @@
     "maxPrice": "Maximum Price",
     "clearFilters": "Clear Filters",
     "previous": "Previous",
-    "next": "Next"
+    "next": "Next",
+    "showingProducts": "Showing {{from}}–{{to}} of {{total}} products",
+    "pagination": {
+      "page": "Go to page {{page}}",
+      "first": "Go to first page",
+      "last": "Go to last page",
+      "next": "Go to next page",
+      "previous": "Go to previous page",
+      "start-ellipsis": "More previous pages",
+      "end-ellipsis": "More following pages"
+    }
   },
   "reviews": {
     "title": "Customer Reviews",

@@ -1,7 +1,16 @@
 import axiosInstance from "./axiosInstance";
 
 export const getCategories = async () => {
-  const response = await axiosInstance.get("/Categories");
+  const response = await axiosInstance.get("/Categories", {
+    params: {
+      page: 1,
+      limit: 14,
+    },
+  });
 
-  return response.data.response.data;
+  const categories = response.data.response.data;
+
+  return categories.filter((category) =>
+    [11, 20].includes(Number(category.id))
+  );
 };

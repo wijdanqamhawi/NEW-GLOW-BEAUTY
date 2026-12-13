@@ -1,33 +1,42 @@
 import { useQuery } from "@tanstack/react-query";
-import {
-  getProducts,
-  getProductsByCategory,
-} from "../api/productsApi";
-
+import { getProducts } from "../api/productsApi";
 import { useLanguageStore } from "../store/useLanguageStore";
 
 export default function useProducts(
-  categoryId = null,
+  categoryId = 11,
   sortBy = null,
-  ascending = true
+  ascending = true,
+  page = 1,
+  limit = 8
 ) {
   const language = useLanguageStore((state) => state.language);
+
+  const allowedCategories = [11, 20];
+
+  const selectedCategory = allowedCategories.includes(
+    Number(categoryId)
+  )
+    ? Number(categoryId)
+    : 11;
 
   return useQuery({
     queryKey: [
       "products",
       language,
-      categoryId,
+      selectedCategory,
       sortBy,
       ascending,
+      page,
+      limit,
     ],
 
     queryFn: () =>
-      categoryId
-        ? getProductsByCategory(categoryId)
-        : getProducts(
-            sortBy ? { sortBy, ascending } : {}
-          ),
+      getProducts({
+        categoryId: selectedCategory,
+        page,
+        limit,
+        ...(sortBy ? { sortBy, ascending } : {}),
+      }),
 
     staleTime: 1000 * 60 * 5,
   });

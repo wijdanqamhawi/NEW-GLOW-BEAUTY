@@ -8,6 +8,7 @@ import FormControl from "@mui/material/FormControl";
 import InputLabel from "@mui/material/InputLabel";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
+import Pagination from "@mui/material/Pagination";
 
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -16,13 +17,43 @@ import useProducts from "../hooks/useProducts";
 import ProductCard from "./ProductCard";
 
 export default function Products() {
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const requestedCategory = Number(
+    searchParams.get("categoryId")
+  );
+
+  const categoryId = [11, 20].includes(requestedCategory)
+    ? requestedCategory
+    : 11;
+
+  const handleCategoryChange = (e) => {
+    const params = new URLSearchParams(searchParams);
+
+    params.set("categoryId", e.target.value);
+
+    setSearchParams(params);
+  };
+
+  return (
+    <ProductsContent
+      key={categoryId}
+      categoryId={categoryId}
+      handleCategoryChange={handleCategoryChange}
+    />
+  );
+}
+
+function ProductsContent({
+  categoryId,
+  handleCategoryChange,
+}) {
   const { t } = useTranslation();
 
-  const [searchParams] = useSearchParams();
-
-  const categoryId = searchParams.get("categoryId");
-
   const [sortOption, setSortOption] = useState("");
+  const [page, setPage] = useState(1);
+
+  const limit = 8;
 
   const sortOptions = {
     nameAsc: { sortBy: "name", ascending: true },
@@ -37,14 +68,38 @@ export default function Products() {
 
   const { data, isPending, isError } = useProducts(
     categoryId,
-    categoryId ? null : selectedSort?.sortBy,
-    categoryId ? true : selectedSort?.ascending
+    selectedSort?.sortBy,
+    selectedSort?.ascending,
+    page,
+    limit
   );
+
+  const products = data?.data ?? [];
+  const totalCount = data?.totalCount ?? 0;
+  const currentLimit = data?.limit || limit;
+
+  const totalPages = Math.ceil(
+    totalCount / currentLimit
+  );
+
+  const handleSortChange = (e) => {
+    setSortOption(e.target.value);
+    setPage(1);
+  };
+
+  const handlePageChange = (event, value) => {
+    setPage(value);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <Box
       sx={{
-        p: 4,
+        p: { xs: 2, md: 4 },
         backgroundColor: "background.default",
       }}
     >
@@ -52,8 +107,8 @@ export default function Products() {
         sx={{
           display: "flex",
           justifyContent: "space-between",
-          alignItems: { xs: "stretch", sm: "center" },
-          flexDirection: { xs: "column", sm: "row" },
+          alignItems: { xs: "stretch", md: "center" },
+          flexDirection: { xs: "column", md: "row" },
           gap: 2,
           mb: 3,
         }}
@@ -65,7 +120,37 @@ export default function Products() {
           {t("products.ourProducts")}
         </Typography>
 
-        {!categoryId && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
+            gap: 2,
+          }}
+        >
+          <FormControl
+            size="small"
+            sx={{ width: { xs: "100%", sm: 200 } }}
+          >
+            <InputLabel id="category-label">
+              {t("categories.title")}
+            </InputLabel>
+
+            <Select
+              labelId="category-label"
+              value={categoryId}
+              label={t("categories.title")}
+              onChange={handleCategoryChange}
+            >
+              <MenuItem value={11}>
+                {t("categories.beautyProducts")}
+              </MenuItem>
+
+              <MenuItem value={20}>
+                {t("categories.beautyCare")}
+              </MenuItem>
+            </Select>
+          </FormControl>
+
           <FormControl
             size="small"
             sx={{ width: { xs: "100%", sm: 250 } }}
@@ -78,9 +163,7 @@ export default function Products() {
               labelId="sort-label"
               value={sortOption}
               label={t("products.sort")}
-              onChange={(e) =>
-                setSortOption(e.target.value)
-              }
+              onChange={handleSortChange}
             >
               <MenuItem value="">
                 {t("products.defaultSort")}
@@ -111,7 +194,7 @@ export default function Products() {
               </MenuItem>
             </Select>
           </FormControl>
-        )}
+        </Box>
       </Box>
 
       {isPending ? (
@@ -120,21 +203,68 @@ export default function Products() {
         <Alert severity="error">
           {t("products.loadError")}
         </Alert>
-      ) : data.length === 0 ? (
+      ) : products.length === 0 ? (
         <Typography color="text.secondary">
           {t("products.empty")}
         </Typography>
       ) : (
-        <Grid container spacing={3}>
-          {data.map((product) => (
-            <Grid
-              key={product.id}
-              size={{ xs: 12, sm: 6, md: 3 }}
+        <>
+          <Grid container spacing={3}>
+            {products.map((product) => (
+              <Grid
+                key={product.id}
+                size={{ xs: 12, sm: 6, md: 3 }}
+              >
+                <ProductCard product={product} />
+              </Grid>
+            ))}
+          </Grid>
+
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: 2,
+              mt: 5,
+            }}
+          >
+            {totalPages > 1 && (
+              <Pagination
+                count={totalPages}
+                page={page}
+                onChange={handlePageChange}
+                color="primary"
+                shape="rounded"
+                showFirstButton
+                showLastButton
+                siblingCount={1}
+                boundaryCount={1}
+                size="medium"
+                getItemAriaLabel={(type, number) =>
+                  t(`products.pagination.${type}`, {
+                    page: number,
+                  })
+                }
+              />
+            )}
+
+            <Typography
+              variant="body2"
+              color="text.secondary"
             >
-              <ProductCard product={product} />
-            </Grid>
-          ))}
-        </Grid>
+              {t("products.showingProducts", {
+                from: (page - 1) * currentLimit + 1,
+                to: Math.min(
+                  (page - 1) * currentLimit +
+                    products.length,
+                  totalCount
+                ),
+                total: totalCount,
+              })}
+            </Typography>
+          </Box>
+        </>
       )}
     </Box>
   );

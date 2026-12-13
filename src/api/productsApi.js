@@ -5,7 +5,7 @@ export const getProducts = async (params = {}) => {
     params,
   });
 
-  return response.data.response.data;
+  return response.data.response;
 };
 
 export const getProductById = async (id) => {

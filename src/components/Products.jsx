@@ -4,6 +4,7 @@ import Typography from "@mui/material/Typography";
 import Alert from "@mui/material/Alert";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router-dom";
 
 import useProducts from "../hooks/useProducts";
 import ProductCard from "./ProductCard";
@@ -11,7 +12,11 @@ import ProductCard from "./ProductCard";
 export default function Products() {
   const { t } = useTranslation();
 
-  const { data, isPending, isError } = useProducts();
+  const [searchParams] = useSearchParams();
+
+  const categoryId = searchParams.get("categoryId");
+
+  const { data, isPending, isError } = useProducts(categoryId);
 
   if (isPending) {
     return <CircularProgress />;
@@ -40,16 +45,22 @@ export default function Products() {
         {t("products.ourProducts")}
       </Typography>
 
-      <Grid container spacing={3}>
-        {data.map((product) => (
-          <Grid
-            key={product.id}
-            size={{ xs: 12, sm: 6, md: 3 }}
-          >
-            <ProductCard product={product} />
-          </Grid>
-        ))}
-      </Grid>
+      {data.length === 0 ? (
+        <Typography color="text.secondary">
+          {t("products.empty")}
+        </Typography>
+      ) : (
+        <Grid container spacing={3}>
+          {data.map((product) => (
+            <Grid
+              key={product.id}
+              size={{ xs: 12, sm: 6, md: 3 }}
+            >
+              <ProductCard product={product} />
+            </Grid>
+          ))}
+        </Grid>
+      )}
     </Box>
   );
 }

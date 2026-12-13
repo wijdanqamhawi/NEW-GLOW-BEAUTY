@@ -11,3 +11,11 @@ export const getProductById = async (id) => {
 
   return response.data.response;
 };
+
+export const getProductsByCategory = async (categoryId) => {
+  const response = await axiosInstance.get(
+    `/Products/category/${categoryId}`
+  );
+
+  return response.data.response;
+};

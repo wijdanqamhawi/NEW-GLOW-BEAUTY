@@ -18,19 +18,24 @@ export default function HomeProductSection({
   }
 
   return (
-    <Box sx={{ my: 5 }}>
+    <Box sx={{ my: { xs: 3, md: 5 } }}>
       <Box
         sx={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          mb: 3,
+          flexWrap: "wrap",
+          gap: 2,
+          mb: { xs: 2, md: 3 },
         }}
       >
         <Typography
           variant="h4"
           color="primary.main"
-          sx={{ fontWeight: 700 }}
+          sx={{
+            fontWeight: 700,
+            fontSize: { xs: 22, sm: 28, md: 34 },
+          }}
         >
           {title}
         </Typography>
@@ -47,11 +52,11 @@ export default function HomeProductSection({
         )}
       </Box>
 
-      <Grid container spacing={3}>
+      <Grid container spacing={{ xs: 2, md: 3 }}>
         {products.map((product) => (
           <Grid
             key={product.id}
-            size={{ xs: 12, sm: 6, md: 3 }}
+            size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
           >
             <ProductCard product={product} />
           </Grid>

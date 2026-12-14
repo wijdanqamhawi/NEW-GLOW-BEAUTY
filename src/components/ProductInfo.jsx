@@ -121,6 +121,7 @@ export default function ProductInfo({ product }) {
           color="primary.main"
           sx={{
             fontWeight: 700,
+            fontSize: { xs: 24, sm: 28, md: 34 },
           }}
         >
           ${finalPrice.toFixed(2)}
@@ -139,7 +140,7 @@ export default function ProductInfo({ product }) {
         color="text.secondary"
         sx={{
           lineHeight: 1.9,
-          mb: 3,
+          mb: { xs: 2, md: 3 },
           fontSize: { xs: 14, md: 16 },
           overflowWrap: "anywhere",
         }}

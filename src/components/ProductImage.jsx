@@ -6,7 +6,7 @@ export default function ProductImage({ product }) {
       sx={{
         backgroundColor: "background.paper",
         borderRadius: "20px",
-        p: 3,
+        p: { xs: 2, md: 3 },
       }}
     >
       <CardMedia
@@ -15,7 +15,7 @@ export default function ProductImage({ product }) {
         alt={product.name}
         sx={{
           width: "100%",
-          height: 400,
+          height: { xs: 250, sm: 320, md: 400 },
           objectFit: "contain",
         }}
       />

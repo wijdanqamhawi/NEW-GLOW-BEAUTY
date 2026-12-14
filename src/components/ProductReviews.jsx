@@ -7,14 +7,15 @@ export default function ProductReviews({ reviews, productId }) {
   const { t } = useTranslation();
 
   return (
-    <Box sx={{ mt: 6 }}>
+ <Box sx={{ mt: { xs: 3, md: 6 } }}>
       <Typography
         variant="h5"
         color="text.primary"
-        sx={{
-          mb: 3,
-          fontWeight: 700,
-        }}
+       sx={{
+  mb: { xs: 2, md: 3 },
+  fontWeight: 700,
+  fontSize: { xs: 20, md: 24 },
+}}
       >
         {t("reviews.title")}
       </Typography>

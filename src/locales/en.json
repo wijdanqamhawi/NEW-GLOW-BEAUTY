@@ -15,21 +15,20 @@
     "lightMode": "Switch to light mode"
   },
   "home": {
-  "title": "Welcome to Glow & Beauty",
-  "subtitle": "Discover your favorite beauty products.",
-  "welcomeBack": "Welcome Back!",
-  "collection": "DISCOVER OUR COLLECTION",
-   "heroTitle": "Everything You Need,",
+    "title": "Welcome to Glow & Beauty",
+    "subtitle": "Discover your favorite beauty products.",
+    "welcomeBack": "Welcome Back!",
+    "collection": "DISCOVER OUR COLLECTION",
+    "heroTitle": "Everything You Need,",
     "heroHighlight": "In One Place",
     "heroDescription": "Discover a wide range of products, explore our categories, and enjoy the best shopping experience.",
-  "exploreCategories": "Explore Categories",
-  "deals": "Special Offers",
-  "bestSellers": "Best Sellers",
-  "newArrivals": "New Arrivals",
-  "viewAll": "View All",
-  
-  "topRated": "Top Rated"
-},
+    "exploreCategories": "Explore Categories",
+    "deals": "Special Offers",
+    "bestSellers": "Best Sellers",
+    "newArrivals": "New Arrivals",
+    "viewAll": "View All",
+    "topRated": "Top Rated"
+  },
   "login": {
     "brand": "GLOW & BEAUTY ATELIER",
     "title": "Welcome Back",
@@ -127,6 +126,9 @@
     "rating": "Rating",
     "addToCart": "Add to Cart",
     "adding": "Adding...",
+    "minRate": "Minimum Rating",
+    "maxRate": "Maximum Rating",
+    "invalidRateRange": "Minimum rating cannot be greater than maximum rating",
     "addedToCart": "Product added to cart successfully!",
     "addToCartError": "Failed to add product to cart",
     "loginRequired": "Please login first!",
@@ -160,7 +162,6 @@
       "next": "Go to next page",
       "previous": "Go to previous page",
       "start-ellipsis": "More previous pages",
-    
       "end-ellipsis": "More following pages"
     }
   },

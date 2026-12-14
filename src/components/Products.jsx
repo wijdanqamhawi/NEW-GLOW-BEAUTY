@@ -62,13 +62,15 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
 
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
-  const [rate, setRate] = useState("");
+  const [minRate, setMinRate] = useState("");
+  const [maxRate, setMaxRate] = useState("");
   const [filterError, setFilterError] = useState("");
 
   const [appliedFilters, setAppliedFilters] = useState({
     minPrice: "",
     maxPrice: "",
-    rate: "",
+    minRate: "",
+    maxRate: "",
   });
 
   const limit = 8;
@@ -93,7 +95,8 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
     appliedFilters.minPrice,
     appliedFilters.maxPrice,
     appliedSearch,
-    appliedFilters.rate
+    appliedFilters.minRate,
+    appliedFilters.maxRate
   );
 
   const products = data?.data ?? [];
@@ -145,21 +148,39 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
       return;
     }
 
+    if (
+      minRate !== "" &&
+      maxRate !== "" &&
+      Number(minRate) > Number(maxRate)
+    ) {
+      setFilterError("products.invalidRateRange");
+      return;
+    }
+
     setFilterError("");
-    setAppliedFilters({ minPrice, maxPrice, rate });
+
+    setAppliedFilters({
+      minPrice,
+      maxPrice,
+      minRate,
+      maxRate,
+    });
+
     setPage(1);
   };
 
   const handleClearFilters = () => {
     setMinPrice("");
     setMaxPrice("");
-    setRate("");
+    setMinRate("");
+    setMaxRate("");
     setFilterError("");
 
     setAppliedFilters({
       minPrice: "",
       maxPrice: "",
-      rate: "",
+      minRate: "",
+      maxRate: "",
     });
 
     setPage(1);
@@ -183,10 +204,12 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
         }}
       >
         <Typography
-  variant="h4"
-  color="primary.main"
-  sx={{ fontSize: { xs: 24, sm: 28, md: 34 } }}
->
+          variant="h4"
+          color="primary.main"
+          sx={{
+            fontSize: { xs: 24, sm: 28, md: 34 },
+          }}
+        >
           {t("products.ourProducts")}
         </Typography>
 
@@ -219,8 +242,10 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
         setMinPrice={setMinPrice}
         maxPrice={maxPrice}
         setMaxPrice={setMaxPrice}
-        rate={rate}
-        setRate={setRate}
+        minRate={minRate}
+        setMinRate={setMinRate}
+        maxRate={maxRate}
+        setMaxRate={setMaxRate}
         filterError={filterError}
         setFilterError={setFilterError}
         handleApplyFilters={handleApplyFilters}
@@ -239,11 +264,11 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
         </Typography>
       ) : (
         <>
-           <Grid container spacing={{ xs: 2, md: 3 }}>
+          <Grid container spacing={{ xs: 2, md: 3 }}>
             {products.map((product) => (
               <Grid
                 key={product.id}
-             size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+                size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
               >
                 <ProductCard product={product} />
               </Grid>

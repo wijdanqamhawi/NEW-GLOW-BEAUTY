@@ -16,8 +16,10 @@ export default function ProductFilters({
     setMinPrice,
     maxPrice,
     setMaxPrice,
-    rate,
-    setRate,
+    minRate,
+    setMinRate,
+    maxRate,
+    setMaxRate,
     filterError,
     setFilterError,
     handleApplyFilters,
@@ -86,17 +88,43 @@ export default function ProductFilters({
 
                 <TextField
                     select
-                    label={t("products.rating")}
+                    label={t("products.minRate")}
                     size="small"
-                    value={rate}
-                    onChange={(e) => setRate(e.target.value)}
+                    value={minRate}
+                    onChange={(e) => {
+                        setMinRate(e.target.value);
+                        setFilterError("");
+                    }}
                     sx={{ width: { xs: "100%", md: 180 } }}
                 >
                     <MenuItem value="">
                         {t("products.allRatings")}
                     </MenuItem>
 
-                    {[5, 4, 3, 2, 1].map((value) => (
+                    {[0, 1, 2, 3, 4, 5].map((value) => (
+                        <MenuItem key={value} value={value}>
+                            {"★".repeat(value)}
+                            {"☆".repeat(5 - value)}
+                        </MenuItem>
+                    ))}
+                </TextField>
+
+                <TextField
+                    select
+                    label={t("products.maxRate")}
+                    size="small"
+                    value={maxRate}
+                    onChange={(e) => {
+                        setMaxRate(e.target.value);
+                        setFilterError("");
+                    }}
+                    sx={{ width: { xs: "100%", md: 180 } }}
+                >
+                    <MenuItem value="">
+                        {t("products.allRatings")}
+                    </MenuItem>
+
+                    {[0, 1, 2, 3, 4, 5].map((value) => (
                         <MenuItem key={value} value={value}>
                             {"★".repeat(value)}
                             {"☆".repeat(5 - value)}

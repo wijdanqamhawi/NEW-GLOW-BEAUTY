@@ -11,7 +11,8 @@ export default function useProducts(
   minPrice = "",
   maxPrice = "",
   search = "",
-  rate = ""
+  minRate = "",
+  maxRate = ""
 ) {
   const language = useLanguageStore((state) => state.language);
 
@@ -33,7 +34,8 @@ export default function useProducts(
       minPrice,
       maxPrice,
       searchTerm,
-      rate,
+      minRate,
+      maxRate,
     ],
 
     queryFn: () =>
@@ -47,7 +49,8 @@ export default function useProducts(
         ...(minPrice !== "" ? { minPrice: Number(minPrice) } : {}),
         ...(maxPrice !== "" ? { maxPrice: Number(maxPrice) } : {}),
         ...(searchTerm ? { search: searchTerm } : {}),
-        ...(rate !== "" ? { rate: Number(rate) } : {}),
+        ...(minRate !== "" ? { minRate: Number(minRate) } : {}),
+        ...(maxRate !== "" ? { maxRate: Number(maxRate) } : {}),
       }),
 
     staleTime: 1000 * 60 * 5,

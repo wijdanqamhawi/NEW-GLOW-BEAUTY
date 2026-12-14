@@ -32,17 +32,17 @@ export default function SendCodeUI({
     <Box
       sx={{
         minHeight: "100vh",
-        width: "100vw",
-        marginLeft: "calc(50% - 50vw)",
+        width: "100%",
         display: "flex",
         backgroundColor: "background.default",
         overflowX: "hidden",
+        boxSizing: "border-box",
       }}
     >
       <Box
         sx={{
           width: { md: "38%" },
-          height: "720px",
+          height: { md: "600px", lg: "720px" },
           flexShrink: 0,
           display: { xs: "none", md: "block" },
           backgroundImage: 'url("/images/login-beauty.png")',
@@ -59,6 +59,7 @@ export default function SendCodeUI({
         sx={{
           width: { xs: "100%", md: "calc(62% - 30px)" },
           minHeight: "100vh",
+          minWidth: 0,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -67,15 +68,17 @@ export default function SendCodeUI({
           boxSizing: "border-box",
         }}
       >
-        <Container maxWidth="sm">
+        <Container maxWidth="sm" disableGutters>
           <Box
             sx={{
               backgroundColor: "background.paper",
               boxShadow: 3,
               borderRadius: "28px",
-              p: { xs: 3, sm: 4 },
+              p: { xs: 2, sm: 4 },
+              width: "100%",
               maxWidth: "500px",
               mx: "auto",
+              boxSizing: "border-box",
             }}
           >
             <Box sx={{ textAlign: "center", mb: 2 }}>
@@ -104,7 +107,7 @@ export default function SendCodeUI({
                 textAlign: "center",
                 fontWeight: 700,
                 color: "text.primary",
-                fontSize: 30,
+                fontSize: { xs: 24, sm: 30 },
                 mb: 1,
               }}
             >
@@ -136,6 +139,7 @@ export default function SendCodeUI({
 
             <Box component="form" onSubmit={onSubmit}>
               <TextField
+                fullWidth
                 label={t("sendCode.email")}
                 placeholder={t("sendCode.emailPlaceholder")}
                 margin="normal"

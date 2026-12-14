@@ -39,15 +39,17 @@ export default function ResetPasswordUI({
     <Box
       sx={{
         minHeight: "100vh",
-        width: "100vw",
-        marginLeft: "calc(50% - 50vw)",
+        width: "100%",
         display: "flex",
         backgroundColor: "background.default",
+        overflowX: "hidden",
+        boxSizing: "border-box",
       }}
     >
       <Box
         sx={{
-          width: "42%",
+          width: { md: "42%" },
+          flexShrink: 0,
           display: { xs: "none", md: "block" },
           backgroundColor: "action.selected",
           backgroundImage: 'url("/images/login-beauty.png")',
@@ -62,20 +64,24 @@ export default function ResetPasswordUI({
       <Box
         sx={{
           width: { xs: "100%", md: "58%" },
+          minWidth: 0,
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          px: 3,
-          py: 5,
+          px: { xs: 2, md: 3 },
+          py: { xs: 3, md: 5 },
+          boxSizing: "border-box",
         }}
       >
-        <Container maxWidth="xs">
+        <Container maxWidth="xs" disableGutters>
           <Box
             sx={{
               backgroundColor: "background.paper",
-              p: 4,
+              p: { xs: 2, sm: 4 },
               borderRadius: "20px",
               boxShadow: 3,
+              width: "100%",
+              boxSizing: "border-box",
             }}
           >
             <Box
@@ -102,7 +108,10 @@ export default function ResetPasswordUI({
               fontWeight={700}
               textAlign="center"
               color="text.primary"
-              sx={{ mb: 1 }}
+              sx={{
+                mb: 1,
+                fontSize: { xs: 22, sm: 24 },
+              }}
             >
               {t("resetPassword.title")}
             </Typography>
@@ -129,6 +138,7 @@ export default function ResetPasswordUI({
 
             <Box component="form" onSubmit={onSubmit}>
               <TextField
+                fullWidth
                 label={t("resetPassword.email")}
                 placeholder={t("resetPassword.emailPlaceholder")}
                 {...register("email")}
@@ -151,6 +161,7 @@ export default function ResetPasswordUI({
               />
 
               <TextField
+                fullWidth
                 label={t("resetPassword.code")}
                 placeholder={t("resetPassword.codePlaceholder")}
                 {...register("code")}
@@ -173,6 +184,7 @@ export default function ResetPasswordUI({
               />
 
               <TextField
+                fullWidth
                 label={t("resetPassword.newPassword")}
                 placeholder={t("resetPassword.passwordPlaceholder")}
                 type="password"

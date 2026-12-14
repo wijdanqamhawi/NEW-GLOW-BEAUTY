@@ -62,18 +62,18 @@ export default function RegisterUI({
   return (
     <Box
       sx={{
-        width: "100vw",
+        width: "100%",
         minHeight: "100vh",
-        marginLeft: "calc(50% - 50vw)",
         display: "flex",
         backgroundColor: "background.default",
         overflowX: "hidden",
+        boxSizing: "border-box",
       }}
     >
       <Box
         sx={{
           width: { md: "38%" },
-          height: "720px",
+          height: { md: "600px", lg: "720px" },
           flexShrink: 0,
           display: { xs: "none", md: "block" },
           backgroundImage: 'url("/images/register-beauty.png")',
@@ -91,6 +91,7 @@ export default function RegisterUI({
         sx={{
           width: { xs: "100%", md: "calc(62% - 30px)" },
           minHeight: "100vh",
+          minWidth: 0,
 
           background: (theme) =>
             `linear-gradient(
@@ -405,6 +406,7 @@ export default function RegisterUI({
               <Box
                 sx={{
                   display: "flex",
+                  flexDirection: { xs: "column", sm: "row" },
                   gap: 1.5,
                 }}
               >

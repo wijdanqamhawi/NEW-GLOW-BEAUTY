@@ -38,8 +38,7 @@ export default function LoginUI({
     <Box
       sx={{
         minHeight: "100vh",
-        width: "100vw",
-        marginLeft: "calc(50% - 50vw)",
+        width: "100%",
         display: "flex",
         alignItems: "stretch",
         backgroundColor: "background.default",
@@ -50,7 +49,7 @@ export default function LoginUI({
       <Box
         sx={{
           width: { md: "38%" },
-          height: "720px",
+          height: { md: "600px", lg: "720px" },
           flexShrink: 0,
           display: { xs: "none", md: "block" },
           backgroundImage: 'url("/images/login-beauty.png")',
@@ -306,7 +305,11 @@ export default function LoginUI({
                 {t("login.orContinueWith")}
               </Divider>
 
-              <Box sx={{ display: "flex", gap: 2 }}>
+              <Box sx={{
+                display: "flex",
+                flexDirection: { xs: "column", sm: "row" },
+                gap: 2,
+              }}>
                 <Button
                   variant="outlined"
                   fullWidth

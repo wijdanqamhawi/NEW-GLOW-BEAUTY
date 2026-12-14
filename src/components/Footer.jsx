@@ -25,6 +25,7 @@ export default function Footer() {
     fontSize: 12,
     textDecoration: "none",
     mb: 0.8,
+    overflowWrap: "anywhere",
     "&:hover": {
       color: "primary.main",
     },
@@ -34,7 +35,7 @@ export default function Footer() {
     color: "text.primary",
     fontWeight: 600,
     fontSize: 13,
-    mb: 2,
+    mb: { xs: 1.5, md: 2 },
   };
 
   const socialIconStyle = {
@@ -50,9 +51,9 @@ export default function Footer() {
       component="footer"
       sx={{
         bgcolor: "background.default",
-        px: { xs: 3, md: 7 },
-        pt: 5,
-        pb: 4,
+        px: { xs: 2, sm: 3, md: 7 },
+        pt: { xs: 3, md: 5 },
+        pb: { xs: 3, md: 4 },
         borderTop: 1,
         borderColor: "divider",
       }}
@@ -61,13 +62,14 @@ export default function Footer() {
         sx={{
           display: "grid",
           gridTemplateColumns: {
-            xs: "1fr",
-            sm: "repeat(2, 1fr)",
-            md: "1.6fr repeat(3, 1fr)",
+            xs: "minmax(0, 1fr)",
+            sm: "repeat(2, minmax(0, 1fr))",
+            md: "minmax(0, 1.6fr) repeat(3, minmax(0, 1fr))",
           },
-          gap: 4,
+          gap: { xs: 3, md: 4 },
           maxWidth: 1300,
           mx: "auto",
+          textAlign: { xs: "center", sm: "start" },
         }}
       >
         <Box>
@@ -75,6 +77,11 @@ export default function Footer() {
             sx={{
               display: "flex",
               alignItems: "center",
+              justifyContent: {
+                xs: "center",
+                sm: "flex-start",
+              },
+              flexWrap: "wrap",
               gap: 1,
               mb: 2,
             }}
@@ -107,13 +114,24 @@ export default function Footer() {
               fontSize: 12,
               lineHeight: 1.9,
               maxWidth: 260,
+              mx: { xs: "auto", sm: 0 },
               mb: 2,
             }}
           >
             {t("footer.description")}
           </Typography>
 
-          <Box sx={{ display: "flex", gap: 1 }}>
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: {
+                xs: "center",
+                sm: "flex-start",
+              },
+              flexWrap: "wrap",
+              gap: 1,
+            }}
+          >
             <Tooltip title={t("footer.instagram")}>
               <IconButton
                 aria-label={t("footer.instagram")}
@@ -146,7 +164,6 @@ export default function Footer() {
           </Box>
         </Box>
 
-
         <Box>
           <Typography sx={titleStyle}>
             {t("footer.quickLinks")}
@@ -168,8 +185,6 @@ export default function Footer() {
             {t("footer.about")}
           </Link>
         </Box>
-
-      
 
         <Box>
           <Typography sx={titleStyle}>
@@ -195,8 +210,6 @@ export default function Footer() {
             {t("categories.allCategories")}
           </Link>
         </Box>
-
-       
 
         <Box>
           <Typography sx={titleStyle}>

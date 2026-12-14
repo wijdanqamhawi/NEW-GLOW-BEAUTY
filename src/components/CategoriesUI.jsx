@@ -13,7 +13,7 @@ export default function CategoriesUI({ categories = [] }) {
       sx={{
         py: 4,
         px: 2,
-        maxWidth: 1100,
+        maxWidth: 1400,
         mx: "auto",
       }}
     >
@@ -45,7 +45,7 @@ export default function CategoriesUI({ categories = [] }) {
           {categories.map((category) => (
             <Grid
               key={category.id}
-              size={{ xs: 12, sm: 6 }}
+            size={{ xs: 12, sm: 6, md: 3 }}
             >
               <CategoryItem category={category} />
             </Grid>

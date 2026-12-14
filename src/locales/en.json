@@ -18,15 +18,16 @@
   "title": "Welcome to Glow & Beauty",
   "subtitle": "Discover your favorite beauty products.",
   "welcomeBack": "Welcome Back!",
-  "collection": "THE BEAUTY COLLECTION",
-  "heroTitle": "Your Beauty,",
-  "heroHighlight": "Your Glow",
-  "heroDescription": "Discover your favorite skincare, makeup, and beauty essentials. Find everything you need to enhance your natural radiance.",
+  "collection": "DISCOVER OUR COLLECTION",
+   "heroTitle": "Everything You Need,",
+    "heroHighlight": "In One Place",
+    "heroDescription": "Discover a wide range of products, explore our categories, and enjoy the best shopping experience.",
   "exploreCategories": "Explore Categories",
   "deals": "Special Offers",
   "bestSellers": "Best Sellers",
   "newArrivals": "New Arrivals",
   "viewAll": "View All",
+  
   "topRated": "Top Rated"
 },
   "login": {
@@ -108,6 +109,7 @@
     "perfumes": "Perfumes",
     "bodyCare": "Body Care",
     "beautyProducts": "Beauty Products",
+    "allCategories": "All Categories",
     "beautyCare": "Beauty & Care",
     "loadError": "Failed to load categories"
   },
@@ -117,6 +119,7 @@
     "loadError": "Failed to load products",
     "loadProductError": "Failed to load product",
     "notFound": "Product not found.",
+    "allRatings": "All Ratings",
     "details": "Product Details",
     "price": "Price",
     "description": "Description",
@@ -156,6 +159,7 @@
       "next": "Go to next page",
       "previous": "Go to previous page",
       "start-ellipsis": "More previous pages",
+    
       "end-ellipsis": "More following pages"
     }
   },
@@ -236,7 +240,7 @@
   },
   "footer": {
     "brand": "Glow & Beauty",
-    "description": "Your Beauty. Your Glow. Curated luxury skincare, makeup, and fragrances made to illuminate your natural radiance.",
+    "description": "Discover a wide range of quality products for your everyday needs. Everything you need, in one place.",
     "quickLinks": "Quick Links",
     "home": "Home",
     "categories": "Categories",

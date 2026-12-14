@@ -1,8 +1,4 @@
-import {
-  Box,
-  Alert,
-  CircularProgress,
-} from "@mui/material";
+import { Box, Alert, CircularProgress } from "@mui/material";
 
 import { useAuthStore } from "../store/useAuthStore";
 import { useTranslation } from "react-i18next";
@@ -34,18 +30,8 @@ function Home() {
     );
   }
 
-  const categories = (data?.categories || []).filter(
-    (category) =>
-      category.id === 11 || category.id === 20
-  );
-
-  const categorySections = (
-    data?.categorySections || []
-  ).filter(
-    (section) =>
-      section.categoryId === 11 ||
-      section.categoryId === 20
-  );
+  const categories = data?.categories || [];
+  const categorySections = data?.categorySections || [];
 
   return (
     <Box

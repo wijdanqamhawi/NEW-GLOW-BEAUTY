@@ -1,8 +1,10 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import IconButton from "@mui/material/IconButton";
-import Link from "@mui/material/Link";
-import Tooltip from "@mui/material/Tooltip";
+import {
+  Box,
+  Typography,
+  IconButton,
+  Link,
+  Tooltip,
+} from "@mui/material";
 
 import { Link as RouterLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -11,8 +13,11 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import PinterestIcon from "@mui/icons-material/Pinterest";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 
+import useCategories from "../hooks/useCategories";
+
 export default function Footer() {
   const { t } = useTranslation();
+  const { data: categories = [] } = useCategories();
 
   const linkStyle = {
     display: "block",
@@ -23,6 +28,13 @@ export default function Footer() {
     "&:hover": {
       color: "primary.main",
     },
+  };
+
+  const titleStyle = {
+    color: "text.primary",
+    fontWeight: 600,
+    fontSize: 13,
+    mb: 2,
   };
 
   const socialIconStyle = {
@@ -37,7 +49,7 @@ export default function Footer() {
     <Box
       component="footer"
       sx={{
-        backgroundColor: "background.default",
+        bgcolor: "background.default",
         px: { xs: 3, md: 7 },
         pt: 5,
         pb: 4,
@@ -83,7 +95,6 @@ export default function Footer() {
                 fontFamily: "Georgia, serif",
                 fontSize: 18,
                 fontWeight: 600,
-                color: "text.primary",
               }}
             >
               {t("footer.brand")}
@@ -103,11 +114,7 @@ export default function Footer() {
           </Typography>
 
           <Box sx={{ display: "flex", gap: 1 }}>
-
-            <Tooltip
-              title={t("footer.instagram")}
-              placement="top"
-            >
+            <Tooltip title={t("footer.instagram")}>
               <IconButton
                 aria-label={t("footer.instagram")}
                 size="small"
@@ -117,10 +124,7 @@ export default function Footer() {
               </IconButton>
             </Tooltip>
 
-            <Tooltip
-              title={t("footer.pinterest")}
-              placement="top"
-            >
+            <Tooltip title={t("footer.pinterest")}>
               <IconButton
                 aria-label={t("footer.pinterest")}
                 size="small"
@@ -130,10 +134,7 @@ export default function Footer() {
               </IconButton>
             </Tooltip>
 
-            <Tooltip
-              title={t("footer.email")}
-              placement="top"
-            >
+            <Tooltip title={t("footer.email")}>
               <IconButton
                 aria-label={t("footer.email")}
                 size="small"
@@ -142,19 +143,12 @@ export default function Footer() {
                 <EmailOutlinedIcon sx={{ fontSize: 17 }} />
               </IconButton>
             </Tooltip>
-
           </Box>
         </Box>
 
+
         <Box>
-          <Typography
-            sx={{
-              color: "text.primary",
-              fontWeight: 600,
-              fontSize: 13,
-              mb: 2,
-            }}
-          >
+          <Typography sx={titleStyle}>
             {t("footer.quickLinks")}
           </Typography>
 
@@ -175,68 +169,37 @@ export default function Footer() {
           </Link>
         </Box>
 
+      
+
         <Box>
-          <Typography
-            sx={{
-              color: "text.primary",
-              fontWeight: 600,
-              fontSize: 13,
-              mb: 2,
-            }}
-          >
+          <Typography sx={titleStyle}>
             {t("footer.categories")}
           </Typography>
 
-          <Link
-            component={RouterLink}
-            to="/products/category/skincare"
-            sx={linkStyle}
-          >
-            {t("footer.skincare")}
-          </Link>
+          {categories.slice(0, 5).map((category) => (
+            <Link
+              key={category.id}
+              component={RouterLink}
+              to={`/products?categoryId=${category.id}`}
+              sx={linkStyle}
+            >
+              {category.name}
+            </Link>
+          ))}
 
           <Link
             component={RouterLink}
-            to="/products/category/makeup"
+            to="/categories"
             sx={linkStyle}
           >
-            {t("footer.makeup")}
-          </Link>
-
-          <Link
-            component={RouterLink}
-            to="/products/category/haircare"
-            sx={linkStyle}
-          >
-            {t("footer.haircare")}
-          </Link>
-
-          <Link
-            component={RouterLink}
-            to="/products/category/perfumes"
-            sx={linkStyle}
-          >
-            {t("footer.perfumes")}
-          </Link>
-
-          <Link
-            component={RouterLink}
-            to="/products/category/body-care"
-            sx={linkStyle}
-          >
-            {t("footer.bodyCare")}
+            {t("categories.allCategories")}
           </Link>
         </Box>
 
+       
+
         <Box>
-          <Typography
-            sx={{
-              color: "text.primary",
-              fontWeight: 600,
-              fontSize: 13,
-              mb: 2,
-            }}
-          >
+          <Typography sx={titleStyle}>
             {t("footer.customerSupport")}
           </Typography>
 
@@ -248,25 +211,17 @@ export default function Footer() {
             {t("footer.shippingPolicy")}
           </Link>
 
-          <Link
-            component={RouterLink}
-            to="/returns"
-            sx={linkStyle}
-          >
+          <Link component={RouterLink} to="/returns" sx={linkStyle}>
             {t("footer.returns")}
           </Link>
 
-          <Link
-            component={RouterLink}
-            to="/faq"
-            sx={linkStyle}
-          >
+          <Link component={RouterLink} to="/faq" sx={linkStyle}>
             {t("footer.faq")}
           </Link>
 
           <Link
             component={RouterLink}
-            to="/orders"
+            to="/profile/orders"
             sx={linkStyle}
           >
             {t("footer.orderStatus")}

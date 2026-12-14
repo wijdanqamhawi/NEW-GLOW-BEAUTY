@@ -3,24 +3,21 @@ import { getProducts } from "../api/productsApi";
 import { useLanguageStore } from "../store/useLanguageStore";
 
 export default function useProducts(
-  categoryId = 11,
+  categoryId = "",
   sortBy = null,
   ascending = true,
   page = 1,
   limit = 8,
   minPrice = "",
   maxPrice = "",
-  search = ""
+  search = "",
+  rate = ""
 ) {
   const language = useLanguageStore((state) => state.language);
 
-  const allowedCategories = [11, 20];
-
-  const selectedCategory = allowedCategories.includes(
-    Number(categoryId)
-  )
+  const selectedCategory = categoryId
     ? Number(categoryId)
-    : 11;
+    : "";
 
   const searchTerm = search.trim();
 
@@ -36,17 +33,21 @@ export default function useProducts(
       minPrice,
       maxPrice,
       searchTerm,
+      rate,
     ],
 
     queryFn: () =>
       getProducts({
-        categoryId: selectedCategory,
+        ...(selectedCategory
+          ? { categoryId: selectedCategory }
+          : {}),
         page,
         limit,
         ...(sortBy ? { sortBy, ascending } : {}),
         ...(minPrice !== "" ? { minPrice: Number(minPrice) } : {}),
         ...(maxPrice !== "" ? { maxPrice: Number(maxPrice) } : {}),
         ...(searchTerm ? { search: searchTerm } : {}),
+        ...(rate !== "" ? { rate: Number(rate) } : {}),
       }),
 
     staleTime: 1000 * 60 * 5,

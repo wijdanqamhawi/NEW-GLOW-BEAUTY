@@ -1,7 +1,4 @@
-import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
+import { Box, Grid, Typography, Button } from "@mui/material";
 
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -16,13 +13,7 @@ export default function HomeProductSection({
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const beautyProducts = products.filter(
-    (product) =>
-      product.categoryId === 11 ||
-      product.categoryId === 20
-  );
-
-  if (beautyProducts.length === 0) {
+  if (products.length === 0) {
     return null;
   }
 
@@ -57,7 +48,7 @@ export default function HomeProductSection({
       </Box>
 
       <Grid container spacing={3}>
-        {beautyProducts.map((product) => (
+        {products.map((product) => (
           <Grid
             key={product.id}
             size={{ xs: 12, sm: 6, md: 3 }}

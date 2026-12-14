@@ -8,9 +8,5 @@ export const getCategories = async () => {
     },
   });
 
-  const categories = response.data.response.data;
-
-  return categories.filter((category) =>
-    [11, 20].includes(Number(category.id))
-  );
+  return response.data.response.data;
 };

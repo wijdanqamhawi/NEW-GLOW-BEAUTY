@@ -182,7 +182,11 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
           mb: 3,
         }}
       >
-        <Typography variant="h4" color="primary.main">
+        <Typography
+  variant="h4"
+  color="primary.main"
+  sx={{ fontSize: { xs: 24, sm: 28, md: 34 } }}
+>
           {t("products.ourProducts")}
         </Typography>
 
@@ -235,11 +239,11 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
         </Typography>
       ) : (
         <>
-          <Grid container spacing={3}>
+           <Grid container spacing={{ xs: 2, md: 3 }}>
             {products.map((product) => (
               <Grid
                 key={product.id}
-                size={{ xs: 12, sm: 6, md: 3 }}
+             size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
               >
                 <ProductCard product={product} />
               </Grid>

@@ -38,16 +38,11 @@ export default function CartUI({
     );
   }
 
-  if (data?.items?.length === 0) {
+  if (!data?.items?.length) {
     return (
       <Box
         sx={{
-          display: "grid",
-          gridTemplateColumns: {
-            xs: "minmax(0, 1fr)",
-            lg: "minmax(0, 2fr) minmax(0, 1fr)",
-          },
-          gap: { xs: 2, md: 4 },
+          textAlign: "center",
           p: { xs: 2, md: 4 },
           minHeight: "60vh",
           backgroundColor: "background.default",
@@ -75,11 +70,11 @@ export default function CartUI({
       sx={{
         display: "grid",
         gridTemplateColumns: {
-          xs: "1fr",
-          md: "2fr 1fr",
+          xs: "minmax(0, 1fr)",
+          lg: "minmax(0, 2fr) minmax(0, 1fr)",
         },
-        gap: 4,
-        p: 4,
+        gap: { xs: 2, md: 4 },
+        p: { xs: 2, md: 4 },
         minHeight: "60vh",
         backgroundColor: "background.default",
       }}
@@ -102,6 +97,7 @@ export default function CartUI({
           >
             {t("cart.title")}
           </Typography>
+
           <Button
             variant="outlined"
             color="primary"
@@ -120,7 +116,7 @@ export default function CartUI({
           </Button>
         </Box>
 
-        {data?.items?.map((item) => (
+        {data.items.map((item) => (
           <CartItem
             key={item.productId}
             item={item}
@@ -128,7 +124,11 @@ export default function CartUI({
         ))}
       </Box>
 
-      <CartSummary cartTotal={data?.cartTotal ?? 0} />
+      <CartSummary
+        subTotal={data.subTotal ?? 0}
+        totalDiscount={data.totalDiscount ?? 0}
+        cartTotal={data.cartTotal ?? 0}
+      />
     </Box>
   );
 }

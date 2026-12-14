@@ -9,7 +9,11 @@ import {
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
-export default function CartSummary({ cartTotal }) {
+export default function CartSummary({
+  subTotal,
+  totalDiscount,
+  cartTotal,
+}) {
   const { t } = useTranslation();
 
   return (
@@ -39,6 +43,45 @@ export default function CartSummary({ cartTotal }) {
           justifyContent: "space-between",
           flexWrap: "wrap",
           gap: 1,
+          mt: 3,
+          mb: 2,
+        }}
+      >
+        <Typography color="text.secondary">
+          {t("cart.subTotal")}
+        </Typography>
+
+        <Typography>
+          ${Number(subTotal).toFixed(2)}
+        </Typography>
+      </Box>
+
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 1,
+          mb: 2,
+        }}
+      >
+        <Typography color="success.main">
+          {t("cart.totalDiscount")}
+        </Typography>
+
+        <Typography color="success.main">
+          ${Number(totalDiscount).toFixed(2)}
+        </Typography>
+      </Box>
+
+      <Divider />
+
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 1,
           my: 3,
         }}
       >
@@ -53,7 +96,7 @@ export default function CartSummary({ cartTotal }) {
             fontWeight: 700,
           }}
         >
-          ${cartTotal}
+          ${Number(cartTotal).toFixed(2)}
         </Typography>
       </Box>
 

@@ -4,6 +4,7 @@ import {
   Typography,
   IconButton,
   Tooltip,
+  Chip,
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
@@ -23,6 +24,10 @@ export default function CartItem({ item }) {
 
   const { mutate: removeItem, isPending: isRemoving } =
     useRemoveItem();
+
+  const price = Number(item.price);
+  const finalPrice = Number(item.finalPrice ?? item.price);
+  const discount = Number(item.discount ?? 0);
 
   const handleIncrease = () => {
     updateQuantity({
@@ -61,22 +66,75 @@ export default function CartItem({ item }) {
         gap: 2,
       }}
     >
-      <Box>
-        <Typography
-          variant="h6"
-          color="text.primary"
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          gap: 2,
+          flex: 1,
+          minWidth: 0,
+        }}
+      >
+        <Box
+          component="img"
+          src={item.productImage}
+          alt={item.productName}
           sx={{
-            fontWeight: 600,
-            fontSize: { xs: 16, md: 20 },
-            overflowWrap: "anywhere",
+            width: { xs: 80, md: 100 },
+            height: { xs: 80, md: 100 },
+            objectFit: "contain",
+            borderRadius: 2,
+            flexShrink: 0,
           }}
-        >
-          {item.productName}
-        </Typography>
+        />
 
-        <Typography color="text.secondary">
-          ${item.price} {t("cart.each")}
-        </Typography>
+        <Box sx={{ minWidth: 0 }}>
+          <Typography
+            variant="h6"
+            color="text.primary"
+            sx={{
+              fontWeight: 600,
+              fontSize: { xs: 16, md: 20 },
+              overflowWrap: "anywhere",
+              mb: 1,
+            }}
+          >
+            {item.productName}
+          </Typography>
+
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 1,
+            }}
+          >
+            {discount > 0 && (
+              <Typography
+                color="text.secondary"
+                sx={{ textDecoration: "line-through" }}
+              >
+                ${price.toFixed(2)}
+              </Typography>
+            )}
+
+            <Typography
+              color="primary.main"
+              sx={{ fontWeight: 700 }}
+            >
+              ${finalPrice.toFixed(2)} {t("cart.each")}
+            </Typography>
+
+            {discount > 0 && (
+              <Chip
+                label={`-${discount}%`}
+                color="primary"
+                size="small"
+              />
+            )}
+          </Box>
+        </Box>
       </Box>
 
       <Box
@@ -123,7 +181,7 @@ export default function CartItem({ item }) {
           fontWeight: 700,
         }}
       >
-        {t("cart.total")}: ${item.totalPrice}
+        {t("cart.total")}: ${Number(item.totalPrice).toFixed(2)}
       </Typography>
 
       <Tooltip title={t("cart.removeProduct")}>

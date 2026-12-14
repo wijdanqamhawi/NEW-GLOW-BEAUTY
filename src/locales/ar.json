@@ -189,6 +189,8 @@
     "decreaseQuantity": "تقليل الكمية",
     "removeProduct": "حذف المنتج",
     "each": "للقطعة",
+    "subTotal": "المجموع قبل الخصم",
+"totalDiscount": "إجمالي التوفير",
     "total": "الإجمالي",
     "clearCart": "إفراغ السلة",
     "clearing": "جارٍ إفراغ السلة...",

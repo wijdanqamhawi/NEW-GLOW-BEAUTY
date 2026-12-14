@@ -195,6 +195,8 @@
     "orderSummary": "Order Summary",
     "totalPrice": "Total Price",
     "checkout": "Checkout",
+    "subTotal": "Subtotal",
+"totalDiscount": "Total Discount",
     "removed": "Product removed successfully!",
     "cleared": "Cart cleared successfully!"
   },

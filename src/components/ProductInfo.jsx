@@ -20,15 +20,11 @@ export default function ProductInfo({ product }) {
 
   const navigate = useNavigate();
   const theme = useTheme();
+const price = Number(product.price);
+const finalPrice = Number(product.finalPrice ?? price);
+const discountPercentage = Number(product.discount ?? 0);
 
-  const price = Number(product.price);
-  const finalPrice = Number(product.finalPrice ?? price);
-
-  const hasDiscount = finalPrice < price;
-
-  const discountPercentage = hasDiscount
-    ? Math.round(((price - finalPrice) / price) * 100)
-    : 0;
+const hasDiscount = discountPercentage > 0;
 
   const {
     mutate: addToCart,

@@ -10,6 +10,7 @@ import {
   Divider,
   CircularProgress,
   Alert,
+  Chip,
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
@@ -45,12 +46,14 @@ export default function CheckoutUI({
   if (!cart?.items?.length) {
     return (
       <Box sx={{ textAlign: "center", py: { xs: 3, md: 6 } }}>
-        <Typography variant="h5"
+        <Typography
+          variant="h5"
           sx={{
             mb: { xs: 2, md: 4 },
             fontWeight: 700,
             fontSize: { xs: 24, sm: 28, md: 34 },
-          }}>
+          }}
+        >
           {t("cart.empty")}
         </Typography>
 
@@ -220,21 +223,69 @@ export default function CheckoutUI({
                 key={item.productId}
                 sx={{
                   display: "flex",
-                  justifyContent: "space-between",
                   alignItems: "center",
+                  flexWrap: "wrap",
                   gap: 2,
-                  mb: 2,
+                  mb: 3,
                 }}
               >
-                <Typography
-                  color="text.secondary"
-                  sx={{ overflowWrap: "anywhere", minWidth: 0 }}
-                >
-                  {item.productName} × {item.count}
-                </Typography>
+                <Box
+                  component="img"
+                  src={item.productImage}
+                  alt={item.productName}
+                  sx={{
+                    width: 65,
+                    height: 65,
+                    objectFit: "contain",
+                    borderRadius: 2,
+                  }}
+                />
 
-                <Typography color="text.primary">
-                  ${item.totalPrice}
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography
+                    color="text.primary"
+                    sx={{ overflowWrap: "anywhere" }}
+                  >
+                    {item.productName} × {item.count}
+                  </Typography>
+
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      flexWrap: "wrap",
+                      gap: 1,
+                      mt: 1,
+                    }}
+                  >
+                    {item.discount > 0 && (
+                      <Typography
+                        color="text.secondary"
+                        sx={{ textDecoration: "line-through" }}
+                      >
+                        ${Number(item.price).toFixed(2)}
+                      </Typography>
+                    )}
+
+                    <Typography color="primary.main">
+                      ${Number(item.finalPrice ?? item.price).toFixed(2)}
+                    </Typography>
+
+                    {item.discount > 0 && (
+                      <Chip
+                        label={`-${item.discount}%`}
+                        color="primary"
+                        size="small"
+                      />
+                    )}
+                  </Box>
+                </Box>
+
+                <Typography
+                  color="text.primary"
+                  sx={{ fontWeight: 600 }}
+                >
+                  ${Number(item.totalPrice).toFixed(2)}
                 </Typography>
               </Box>
             ))}
@@ -245,14 +296,51 @@ export default function CheckoutUI({
               sx={{
                 display: "flex",
                 justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 1,
+                mb: 2,
+              }}
+            >
+              <Typography color="text.secondary">
+                {t("cart.subTotal")}
+              </Typography>
+
+              <Typography>
+                ${Number(cart.subTotal ?? 0).toFixed(2)}
+              </Typography>
+            </Box>
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 1,
+                mb: 2,
+              }}
+            >
+              <Typography color="success.main">
+                {t("cart.totalDiscount")}
+              </Typography>
+
+              <Typography color="success.main">
+                ${Number(cart.totalDiscount ?? 0).toFixed(2)}
+              </Typography>
+            </Box>
+
+            <Divider sx={{ my: 2 }} />
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
                 alignItems: "center",
+                flexWrap: "wrap",
+                gap: 1,
                 mb: 3,
               }}
             >
-              <Typography
-                variant="h6"
-                color="text.primary"
-              >
+              <Typography variant="h6" color="text.primary">
                 {t("cart.totalPrice")}
               </Typography>
 
@@ -261,7 +349,7 @@ export default function CheckoutUI({
                 color="primary.main"
                 sx={{ fontWeight: 700 }}
               >
-                ${cart.cartTotal ?? 0}
+                ${Number(cart.cartTotal ?? 0).toFixed(2)}
               </Typography>
             </Box>
 

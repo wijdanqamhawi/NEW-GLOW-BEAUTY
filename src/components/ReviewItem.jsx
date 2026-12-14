@@ -10,19 +10,17 @@ export default function ReviewItem({ review }) {
   return (
     <Paper
       sx={{
-        p: 3,
-        mb: 2,
+        p: { xs: 2, md: 3 },
+        mb: { xs: 2, md: 3 },
         backgroundColor: "background.paper",
       }}
     >
       <Box sx={{ mb: 1 }}>
         <Typography
-          color="text.primary"
-          sx={{
-            fontWeight: 600,
-          }}
+          color="text.secondary"
+          sx={{ overflowWrap: "anywhere" }}
         >
-          {review.userName}
+          {review.comment}
         </Typography>
 
         <Typography
@@ -33,8 +31,8 @@ export default function ReviewItem({ review }) {
         >
           {review.createdAt
             ? new Date(review.createdAt).toLocaleDateString(
-                i18n.language === "ar" ? "ar-PS" : "en-US"
-              )
+              i18n.language === "ar" ? "ar-PS" : "en-US"
+            )
             : ""}
         </Typography>
       </Box>

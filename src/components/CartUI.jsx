@@ -42,8 +42,14 @@ export default function CartUI({
     return (
       <Box
         sx={{
-          textAlign: "center",
-          py: 10,
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "minmax(0, 1fr)",
+            lg: "minmax(0, 2fr) minmax(0, 1fr)",
+          },
+          gap: { xs: 2, md: 4 },
+          p: { xs: 2, md: 4 },
+          minHeight: "60vh",
           backgroundColor: "background.default",
         }}
       >
@@ -84,16 +90,18 @@ export default function CartUI({
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexWrap: "wrap",
+            gap: 2,
             mb: 3,
           }}
         >
           <Typography
             variant="h4"
             color="text.primary"
+            sx={{ fontSize: { xs: 24, sm: 28, md: 34 } }}
           >
             {t("cart.title")}
           </Typography>
-
           <Button
             variant="outlined"
             color="primary"

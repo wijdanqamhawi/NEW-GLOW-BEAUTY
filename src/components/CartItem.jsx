@@ -51,18 +51,25 @@ export default function CartItem({ item }) {
         backgroundColor: "background.paper",
         border: 1,
         borderColor: "divider",
-        p: 3,
+        p: { xs: 2, md: 3 },
         mb: 2,
         display: "flex",
+        flexDirection: { xs: "column", lg: "row" },
         justifyContent: "space-between",
-        alignItems: "center",
+        alignItems: { xs: "stretch", lg: "center" },
+        flexWrap: "wrap",
+        gap: 2,
       }}
     >
       <Box>
         <Typography
           variant="h6"
           color="text.primary"
-          sx={{ fontWeight: 600 }}
+          sx={{
+            fontWeight: 600,
+            fontSize: { xs: 16, md: 20 },
+            overflowWrap: "anywhere",
+          }}
         >
           {item.productName}
         </Typography>

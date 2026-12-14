@@ -19,7 +19,7 @@ export default function CartSummary({ cartTotal }) {
         backgroundColor: "background.paper",
         border: 1,
         borderColor: "divider",
-        p: 3,
+        p: { xs: 2, md: 3 },
         alignSelf: "start",
       }}
     >
@@ -37,6 +37,8 @@ export default function CartSummary({ cartTotal }) {
         sx={{
           display: "flex",
           justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: 1,
           my: 3,
         }}
       >

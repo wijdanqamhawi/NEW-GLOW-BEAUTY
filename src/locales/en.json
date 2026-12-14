@@ -15,10 +15,19 @@
     "lightMode": "Switch to light mode"
   },
   "home": {
-    "title": "Welcome to Glow & Beauty",
-    "subtitle": "Discover your favorite beauty products.",
-    "welcomeBack": "Welcome Back!"
-  },
+  "title": "Welcome to Glow & Beauty",
+  "subtitle": "Discover your favorite beauty products.",
+  "welcomeBack": "Welcome Back!",
+  "collection": "THE BEAUTY COLLECTION",
+  "heroTitle": "Your Beauty,",
+  "heroHighlight": "Your Glow",
+  "heroDescription": "Discover your favorite skincare, makeup, and beauty essentials. Find everything you need to enhance your natural radiance.",
+  "exploreCategories": "Explore Categories",
+  "deals": "Special Offers",
+  "bestSellers": "Best Sellers",
+  "newArrivals": "New Arrivals",
+  "topRated": "Top Rated"
+},
   "login": {
     "brand": "GLOW & BEAUTY ATELIER",
     "title": "Welcome Back",

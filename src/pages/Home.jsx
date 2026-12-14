@@ -1,48 +1,76 @@
-import { Box, Typography, Alert } from "@mui/material";
+import {
+  Box,
+  Alert,
+  CircularProgress,
+} from "@mui/material";
+
 import { useAuthStore } from "../store/useAuthStore";
 import { useTranslation } from "react-i18next";
+import useHome from "../hooks/useHome";
 
+import HomeSlider from "../components/HomeSlider";
 import Categories from "../components/Categories";
-import Products from "../components/Products";
+import HomeProductSection from "../components/HomeProductSection";
 
 function Home() {
   const token = useAuthStore((state) => state.token);
-
   const { t } = useTranslation();
+
+  const { data, isPending, isError } = useHome();
+
+  if (isPending) {
+    return (
+      <Box sx={{ textAlign: "center", py: 10 }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (isError) {
+    return (
+      <Alert severity="error">
+        {t("common.error")}
+      </Alert>
+    );
+  }
 
   return (
     <Box
       sx={{
         minHeight: "calc(100vh - 72px)",
-        backgroundColor: "background.default",
-        p: 5,
+        bgcolor: "background.default",
+        p: { xs: 2, md: 5 },
       }}
     >
-      {token ? (
-        <Alert severity="success">
+      {token && (
+        <Alert severity="success" sx={{ mb: 3 }}>
           {t("home.welcomeBack")}
         </Alert>
-      ) : null}
+      )}
 
-      <Typography
-        variant="h4"
-        color="text.primary"
-        sx={{
-          fontWeight: 700,
-        }}
-      >
-        {t("home.title")}
-      </Typography>
-
-      <Typography
-        color="text.secondary"
-        sx={{ mt: 2 }}
-      >
-        {t("home.subtitle")}
-      </Typography>
+      <HomeSlider categories={data?.categories || []} />
 
       <Categories />
-      <Products />
+
+      <HomeProductSection
+        title={t("home.deals")}
+        products={data?.deals || []}
+      />
+
+      <HomeProductSection
+        title={t("home.bestSellers")}
+        products={data?.bestSellers || []}
+      />
+
+      <HomeProductSection
+        title={t("home.newArrivals")}
+        products={data?.newArrivals || []}
+      />
+
+      <HomeProductSection
+        title={t("home.topRated")}
+        products={data?.topRated || []}
+      />
     </Box>
   );
 }

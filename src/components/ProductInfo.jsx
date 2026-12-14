@@ -2,6 +2,8 @@ import {
   Typography,
   Rating,
   Button,
+  Box,
+  Chip,
 } from "@mui/material";
 
 import { useTranslation } from "react-i18next";
@@ -18,6 +20,15 @@ export default function ProductInfo({ product }) {
 
   const navigate = useNavigate();
   const theme = useTheme();
+
+  const price = Number(product.price);
+  const finalPrice = Number(product.finalPrice ?? price);
+
+  const hasDiscount = finalPrice < price;
+
+  const discountPercentage = hasDiscount
+    ? Math.round(((price - finalPrice) / price) * 100)
+    : 0;
 
   const {
     mutate: addToCart,
@@ -82,16 +93,45 @@ export default function ProductInfo({ product }) {
         sx={{ mb: 2 }}
       />
 
-      <Typography
-        variant="h5"
-        color="primary.main"
+      <Box
         sx={{
-          fontWeight: 700,
+          display: "flex",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 2,
           mb: 3,
         }}
       >
-        ${product.price}
-      </Typography>
+        {hasDiscount && (
+          <Typography
+            variant="h6"
+            color="text.secondary"
+            sx={{
+              textDecoration: "line-through",
+            }}
+          >
+            ${price.toFixed(2)}
+          </Typography>
+        )}
+
+        <Typography
+          variant="h5"
+          color="primary.main"
+          sx={{
+            fontWeight: 700,
+          }}
+        >
+          ${finalPrice.toFixed(2)}
+        </Typography>
+
+        {hasDiscount && (
+          <Chip
+            label={`-${discountPercentage}%`}
+            color="primary"
+            size="small"
+          />
+        )}
+      </Box>
 
       <Typography
         color="text.secondary"

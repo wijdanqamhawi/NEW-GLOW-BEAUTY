@@ -11,9 +11,10 @@ export default function CategoriesUI({ categories = [] }) {
   return (
     <Box
       sx={{
-        p: { xs: 2, md: 4 },
-        backgroundColor: "background.default",
-        color: "text.primary",
+        py: 4,
+        px: 2,
+        maxWidth: 1100,
+        mx: "auto",
       }}
     >
       <Typography
@@ -22,7 +23,7 @@ export default function CategoriesUI({ categories = [] }) {
         sx={{
           mb: 4,
           textAlign: "center",
-          fontWeight: 600,
+          fontWeight: 700,
         }}
       >
         {t("categories.title")}
@@ -31,7 +32,7 @@ export default function CategoriesUI({ categories = [] }) {
       {categories.length === 0 ? (
         <Typography
           color="text.secondary"
-          textAlign="center"
+          sx={{ textAlign: "center" }}
         >
           {t("categories.empty")}
         </Typography>
@@ -39,12 +40,12 @@ export default function CategoriesUI({ categories = [] }) {
         <Grid
           container
           spacing={3}
-          justifyContent="center"
+          sx={{ justifyContent: "center" }}
         >
           {categories.map((category) => (
             <Grid
               key={category.id}
-              size={{ xs: 12, sm: 6, md: 4 }}
+              size={{ xs: 12, sm: 6 }}
             >
               <CategoryItem category={category} />
             </Grid>

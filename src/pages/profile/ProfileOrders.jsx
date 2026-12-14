@@ -40,7 +40,7 @@ export default function ProfileOrders() {
     <Paper
       elevation={2}
       sx={{
-        p: 4,
+        p: { xs: 2, md: 4 },
         border: 1,
         borderColor: "divider",
         backgroundColor: "background.paper",
@@ -61,8 +61,8 @@ export default function ProfileOrders() {
           {t("orders.empty")}
         </Alert>
       ) : (
-        <TableContainer>
-          <Table>
+        <TableContainer sx={{ width: "100%", overflowX: "auto" }}>
+          <Table  sx={{ minWidth: 600 }}>
             <TableHead>
               <TableRow>
                 <TableCell>{t("orders.orderId")}</TableCell>

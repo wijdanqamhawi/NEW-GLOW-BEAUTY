@@ -44,8 +44,13 @@ export default function CheckoutUI({
 
   if (!cart?.items?.length) {
     return (
-      <Box sx={{ textAlign: "center", py: 10 }}>
-        <Typography variant="h5" sx={{ mb: 3 }}>
+      <Box sx={{ textAlign: "center", py: { xs: 3, md: 6 } }}>
+        <Typography variant="h5"
+          sx={{
+            mb: { xs: 2, md: 4 },
+            fontWeight: 700,
+            fontSize: { xs: 24, sm: 28, md: 34 },
+          }}>
           {t("cart.empty")}
         </Typography>
 
@@ -66,14 +71,18 @@ export default function CheckoutUI({
       sx={{
         backgroundColor: "background.default",
         minHeight: "70vh",
-        py: 6,
+        py: { xs: 3, md: 6 },
       }}
     >
       <Container maxWidth="lg">
         <Typography
           variant="h4"
           color="primary.main"
-          sx={{ mb: 4, fontWeight: 700 }}
+          sx={{
+            mb: { xs: 2, md: 4 },
+            fontWeight: 700,
+            fontSize: { xs: 24, sm: 28, md: 34 },
+          }}
         >
           {t("checkout.title")}
         </Typography>
@@ -82,17 +91,17 @@ export default function CheckoutUI({
           sx={{
             display: "grid",
             gridTemplateColumns: {
-              xs: "1fr",
-              md: "1fr 1fr",
+              xs: "minmax(0, 1fr)",
+              md: "repeat(2, minmax(0, 1fr))",
             },
-            gap: 4,
+            gap: { xs: 2, md: 4 },
             alignItems: "start",
           }}
         >
           <Paper
             elevation={2}
             sx={{
-              p: 3,
+              p: { xs: 2, md: 3 },
               border: 1,
               borderColor: "divider",
               backgroundColor: "background.paper",
@@ -192,7 +201,7 @@ export default function CheckoutUI({
           <Paper
             elevation={2}
             sx={{
-              p: 3,
+              p: { xs: 2, md: 3 },
               border: 1,
               borderColor: "divider",
               backgroundColor: "background.paper",
@@ -217,7 +226,10 @@ export default function CheckoutUI({
                   mb: 2,
                 }}
               >
-                <Typography color="text.secondary">
+                <Typography
+                  color="text.secondary"
+                  sx={{ overflowWrap: "anywhere", minWidth: 0 }}
+                >
                   {item.productName} × {item.count}
                 </Typography>
 

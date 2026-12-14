@@ -1,25 +1,19 @@
-import Card from "@mui/material/Card";
-import CardActionArea from "@mui/material/CardActionArea";
-import CardMedia from "@mui/material/CardMedia";
-import CardContent from "@mui/material/CardContent";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import {
+  Card,
+  CardActionArea,
+  CardMedia,
+  CardContent,
+  Typography,
+  Box,
+} from "@mui/material";
 
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 export default function CategoryItem({ category }) {
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
-
-  const categoryNames = {
-    11: t("categories.beautyProducts"),
-    20: t("categories.beautyCare"),
-  };
-
-  const categoryName =
-    categoryNames[category.id] || category.name;
 
   const handleCategoryClick = () => {
     navigate(`/products?categoryId=${category.id}`);
@@ -29,14 +23,12 @@ export default function CategoryItem({ category }) {
     <Card
       sx={{
         height: "100%",
-        backgroundColor: "background.paper",
-        border: "1px solid",
+        bgcolor: "background.paper",
+        border: 1,
         borderColor: "divider",
         borderRadius: 4,
-        overflow: "hidden",
         boxShadow: 2,
-        transition: "transform 0.3s, box-shadow 0.3s",
-
+        transition: "0.3s",
         "&:hover": {
           transform: "translateY(-5px)",
           boxShadow: 6,
@@ -47,7 +39,7 @@ export default function CategoryItem({ category }) {
         <CardMedia
           component="img"
           image={category.image}
-          alt={categoryName}
+          alt={category.name}
           sx={{
             height: { xs: 200, md: 250 },
             objectFit: "cover",
@@ -63,13 +55,22 @@ export default function CategoryItem({ category }) {
               gap: 2,
             }}
           >
-            <Typography
-              variant="h6"
-              color="text.primary"
-              fontWeight={600}
-            >
-              {categoryName}
-            </Typography>
+            <Box>
+              <Typography variant="h6" fontWeight={600}>
+                {category.name}
+              </Typography>
+
+              {category.productsCount != null && (
+                <Typography
+                  variant="body2"
+                  color="text.secondary"
+                >
+                  {t("categories.productsCount", {
+                    count: category.productsCount,
+                  })}
+                </Typography>
+              )}
+            </Box>
 
             <ArrowForwardIcon
               sx={{

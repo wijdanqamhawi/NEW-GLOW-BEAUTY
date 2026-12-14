@@ -59,10 +59,19 @@ export default function ProductCard({ product }) {
             {product.name}
           </Typography>
 
-          <Rating
-            value={Number(product.rate ?? product.rating ?? 0)}
-            readOnly
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+         <Rating
+          value={Number(product.rate ?? product.rating ?? 0)}
+          precision={0.5}
+          readOnly
           />
+
+  {product.reviewsCount != null && (
+    <Typography variant="body2" color="text.secondary">
+      ({product.reviewsCount})
+    </Typography>
+  )}
+</Box>
 
           <Box
             sx={{

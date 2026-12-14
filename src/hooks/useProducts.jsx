@@ -7,7 +7,9 @@ export default function useProducts(
   sortBy = null,
   ascending = true,
   page = 1,
-  limit = 8
+  limit = 8,
+  minPrice = "",
+  maxPrice = ""
 ) {
   const language = useLanguageStore((state) => state.language);
 
@@ -28,6 +30,8 @@ export default function useProducts(
       ascending,
       page,
       limit,
+      minPrice,
+      maxPrice,
     ],
 
     queryFn: () =>
@@ -36,6 +40,8 @@ export default function useProducts(
         page,
         limit,
         ...(sortBy ? { sortBy, ascending } : {}),
+        ...(minPrice !== "" ? { minPrice: Number(minPrice) } : {}),
+        ...(maxPrice !== "" ? { maxPrice: Number(maxPrice) } : {}),
       }),
 
     staleTime: 1000 * 60 * 5,

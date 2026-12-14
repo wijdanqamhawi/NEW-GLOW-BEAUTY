@@ -9,6 +9,10 @@ import InputLabel from "@mui/material/InputLabel";
 import Select from "@mui/material/Select";
 import MenuItem from "@mui/material/MenuItem";
 import Pagination from "@mui/material/Pagination";
+import TextField from "@mui/material/TextField";
+import Button from "@mui/material/Button";
+import Paper from "@mui/material/Paper";
+import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -53,6 +57,16 @@ function ProductsContent({
   const [sortOption, setSortOption] = useState("");
   const [page, setPage] = useState(1);
 
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+
+  const [appliedFilters, setAppliedFilters] = useState({
+    minPrice: "",
+    maxPrice: "",
+  });
+
+  const [filterError, setFilterError] = useState("");
+
   const limit = 8;
 
   const sortOptions = {
@@ -71,7 +85,9 @@ function ProductsContent({
     selectedSort?.sortBy,
     selectedSort?.ascending,
     page,
-    limit
+    limit,
+    appliedFilters.minPrice,
+    appliedFilters.maxPrice
   );
 
   const products = data?.data ?? [];
@@ -94,6 +110,53 @@ function ProductsContent({
       top: 0,
       behavior: "smooth",
     });
+  };
+
+  const handleApplyFilters = (e) => {
+    e.preventDefault();
+
+    if (
+      (minPrice !== "" &&
+        (!Number.isFinite(Number(minPrice)) ||
+          Number(minPrice) < 0)) ||
+      (maxPrice !== "" &&
+        (!Number.isFinite(Number(maxPrice)) ||
+          Number(maxPrice) < 0))
+    ) {
+      setFilterError("products.invalidPrice");
+      return;
+    }
+
+    if (
+      minPrice !== "" &&
+      maxPrice !== "" &&
+      Number(minPrice) > Number(maxPrice)
+    ) {
+      setFilterError("products.invalidPriceRange");
+      return;
+    }
+
+    setFilterError("");
+
+    setAppliedFilters({
+      minPrice,
+      maxPrice,
+    });
+
+    setPage(1);
+  };
+
+  const handleClearFilters = () => {
+    setMinPrice("");
+    setMaxPrice("");
+
+    setAppliedFilters({
+      minPrice: "",
+      maxPrice: "",
+    });
+
+    setFilterError("");
+    setPage(1);
   };
 
   return (
@@ -196,6 +259,127 @@ function ProductsContent({
           </FormControl>
         </Box>
       </Box>
+
+     
+
+      <Paper
+        component="form"
+        onSubmit={handleApplyFilters}
+        noValidate
+        elevation={0}
+        sx={{
+          p: 3,
+          mb: 4,
+          border: 1,
+          borderColor: "divider",
+          backgroundColor: "background.paper",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            mb: 2,
+          }}
+        >
+          <FilterAltOutlinedIcon color="primary" />
+
+          <Typography
+            variant="h6"
+            color="primary.main"
+          >
+            {t("products.filter")}
+          </Typography>
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: {
+              xs: "column",
+              md: "row",
+            },
+            alignItems: {
+              xs: "stretch",
+              md: "center",
+            },
+            gap: 2,
+          }}
+        >
+          <TextField
+            label={t("products.minPrice")}
+            type="number"
+            size="small"
+            value={minPrice}
+            onChange={(e) => {
+              setMinPrice(e.target.value);
+              setFilterError("");
+            }}
+            slotProps={{
+              htmlInput: {
+                min: 0,
+                step: "any",
+              },
+            }}
+            sx={{
+              width: {
+                xs: "100%",
+                md: 180,
+              },
+            }}
+          />
+
+          <TextField
+            label={t("products.maxPrice")}
+            type="number"
+            size="small"
+            value={maxPrice}
+            onChange={(e) => {
+              setMaxPrice(e.target.value);
+              setFilterError("");
+            }}
+            slotProps={{
+              htmlInput: {
+                min: 0,
+                step: "any",
+              },
+            }}
+            sx={{
+              width: {
+                xs: "100%",
+                md: 180,
+              },
+            }}
+          />
+
+          <Button
+            type="submit"
+            variant="contained"
+          >
+            {t("products.applyFilters")}
+          </Button>
+
+          <Button
+            type="button"
+            variant="outlined"
+            onClick={handleClearFilters}
+          >
+            {t("products.clearFilters")}
+          </Button>
+        </Box>
+
+        {filterError && (
+          <Alert
+            severity="warning"
+            sx={{ mt: 2 }}
+          >
+            {t(filterError)}
+          </Alert>
+        )}
+      </Paper>
+
+  
 
       {isPending ? (
         <CircularProgress />

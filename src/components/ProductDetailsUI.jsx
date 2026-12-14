@@ -44,13 +44,13 @@ export default function ProductDetailsUI({
       sx={{
         minHeight: "100vh",
         backgroundColor: "background.default",
-        py: 6,
+        py: { xs: 3, md: 6 },
       }}
     >
       <Container maxWidth="lg">
         <Grid
           container
-          spacing={5}
+          spacing={{ xs: 3, md: 5 }}
           sx={{ alignItems: "center" }}
         >
           <Grid size={{ xs: 12, md: 6 }}>

@@ -82,6 +82,8 @@ export default function ProductInfo({ product }) {
         sx={{
           fontWeight: 700,
           mb: 2,
+          fontSize: { xs: 24, sm: 28, md: 34 },
+          overflowWrap: "anywhere",
         }}
       >
         {product.name}
@@ -138,6 +140,8 @@ export default function ProductInfo({ product }) {
         sx={{
           lineHeight: 1.9,
           mb: 3,
+          fontSize: { xs: 14, md: 16 },
+          overflowWrap: "anywhere",
         }}
       >
         {product.description}
@@ -149,8 +153,9 @@ export default function ProductInfo({ product }) {
         onClick={handleAddToCart}
         disabled={addToCartPending}
         sx={{
-          px: 5,
+          px: { xs: 3, md: 5 },
           py: 1.5,
+          width: { xs: "100%", sm: "auto" },
         }}
       >
         {addToCartPending

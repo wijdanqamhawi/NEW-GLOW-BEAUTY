@@ -1,13 +1,21 @@
 import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import ProductCard from "./ProductCard";
 
 export default function HomeProductSection({
   title,
   products = [],
+  categoryId,
 }) {
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+
   const beautyProducts = products.filter(
     (product) =>
       product.categoryId === 11 ||
@@ -20,16 +28,33 @@ export default function HomeProductSection({
 
   return (
     <Box sx={{ my: 5 }}>
-      <Typography
-        variant="h4"
-        color="primary.main"
+      <Box
         sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
           mb: 3,
-          fontWeight: 700,
         }}
       >
-        {title}
-      </Typography>
+        <Typography
+          variant="h4"
+          color="primary.main"
+          sx={{ fontWeight: 700 }}
+        >
+          {title}
+        </Typography>
+
+        {categoryId != null && (
+          <Button
+            variant="outlined"
+            onClick={() =>
+              navigate(`/products?categoryId=${categoryId}`)
+            }
+          >
+            {t("home.viewAll")}
+          </Button>
+        )}
+      </Box>
 
       <Grid container spacing={3}>
         {beautyProducts.map((product) => (

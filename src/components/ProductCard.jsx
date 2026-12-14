@@ -10,13 +10,10 @@ import { Link } from "react-router-dom";
 
 export default function ProductCard({ product }) {
   const price = Number(product.price);
+  const discount = Number(product.discount ?? 0);
   const finalPrice = Number(product.finalPrice ?? price);
 
-  const hasDiscount = finalPrice < price;
-
-  const discountPercentage = hasDiscount
-    ? Math.round(((price - finalPrice) / price) * 100)
-    : 0;
+  const hasDiscount = discount > 0;
 
   return (
     <Card
@@ -32,7 +29,7 @@ export default function ProductCard({ product }) {
       >
         {hasDiscount && (
           <Chip
-            label={`-${discountPercentage}%`}
+            label={`-${discount}%`}
             color="primary"
             size="small"
             sx={{

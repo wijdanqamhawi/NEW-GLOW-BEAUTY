@@ -12,16 +12,14 @@ import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-function HomeSlider({ categories = [] }) {
+function HomeSlider({ banners = [] }) {
   const [index, setIndex] = useState(0);
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
 
   const isArabic = i18n.language === "ar";
 
-  const slides = categories.filter(
-    (category) => category.id === 11 || category.id === 20
-  );
+  const slides = banners;
 
   useEffect(() => {
     if (slides.length <= 1) return;
@@ -36,6 +34,15 @@ function HomeSlider({ categories = [] }) {
   if (slides.length === 0) return null;
 
   const slide = slides[index % slides.length];
+
+  const handleBannerClick = () => {
+    if (
+      slide.linkType === "Category" &&
+      slide.linkValue != null
+    ) {
+      navigate(`/products?categoryId=${slide.linkValue}`);
+    }
+  };
 
   return (
     <Box
@@ -53,7 +60,7 @@ function HomeSlider({ categories = [] }) {
         borderColor: "divider",
       }}
     >
-      {/* Hero Text */}
+      
 
       <Box sx={{ flex: 1, width: "100%" }}>
         <Typography
@@ -118,13 +125,8 @@ function HomeSlider({ categories = [] }) {
         >
           <Button
             variant="contained"
-            onClick={() =>
-              navigate(`/products?categoryId=${slide.id}`)
-            }
-            sx={{
-              px: 4,
-              py: 1.3,
-            }}
+            onClick={() => navigate("/products")}
+            sx={{ px: 4, py: 1.3 }}
           >
             {t("cart.shopNow")}
           </Button>
@@ -132,17 +134,14 @@ function HomeSlider({ categories = [] }) {
           <Button
             variant="outlined"
             onClick={() => navigate("/categories")}
-            sx={{
-              px: 3,
-              py: 1.3,
-            }}
+            sx={{ px: 3, py: 1.3 }}
           >
             {t("home.exploreCategories")}
           </Button>
         </Box>
       </Box>
 
-      {/* Hero Image */}
+    
 
       <Box
         sx={{
@@ -158,18 +157,19 @@ function HomeSlider({ categories = [] }) {
         <Box
           component="img"
           src={slide.image}
-          alt={slide.name}
+          alt={slide.title}
+          onClick={handleBannerClick}
           sx={{
             width: "100%",
             height: "100%",
             objectFit: "contain",
-            mixBlendMode: "multiply",
+            cursor: "pointer",
             p: 4,
             boxSizing: "border-box",
           }}
         />
 
-        {/* Category Name */}
+     
 
         <Box
           sx={{
@@ -185,16 +185,23 @@ function HomeSlider({ categories = [] }) {
             justifyContent: "space-between",
           }}
         >
-          <Typography fontWeight={600}>
-            {slide.name}
-          </Typography>
+          <Box>
+            <Typography fontWeight={600}>
+              {slide.title}
+            </Typography>
+
+            <Typography
+              variant="body2"
+              color="text.secondary"
+            >
+              {slide.subtitle}
+            </Typography>
+          </Box>
 
           <IconButton
             color="primary"
             aria-label={t("cart.shopNow")}
-            onClick={() =>
-              navigate(`/products?categoryId=${slide.id}`)
-            }
+            onClick={handleBannerClick}
           >
             {isArabic ? (
               <ArrowBackIosNewIcon />
@@ -204,7 +211,7 @@ function HomeSlider({ categories = [] }) {
           </IconButton>
         </Box>
 
-        {/* Previous Slide */}
+       
 
         <IconButton
           aria-label={t("products.previous")}
@@ -227,8 +234,7 @@ function HomeSlider({ categories = [] }) {
           )}
         </IconButton>
 
-        {/* Next Slide */}
-
+       
         <IconButton
           aria-label={t("products.next")}
           onClick={() =>

@@ -52,17 +52,15 @@ function HomeSlider({ banners = [] }) {
         alignItems: "center",
         bgcolor: "background.paper",
         borderRadius: 4,
-        p: { xs: 3, md: 6 },
-        gap: 5,
-        mb: 5,
-        minHeight: 460,
+        p: { xs: 2, sm: 3, md: 6 },
+        gap: { xs: 3, md: 5 },
+        mb: { xs: 3, md: 5 },
+        minHeight: { xs: "auto", md: 460 },
         border: "1px solid",
         borderColor: "divider",
       }}
     >
-      
-
-      <Box sx={{ flex: 1, width: "100%" }}>
+      <Box sx={{ flex: 1, width: "100%", minWidth: 0 }}>
         <Typography
           sx={{
             display: "inline-block",
@@ -82,7 +80,7 @@ function HomeSlider({ banners = [] }) {
         <Typography
           component="h1"
           sx={{
-            fontSize: { xs: 38, md: 64 },
+            fontSize: { xs: 30, sm: 44, md: 64 },
             fontWeight: 700,
             lineHeight: 1.1,
             color: "text.primary",
@@ -93,7 +91,7 @@ function HomeSlider({ banners = [] }) {
 
         <Typography
           sx={{
-            fontSize: { xs: 38, md: 64 },
+            fontSize: { xs: 30, sm: 44, md: 64 },
             fontWeight: 500,
             fontStyle: "italic",
             lineHeight: 1.2,
@@ -106,11 +104,11 @@ function HomeSlider({ banners = [] }) {
         <Typography
           color="text.secondary"
           sx={{
-            mt: 3,
-            mb: 4,
+            mt: { xs: 2, md: 3 },
+            mb: { xs: 3, md: 4 },
             maxWidth: 420,
             lineHeight: 1.9,
-            fontSize: 16,
+            fontSize: { xs: 14, md: 16 },
           }}
         >
           {t("home.heroDescription")}
@@ -119,6 +117,7 @@ function HomeSlider({ banners = [] }) {
         <Box
           sx={{
             display: "flex",
+            flexDirection: { xs: "column", sm: "row" },
             flexWrap: "wrap",
             gap: 2,
           }}
@@ -141,13 +140,11 @@ function HomeSlider({ banners = [] }) {
         </Box>
       </Box>
 
-    
-
       <Box
         sx={{
           position: "relative",
           width: { xs: "100%", md: "50%" },
-          height: { xs: 320, md: 430 },
+          height: { xs: 260, sm: 350, md: 430 },
           borderRadius: 4,
           overflow: "hidden",
           background:
@@ -164,35 +161,43 @@ function HomeSlider({ banners = [] }) {
             height: "100%",
             objectFit: "contain",
             cursor: "pointer",
-            p: 4,
+            p: { xs: 2, md: 4 },
             boxSizing: "border-box",
           }}
         />
 
-     
-
         <Box
           sx={{
             position: "absolute",
-            bottom: 16,
-            left: 16,
-            right: 16,
+            bottom: { xs: 8, md: 16 },
+            left: { xs: 8, md: 16 },
+            right: { xs: 8, md: 16 },
             bgcolor: "background.paper",
             borderRadius: 3,
-            p: 2,
+            p: { xs: 1.5, md: 2 },
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
           }}
         >
-          <Box>
-            <Typography fontWeight={600}>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography
+              fontWeight={600}
+              sx={{
+                fontSize: { xs: 14, md: 16 },
+                overflowWrap: "anywhere",
+              }}
+            >
               {slide.title}
             </Typography>
 
             <Typography
               variant="body2"
               color="text.secondary"
+              sx={{
+                fontSize: { xs: 12, md: 14 },
+                overflowWrap: "anywhere",
+              }}
             >
               {slide.subtitle}
             </Typography>
@@ -210,8 +215,6 @@ function HomeSlider({ banners = [] }) {
             )}
           </IconButton>
         </Box>
-
-       
 
         <IconButton
           aria-label={t("products.previous")}
@@ -234,7 +237,6 @@ function HomeSlider({ banners = [] }) {
           )}
         </IconButton>
 
-       
         <IconButton
           aria-label={t("products.next")}
           onClick={() =>

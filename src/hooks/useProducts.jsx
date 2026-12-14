@@ -9,7 +9,8 @@ export default function useProducts(
   page = 1,
   limit = 8,
   minPrice = "",
-  maxPrice = ""
+  maxPrice = "",
+  search = ""
 ) {
   const language = useLanguageStore((state) => state.language);
 
@@ -20,6 +21,8 @@ export default function useProducts(
   )
     ? Number(categoryId)
     : 11;
+
+  const searchTerm = search.trim();
 
   return useQuery({
     queryKey: [
@@ -32,6 +35,7 @@ export default function useProducts(
       limit,
       minPrice,
       maxPrice,
+      searchTerm,
     ],
 
     queryFn: () =>
@@ -42,6 +46,7 @@ export default function useProducts(
         ...(sortBy ? { sortBy, ascending } : {}),
         ...(minPrice !== "" ? { minPrice: Number(minPrice) } : {}),
         ...(maxPrice !== "" ? { maxPrice: Number(maxPrice) } : {}),
+        ...(searchTerm ? { search: searchTerm } : {}),
       }),
 
     staleTime: 1000 * 60 * 5,

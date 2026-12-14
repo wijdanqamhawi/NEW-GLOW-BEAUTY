@@ -12,7 +12,9 @@ import Pagination from "@mui/material/Pagination";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
+
 import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
+import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -57,6 +59,11 @@ function ProductsContent({
   const [sortOption, setSortOption] = useState("");
   const [page, setPage] = useState(1);
 
+  
+  const [searchInput, setSearchInput] = useState("");
+  const [appliedSearch, setAppliedSearch] = useState("");
+
+  
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
 
@@ -87,7 +94,8 @@ function ProductsContent({
     page,
     limit,
     appliedFilters.minPrice,
-    appliedFilters.maxPrice
+    appliedFilters.maxPrice,
+    appliedSearch
   );
 
   const products = data?.data ?? [];
@@ -98,11 +106,27 @@ function ProductsContent({
     totalCount / currentLimit
   );
 
+  
+  const handleSearch = (e) => {
+    e.preventDefault();
+
+    setAppliedSearch(searchInput.trim());
+    setPage(1);
+  };
+
+  const handleClearSearch = () => {
+    setSearchInput("");
+    setAppliedSearch("");
+    setPage(1);
+  };
+
+
   const handleSortChange = (e) => {
     setSortOption(e.target.value);
     setPage(1);
   };
 
+  
   const handlePageChange = (event, value) => {
     setPage(value);
 
@@ -112,6 +136,7 @@ function ProductsContent({
     });
   };
 
+  
   const handleApplyFilters = (e) => {
     e.preventDefault();
 
@@ -146,6 +171,7 @@ function ProductsContent({
     setPage(1);
   };
 
+
   const handleClearFilters = () => {
     setMinPrice("");
     setMaxPrice("");
@@ -166,6 +192,8 @@ function ProductsContent({
         backgroundColor: "background.default",
       }}
     >
+   
+
       <Box
         sx={{
           display: "flex",
@@ -261,6 +289,86 @@ function ProductsContent({
       </Box>
 
      
+
+      <Paper
+        component="form"
+        onSubmit={handleSearch}
+        elevation={0}
+        sx={{
+          p: 3,
+          mb: 3,
+          border: 1,
+          borderColor: "divider",
+          backgroundColor: "background.paper",
+        }}
+      >
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
+            mb: 2,
+          }}
+        >
+          <SearchOutlinedIcon color="primary" />
+
+          <Typography
+            variant="h6"
+            color="primary.main"
+          >
+            {t("products.search")}
+          </Typography>
+        </Box>
+
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: {
+              xs: "column",
+              sm: "row",
+            },
+            alignItems: {
+              xs: "stretch",
+              sm: "center",
+            },
+            gap: 2,
+          }}
+        >
+          <TextField
+            label={t("products.search")}
+            placeholder={t("products.searchPlaceholder")}
+            value={searchInput}
+            onChange={(e) =>
+              setSearchInput(e.target.value)
+            }
+            size="small"
+            sx={{
+              width: {
+                xs: "100%",
+                sm: 400,
+              },
+            }}
+          />
+
+          <Button
+            type="submit"
+            variant="contained"
+            startIcon={<SearchOutlinedIcon />}
+          >
+            {t("products.searchButton")}
+          </Button>
+
+          <Button
+            type="button"
+            variant="outlined"
+            onClick={handleClearSearch}
+          >
+            {t("products.clearSearch")}
+          </Button>
+        </Box>
+      </Paper>
+
+    
 
       <Paper
         component="form"
@@ -379,7 +487,7 @@ function ProductsContent({
         )}
       </Paper>
 
-  
+   
 
       {isPending ? (
         <CircularProgress />
@@ -403,6 +511,8 @@ function ProductsContent({
               </Grid>
             ))}
           </Grid>
+
+        
 
           <Box
             sx={{

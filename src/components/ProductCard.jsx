@@ -46,7 +46,7 @@ export default function ProductCard({ product }) {
           image={product.image}
           alt={product.name}
           sx={{
-            height: 220,
+            height: { xs: 180, sm: 200, md: 220 },
             objectFit: "contain",
           }}
         />
@@ -55,32 +55,44 @@ export default function ProductCard({ product }) {
           <Typography
             variant="h6"
             color="text.primary"
+            sx={{
+              fontSize: { xs: 16, md: 20 },
+              overflowWrap: "anywhere",
+            }}
           >
             {product.name}
           </Typography>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 1,
+            }}
+          >
+            <Rating
+              value={Number(product.rate ?? product.rating ?? 0)}
+              precision={0.5}
+              readOnly
+            />
 
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-         <Rating
-          value={Number(product.rate ?? product.rating ?? 0)}
-          precision={0.5}
-          readOnly
-          />
-
-  {product.reviewsCount != null && (
-    <Typography variant="body2" color="text.secondary">
-      ({product.reviewsCount})
-    </Typography>
-  )}
-</Box>
+            {product.reviewsCount != null && (
+              <Typography variant="body2" color="text.secondary">
+                ({product.reviewsCount})
+              </Typography>
+            )}
+          </Box>
 
           <Box
             sx={{
               display: "flex",
               alignItems: "center",
-              gap: 2,
+              flexWrap: "wrap",
+              gap: { xs: 1, md: 2 },
               mt: 1,
             }}
           >
+
             {hasDiscount && (
               <Typography
                 color="text.secondary"

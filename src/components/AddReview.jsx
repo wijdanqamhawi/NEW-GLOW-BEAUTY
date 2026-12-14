@@ -56,18 +56,17 @@ export default function AddReview({ productId }) {
           setComment("");
         },
 
-        onError: (error) => {
-          const message = error.response?.data?.message;
+       onError: (error) => {
+  const message = error.response?.data?.message;
 
-          if (
-            message ===
-            "You can only review products you have received."
-          ) {
-            toast.error(t("reviews.notEligible"));
-          } else {
-            toast.error(t("common.error"));
-          }
-        },
+  if (message === "You can only review products you have received.") {
+    toast.error(t("reviews.notEligible"));
+  } else if (message === "You have already reviewed this product.") {
+    toast.error(t("reviews.alreadyReviewed"));
+  } else {
+    toast.error(t("common.error"));
+  }
+},
       }
     );
   };

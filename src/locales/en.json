@@ -171,6 +171,7 @@
     "comment": "Comment",
     "commentPlaceholder": "Write your review",
     "submit": "Submit Review",
+    "alreadyReviewed": "You have already reviewed this product.",
     "success": "Review submitted successfully!",
     "notEligible": "You can only review products you have received."
   },

@@ -12,13 +12,18 @@ export default function useProducts(
   maxPrice = "",
   search = "",
   minRate = "",
-  maxRate = ""
+  maxRate = "",
+  brandId = ""
 ) {
   const language = useLanguageStore((state) => state.language);
 
   const selectedCategory = categoryId
     ? Number(categoryId)
     : "";
+  const selectedBrand = brandId
+    ? Number(brandId)
+    : "";
+
 
   const searchTerm = search.trim();
 
@@ -36,12 +41,16 @@ export default function useProducts(
       searchTerm,
       minRate,
       maxRate,
+      selectedBrand,
     ],
 
     queryFn: () =>
       getProducts({
         ...(selectedCategory
           ? { categoryId: selectedCategory }
+          : {}),
+        ...(selectedBrand
+          ? { brandId: selectedBrand }
           : {}),
         page,
         limit,

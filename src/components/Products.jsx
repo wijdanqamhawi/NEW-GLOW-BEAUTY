@@ -12,6 +12,7 @@ import { useSearchParams } from "react-router-dom";
 
 import useProducts from "../hooks/useProducts";
 import useCategories from "../hooks/useCategories";
+import useBrands from "../hooks/useBrands";
 
 import ProductCard from "./ProductCard";
 import ProductSearch from "./ProductSearch";
@@ -53,6 +54,13 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
     isPending: categoriesLoading,
     isError: categoriesError,
   } = useCategories();
+  const {
+    data: brands = [],
+    isPending: brandsLoading,
+    isError: brandsError,
+  } = useBrands(categoryId);
+
+  const [brandId, setBrandId] = useState("");
 
   const [page, setPage] = useState(1);
   const [sortOption, setSortOption] = useState("");
@@ -96,7 +104,8 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
     appliedFilters.maxPrice,
     appliedSearch,
     appliedFilters.minRate,
-    appliedFilters.maxRate
+    appliedFilters.maxRate,
+    brandId
   );
 
   const products = data?.data ?? [];
@@ -118,6 +127,10 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
 
   const handleSortChange = (e) => {
     setSortOption(e.target.value);
+    setPage(1);
+  };
+  const handleBrandChange = (e) => {
+    setBrandId(e.target.value);
     setPage(1);
   };
 
@@ -221,6 +234,11 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
           handleSortChange={handleSortChange}
           categoriesLoading={categoriesLoading}
           categoriesError={categoriesError}
+          brands={brands}
+          brandId={brandId}
+          handleBrandChange={handleBrandChange}
+          brandsLoading={brandsLoading}
+          brandsError={brandsError}
         />
       </Box>
 

@@ -9,6 +9,11 @@ export default function ProductSort({
     handleSortChange,
     categoriesLoading,
     categoriesError,
+    brands = [],
+    brandId = "",
+    handleBrandChange,
+    brandsLoading,
+    brandsError,
 }) {
     const { t } = useTranslation();
 
@@ -49,6 +54,28 @@ export default function ProductSort({
                         value={Number(category.id)}
                     >
                         {category.name}
+                    </MenuItem>
+                ))}
+            </TextField>
+            <TextField
+                select
+                label={t("products.brands")}
+                value={brandId}
+                onChange={handleBrandChange}
+                disabled={brandsLoading || brandsError}
+                size="small"
+                sx={{ width: { xs: "100%", sm: 200 } }}
+            >
+                <MenuItem value="">
+                    {t("products.allBrands")}
+                </MenuItem>
+
+                {brands.map((brand) => (
+                    <MenuItem
+                        key={brand.id}
+                        value={Number(brand.id)}
+                    >
+                        {brand.name}
                     </MenuItem>
                 ))}
             </TextField>

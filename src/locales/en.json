@@ -114,6 +114,8 @@
     "loadError": "Failed to load categories"
   },
   "products": {
+     "brands": "Brands",
+       "allBrands": "All Brands",
     "title": "All Products",
     "ourProducts": "Our Products",
     "loadError": "Failed to load products",

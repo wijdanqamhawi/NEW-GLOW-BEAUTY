@@ -116,6 +116,8 @@
   "products": {
     "brands": "العلامات التجارية",
 "allBrands": "جميع العلامات التجارية",
+"subCategories": "التصنيفات الفرعية",
+"allSubCategories": "جميع التصنيفات الفرعية",
     "title": "جميع المنتجات",
     "ourProducts": "منتجاتنا",
     "loadError": "فشل تحميل المنتجات",

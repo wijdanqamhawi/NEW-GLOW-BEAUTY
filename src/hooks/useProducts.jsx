@@ -13,7 +13,8 @@ export default function useProducts(
   search = "",
   minRate = "",
   maxRate = "",
-  brandId = ""
+  brandId = "",
+  subCategoryId = ""
 ) {
   const language = useLanguageStore((state) => state.language);
 
@@ -23,7 +24,9 @@ export default function useProducts(
   const selectedBrand = brandId
     ? Number(brandId)
     : "";
-
+const selectedSubCategory = subCategoryId
+  ? Number(subCategoryId)
+  : "";
 
   const searchTerm = search.trim();
 
@@ -42,6 +45,8 @@ export default function useProducts(
       minRate,
       maxRate,
       selectedBrand,
+      selectedSubCategory,
+      
     ],
 
     queryFn: () =>
@@ -52,6 +57,9 @@ export default function useProducts(
         ...(selectedBrand
           ? { brandId: selectedBrand }
           : {}),
+          ...(selectedSubCategory
+  ? { subCategoryId: selectedSubCategory }
+  : {}),
         page,
         limit,
         ...(sortBy ? { sortBy, ascending } : {}),

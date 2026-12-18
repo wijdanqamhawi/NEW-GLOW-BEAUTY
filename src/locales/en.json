@@ -116,6 +116,8 @@
   "products": {
      "brands": "Brands",
        "allBrands": "All Brands",
+       "subCategories": "Subcategories",
+"allSubCategories": "All Subcategories",
     "title": "All Products",
     "ourProducts": "Our Products",
     "loadError": "Failed to load products",

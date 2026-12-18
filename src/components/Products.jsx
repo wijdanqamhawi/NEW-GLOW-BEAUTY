@@ -13,6 +13,7 @@ import { useSearchParams } from "react-router-dom";
 import useProducts from "../hooks/useProducts";
 import useCategories from "../hooks/useCategories";
 import useBrands from "../hooks/useBrands";
+import useSubCategories from "../hooks/useSubCategories";
 
 import ProductCard from "./ProductCard";
 import ProductSearch from "./ProductSearch";
@@ -59,6 +60,13 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
     isPending: brandsLoading,
     isError: brandsError,
   } = useBrands(categoryId);
+  const {
+  data: subCategories = [],
+  isPending: subCategoriesLoading,
+  isError: subCategoriesError,
+} = useSubCategories(categoryId);
+
+const [subCategoryId, setSubCategoryId] = useState("");
 
   const [brandId, setBrandId] = useState("");
 
@@ -105,7 +113,8 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
     appliedSearch,
     appliedFilters.minRate,
     appliedFilters.maxRate,
-    brandId
+    brandId,
+    subCategoryId
   );
 
   const products = data?.data ?? [];
@@ -133,6 +142,10 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
     setBrandId(e.target.value);
     setPage(1);
   };
+  const handleSubCategoryChange = (e) => {
+  setSubCategoryId(e.target.value);
+  setPage(1);
+};
 
   const handlePageChange = (event, value) => {
     setPage(value);
@@ -239,6 +252,11 @@ function ProductsContent({ categoryId, handleCategoryChange }) {
           handleBrandChange={handleBrandChange}
           brandsLoading={brandsLoading}
           brandsError={brandsError}
+          subCategories={subCategories}
+subCategoryId={subCategoryId}
+handleSubCategoryChange={handleSubCategoryChange}
+subCategoriesLoading={subCategoriesLoading}
+subCategoriesError={subCategoriesError}
         />
       </Box>
 

@@ -14,6 +14,11 @@ export default function ProductSort({
     handleBrandChange,
     brandsLoading,
     brandsError,
+    subCategories = [],
+subCategoryId = "",
+handleSubCategoryChange,
+subCategoriesLoading,
+subCategoriesError,
 }) {
     const { t } = useTranslation();
 
@@ -79,6 +84,28 @@ export default function ProductSort({
                     </MenuItem>
                 ))}
             </TextField>
+            <TextField
+    select
+    label={t("products.subCategories")}
+    value={subCategoryId}
+    onChange={handleSubCategoryChange}
+    disabled={!categoryId || subCategoriesLoading || subCategoriesError}
+    size="small"
+    sx={{ width: { xs: "100%", sm: 200 } }}
+>
+    <MenuItem value="">
+        {t("products.allSubCategories")}
+    </MenuItem>
+
+    {subCategories.map((subCategory) => (
+        <MenuItem
+            key={subCategory.id}
+            value={Number(subCategory.id)}
+        >
+            {subCategory.name}
+        </MenuItem>
+    ))}
+</TextField>
 
             <TextField
                 select

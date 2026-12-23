@@ -1,5 +1,5 @@
-import { Box, Alert, CircularProgress } from "@mui/material";
-
+import { Box, Alert,Skeleton } from "@mui/material";
+import ProductSkeleton from "../components/ProductSkeleton";
 import { useAuthStore } from "../store/useAuthStore";
 import { useTranslation } from "react-i18next";
 import useHome from "../hooks/useHome";
@@ -15,12 +15,27 @@ function Home() {
   const { data, isPending, isError } = useHome();
 
   if (isPending) {
-    return (
-      <Box sx={{ textAlign: "center", py: 10 }}>
-        <CircularProgress />
-      </Box>
-    );
-  }
+  return (
+    <Box sx={{ p: { xs: 2, md: 5 } }}>
+      <Skeleton
+        variant="rounded"
+        animation="wave"
+        sx={{
+          height: { xs: 300, md: 450 },
+          mb: 4,
+        }}
+      />
+
+      <Skeleton width="30%" height={50} />
+
+      <ProductSkeleton count={4} />
+
+      <Skeleton width="30%" height={50} sx={{ mt: 4 }} />
+
+      <ProductSkeleton count={4} />
+    </Box>
+  );
+}
 
   if (isError) {
     return (

@@ -4,8 +4,8 @@ import {
   Grid,
   Typography,
   Alert,
-  CircularProgress,
 } from "@mui/material";
+import ProductSkeleton from "./ProductSkeleton";
 
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -288,8 +288,8 @@ subCategoriesError={subCategoriesError}
         handleClearFilters={handleClearFilters}
       />
 
-      {isPending ? (
-        <CircularProgress />
+     {isPending ? (
+  <ProductSkeleton count={8} />
       ) : isError ? (
         <Alert severity="error">
           {t("products.loadError")}

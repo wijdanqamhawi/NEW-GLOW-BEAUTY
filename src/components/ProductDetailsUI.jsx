@@ -2,7 +2,7 @@ import {
   Box,
   Container,
   Grid,
-  CircularProgress,
+Skeleton,
   Alert,
 } from "@mui/material";
 
@@ -19,9 +19,37 @@ export default function ProductDetailsUI({
 }) {
   const { t } = useTranslation();
 
-  if (isPending) {
-    return <CircularProgress />;
-  }
+ if (isPending) {
+  return (
+    <Container maxWidth="lg" sx={{ py: 6 }}>
+      <Grid container spacing={4} alignItems="center">
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Skeleton
+            variant="rounded"
+            animation="wave"
+            sx={{ height: { xs: 250, md: 400 } }}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 6 }}>
+          <Skeleton width="80%" height={50} animation="wave" />
+          <Skeleton width="40%" height={30} animation="wave" />
+          <Skeleton width="30%" height={50} animation="wave" />
+          <Skeleton width="100%" height={30} animation="wave" />
+          <Skeleton width="90%" height={30} animation="wave" />
+
+          <Skeleton
+            variant="rounded"
+            width={150}
+            height={45}
+            animation="wave"
+            sx={{ mt: 2 }}
+          />
+        </Grid>
+      </Grid>
+    </Container>
+  );
+}
 
   if (isError) {
     return (

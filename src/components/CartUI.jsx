@@ -2,7 +2,7 @@ import {
   Box,
   Typography,
   Button,
-  CircularProgress,
+  Skeleton,
   Alert,
 } from "@mui/material";
 
@@ -27,9 +27,41 @@ export default function CartUI({
   };
 
   if (isPending) {
-    return <CircularProgress />;
-  }
+  return (
+    <Box
+      sx={{
+        display: "grid",
+        gridTemplateColumns: {
+          xs: "minmax(0, 1fr)",
+          lg: "minmax(0, 2fr) minmax(0, 1fr)",
+        },
+        gap: { xs: 2, md: 4 },
+        p: { xs: 2, md: 4 },
+        minHeight: "60vh",
+      }}
+    >
+      <Box>
+        <Skeleton width="40%" height={50} />
 
+        {[1, 2, 3].map((item) => (
+          <Skeleton
+            key={item}
+            variant="rounded"
+            animation="wave"
+            height={130}
+            sx={{ mb: 2 }}
+          />
+        ))}
+      </Box>
+
+      <Skeleton
+        variant="rounded"
+        animation="wave"
+        height={300}
+      />
+    </Box>
+  );
+}
   if (isError) {
     return (
       <Alert severity="error">

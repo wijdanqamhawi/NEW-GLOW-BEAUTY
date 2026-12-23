@@ -14,6 +14,7 @@ import {
   Tooltip,
   Drawer,
   Divider,
+  Badge,
 } from "@mui/material";
 
 import DarkModeIcon from "@mui/icons-material/DarkMode";
@@ -21,6 +22,8 @@ import LightModeIcon from "@mui/icons-material/LightMode";
 import LanguageIcon from "@mui/icons-material/Language";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+import useCart from "../hooks/useCart";
 
 import { Link, useNavigate } from "react-router-dom";
 
@@ -32,6 +35,12 @@ export default function Navbar() {
 
   const token = useAuthStore((state) => state.token);
   const logout = useAuthStore((state) => state.logout);
+  const { data: cart } = useCart();
+
+  const cartCount = (cart?.items ?? []).reduce(
+    (total, item) => total + item.count,
+    0
+  );
 
   const mode = useThemeStore((state) => state.mode);
   const toggleMode = useThemeStore((state) => state.toggleMode);
@@ -55,7 +64,6 @@ export default function Navbar() {
 
   if (token) {
     links.push(
-      { path: "/cart", label: "navbar.cart" },
       { path: "/profile", label: "navbar.profile" }
     );
   } else {
@@ -113,8 +121,25 @@ export default function Navbar() {
             </Button>
           )}
         </Box>
+        {token && (
+          <Tooltip title={t("navbar.cart")}>
+            <IconButton
+              component={Link}
+              to="/cart"
+              color="primary"
+              aria-label={`${t("navbar.cart")} (${cartCount})`}
+            >
+              <Badge
+                badgeContent={cartCount}
+                color="primary"
+                showZero
+              >
+                <ShoppingCartOutlinedIcon />
+              </Badge>
+            </IconButton>
+          </Tooltip>
+        )}
 
-      
         <Tooltip
           title={
             language === "en"
@@ -137,7 +162,7 @@ export default function Navbar() {
           </Button>
         </Tooltip>
 
-     
+
         <Tooltip
           title={
             mode === "light"
@@ -162,7 +187,7 @@ export default function Navbar() {
           </IconButton>
         </Tooltip>
 
-     
+
         <IconButton
           color="primary"
           onClick={() => setOpen(true)}

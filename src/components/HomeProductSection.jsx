@@ -1,4 +1,4 @@
-import { Box, Grid, Typography, Button } from "@mui/material";
+import { Box, Typography, Button } from "@mui/material";
 
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -40,28 +40,47 @@ export default function HomeProductSection({
           {title}
         </Typography>
 
-        {categoryId != null && (
-          <Button
-            variant="outlined"
-            onClick={() =>
-              navigate(`/products?categoryId=${categoryId}`)
-            }
-          >
-            {t("home.viewAll")}
-          </Button>
-        )}
+        <Button
+          variant="outlined"
+          onClick={() =>
+            navigate(
+              categoryId != null
+                ? `/products?categoryId=${categoryId}`
+                : "/products"
+            )
+          }
+        >
+          {t("home.viewAll")}
+        </Button>
       </Box>
 
-      <Grid container spacing={{ xs: 2, md: 3 }}>
+      <Box
+        sx={{
+          display: "flex",
+          gap: 2,
+          overflowX: "auto",
+          pb: 2,
+          scrollbarWidth: "thin",
+scrollbarColor: "#B85C83 transparent",
+        }}
+      >
         {products.map((product) => (
-          <Grid
+          <Box
             key={product.id}
-            size={{ xs: 12, sm: 6, md: 4, lg: 3 }}
+            sx={{
+              flexShrink: 0,
+              width: {
+                xs: "75%",
+                sm: "calc((100% - 16px) / 2)",
+                md: "calc((100% - 32px) / 3)",
+                lg: "calc((100% - 64px) / 5)",
+              },
+            }}
           >
             <ProductCard product={product} />
-          </Grid>
+          </Box>
         ))}
-      </Grid>
+      </Box>
     </Box>
   );
 }

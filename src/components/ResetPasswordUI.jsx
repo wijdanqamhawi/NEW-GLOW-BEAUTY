@@ -106,10 +106,10 @@ export default function ResetPasswordUI({
             <Typography
               variant="h5"
               fontWeight={700}
-              textAlign="center"
               color="text.primary"
               sx={{
                 mb: 1,
+                 textAlign: "center",
                 fontSize: { xs: 22, sm: 24 },
               }}
             >
@@ -117,9 +117,9 @@ export default function ResetPasswordUI({
             </Typography>
 
             <Typography
-              textAlign="center"
+          
               color="text.secondary"
-              sx={{ mb: 3, fontSize: 13 }}
+              sx={{ mb: 3, fontSize: 13, textAlign: "center" }}
             >
               {t("resetPassword.subtitle")}
             </Typography>
@@ -225,8 +225,8 @@ export default function ResetPasswordUI({
             </Box>
 
             <Typography
-              textAlign="center"
-              sx={{ mt: 3, fontSize: 13 }}
+             
+              sx={{ mt: 3, fontSize: 13, textAlign: "center" }}
             >
               <Box
                 component={Link}

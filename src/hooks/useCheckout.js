@@ -11,10 +11,14 @@ export default function useCheckout() {
   return useMutation({
     mutationFn: checkout,
 
-    onSuccess: (data, paymentMethod) => {
+    onSuccess: async (data, paymentMethod) => {
       if (data?.success && paymentMethod === "Cash") {
-        return queryClient.invalidateQueries({
+        await queryClient.invalidateQueries({
           queryKey: ["cart"],
+        });
+
+        await queryClient.invalidateQueries({
+          queryKey: ["profile"],
         });
       }
     },

@@ -90,7 +90,7 @@ export default function ProfileLayout() {
 
                         <Typography
                             variant="h6"
-                            textAlign="center"
+                           sx={{ textAlign: "center" }}
                             color="text.primary"
                         >
                             {t("profile.title")}

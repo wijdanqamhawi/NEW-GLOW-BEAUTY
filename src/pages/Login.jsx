@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { loginSchema } from "../validations/authSchemas";
 import useLogin from "../hooks/useLogin";
@@ -30,35 +31,37 @@ export default function Login() {
     mode: "onBlur",
   });
 
-  const onSubmit = async (data) => {
-    setServerError(null);
-    setSuccess(false);
+ const onSubmit = async (data) => {
+  setServerError(null);
+  setSuccess(false);
 
-    try {
-      const response = await loginRequest(data);
+  try {
+    const response = await loginRequest(data);
 
-      if (response?.success === false) {
-        setServerError(t("login.failed"));
-        return;
-      }
-
-      const newToken = response?.accessToken;
-
-      if (!newToken) {
-        setServerError(t("login.tokenNotFound"));
-        return;
-      }
-
-      login(newToken);
-
-      setSuccess(true);
-      navigate("/home", { replace: true });
-
-    } catch (err) {
+    if (response?.success === false) {
       setServerError(t("login.failed"));
+      toast.error(t("login.failed"));
+      return;
     }
-  };
 
+    const newToken = response?.accessToken;
+
+    if (!newToken) {
+      setServerError(t("login.tokenNotFound"));
+      toast.error(t("login.tokenNotFound"));
+      return;
+    }
+
+    login(newToken);
+    toast.success(t("login.success"));
+
+    navigate("/home", { replace: true });
+
+  } catch (err) {
+    setServerError(t("login.failed"));
+    toast.error(t("login.failed"));
+  }
+};
   return (
     <LoginUI
       register={register}

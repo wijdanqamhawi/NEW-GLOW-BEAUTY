@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { registerSchema } from "../validations/authSchemas";
 import useRegister from "../hooks/useRegister";
@@ -27,25 +28,27 @@ export default function Register() {
     mode: "onBlur",
   });
 
-  const onSubmit = async (data) => {
-    setServerError(null);
-    setSuccess(false);
+ const onSubmit = async (data) => {
+  setServerError(null);
+  setSuccess(false);
 
-    try {
-      const response = await registerRequest(data);
+  try {
+    const response = await registerRequest(data);
 
-      if (response?.success === false) {
-        setServerError(t("register.failed"));
-        return;
-      }
-
-      setSuccess(true);
-      navigate("/login");
-
-    } catch {
+    if (response?.success === false) {
       setServerError(t("register.failed"));
+      toast.error(t("register.failed"));
+      return;
     }
-  };
+
+    toast.success(t("register.success"));
+    navigate("/login");
+
+  } catch {
+    setServerError(t("register.failed"));
+    toast.error(t("register.failed"));
+  }
+};
 
   return (
     <RegisterUI

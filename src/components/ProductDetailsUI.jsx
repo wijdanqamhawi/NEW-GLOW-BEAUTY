@@ -22,7 +22,7 @@ export default function ProductDetailsUI({
  if (isPending) {
   return (
     <Container maxWidth="lg" sx={{ py: 6 }}>
-      <Grid container spacing={4} alignItems="center">
+      <Grid container spacing={4} sx={{ alignItems: "center" }}>
         <Grid size={{ xs: 12, md: 6 }}>
           <Skeleton
             variant="rounded"

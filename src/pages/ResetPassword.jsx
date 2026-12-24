@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
 
 import { resetPasswordSchema } from "../validations/authSchemas";
 import useResetPassword from "../hooks/useResetPassword";
@@ -32,25 +33,26 @@ export default function ResetPassword() {
   });
 
   const onSubmit = async (data) => {
-    setServerError(null);
-    setSuccess(false);
+  setServerError(null);
+  setSuccess(false);
 
-    try {
-      const response = await resetPassword(data);
+  try {
+    const response = await resetPassword(data);
 
-      if (response?.success === false) {
-        setServerError(t("resetPassword.failed"));
-        return;
-      }
-
-      setSuccess(true);
-      navigate("/login");
-
-    } catch {
+    if (response?.success === false) {
       setServerError(t("resetPassword.failed"));
+      toast.error(t("resetPassword.failed"));
+      return;
     }
-  };
 
+    toast.success(t("resetPassword.success"));
+    navigate("/login");
+
+  } catch {
+    setServerError(t("resetPassword.failed"));
+    toast.error(t("resetPassword.failed"));
+  }
+};
   return (
     <ResetPasswordUI
       register={register}

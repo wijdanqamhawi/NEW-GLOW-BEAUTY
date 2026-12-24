@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useTranslation } from "react-i18next";
-
+import { toast } from "react-toastify";
 import useSendCode from "../hooks/useSendCode";
 import { sendCodeSchema } from "../validations/authSchemas";
 import SendCodeUI from "../components/SendCodeUI";
@@ -27,25 +27,30 @@ export default function SendCode() {
     mode: "onBlur",
   });
 
-  const onSubmit = async (data) => {
-    setServerError(null);
-    setSuccess(false);
+const onSubmit = async (data) => {
+  setServerError(null);
+  setSuccess(false);
 
-    try {
-      await sendCode(data);
+  try {
+    const response = await sendCode(data);
 
-      setSuccess(true);
-
-      navigate("/reset-password", {
-        state: { email: data.email },
-      });
-    } catch (err) {
-      console.log(err.response);
-
+    if (response?.success === false) {
       setServerError(t("sendCode.failed"));
+      toast.error(t("sendCode.failed"));
+      return;
     }
-  };
 
+    toast.success(t("sendCode.success"));
+
+    navigate("/reset-password", {
+      state: { email: data.email },
+    });
+
+  } catch {
+    setServerError(t("sendCode.failed"));
+    toast.error(t("sendCode.failed"));
+  }
+};
   return (
     <SendCodeUI
       register={register}

@@ -184,6 +184,8 @@
   "cart": {
     "title": "Shopping Cart",
     "empty": "Your cart is empty",
+    "quantityUpdated": "Quantity updated successfully!",
+  
     "shopNow": "Shop Now",
     "loginRequired": "Please login to view your cart",
     "login": "Login",

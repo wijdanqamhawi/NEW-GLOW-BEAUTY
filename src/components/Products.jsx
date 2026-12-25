@@ -1,10 +1,5 @@
-import { useState } from "react";
-import {
-  Box,
-  Grid,
-  Typography,
-  Alert,
-} from "@mui/material";
+import { useState, useEffect } from "react";
+import { Box, Grid, Typography, Alert } from "@mui/material";
 import ProductSkeleton from "./ProductSkeleton";
 
 import { useTranslation } from "react-i18next";
@@ -22,72 +17,78 @@ import ProductSort from "./ProductSort";
 import ProductPagination from "./ProductPagination";
 
 export default function Products() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const categoryId = Number(searchParams.get("categoryId")) || "";
+  const brandId = Number(searchParams.get("brandId")) || "";
+  const subCategoryId = Number(searchParams.get("subCategoryId")) || "";
+  const page = Math.max(1, Number(searchParams.get("page")) || 1);
+  const sortOption = searchParams.get("sort") || "";
+  const appliedSearch = searchParams.get("search") || "";
 
-  const handleCategoryChange = (e) => {
+  const appliedMinPrice = searchParams.get("minPrice") || "";
+  const appliedMaxPrice = searchParams.get("maxPrice") || "";
+  const appliedMinRate = searchParams.get("minRate") || "";
+  const appliedMaxRate = searchParams.get("maxRate") || "";
+
+  const [searchInput, setSearchInput] = useState(appliedSearch);
+  const [minPrice, setMinPrice] = useState(appliedMinPrice);
+  const [maxPrice, setMaxPrice] = useState(appliedMaxPrice);
+  const [minRate, setMinRate] = useState(appliedMinRate);
+  const [maxRate, setMaxRate] = useState(appliedMaxRate);
+  const [filterError, setFilterError] = useState("");
+
+  useEffect(() => {
+    setSearchInput(appliedSearch);
+    setMinPrice(appliedMinPrice);
+    setMaxPrice(appliedMaxPrice);
+    setMinRate(appliedMinRate);
+    setMaxRate(appliedMaxRate);
+    setFilterError("");
+  }, [
+    appliedSearch,
+    appliedMinPrice,
+    appliedMaxPrice,
+    appliedMinRate,
+    appliedMaxRate,
+  ]);
+
+  const updateParams = (values, resetPage = true) => {
     const params = new URLSearchParams(searchParams);
 
-    if (e.target.value === "") {
-      params.delete("categoryId");
-    } else {
-      params.set("categoryId", e.target.value);
+    Object.entries(values).forEach(([key, value]) => {
+      if (value === "" || value === null) {
+        params.delete(key);
+      } else {
+        params.set(key, value);
+      }
+    });
+
+    if (resetPage) {
+      params.delete("page");
     }
 
     setSearchParams(params);
   };
-
-  return (
-    <ProductsContent
-      key={categoryId}
-      categoryId={categoryId}
-      handleCategoryChange={handleCategoryChange}
-    />
-  );
-}
-
-function ProductsContent({ categoryId, handleCategoryChange }) {
-  const { t } = useTranslation();
 
   const {
     data: categories = [],
     isPending: categoriesLoading,
     isError: categoriesError,
   } = useCategories();
+
   const {
     data: brands = [],
     isPending: brandsLoading,
     isError: brandsError,
   } = useBrands(categoryId);
+
   const {
-  data: subCategories = [],
-  isPending: subCategoriesLoading,
-  isError: subCategoriesError,
-} = useSubCategories(categoryId);
-
-const [subCategoryId, setSubCategoryId] = useState("");
-
-  const [brandId, setBrandId] = useState("");
-
-  const [page, setPage] = useState(1);
-  const [sortOption, setSortOption] = useState("");
-
-  const [searchInput, setSearchInput] = useState("");
-  const [appliedSearch, setAppliedSearch] = useState("");
-
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
-  const [minRate, setMinRate] = useState("");
-  const [maxRate, setMaxRate] = useState("");
-  const [filterError, setFilterError] = useState("");
-
-  const [appliedFilters, setAppliedFilters] = useState({
-    minPrice: "",
-    maxPrice: "",
-    minRate: "",
-    maxRate: "",
-  });
+    data: subCategories = [],
+    isPending: subCategoriesLoading,
+    isError: subCategoriesError,
+  } = useSubCategories(categoryId);
 
   const limit = 8;
 
@@ -108,11 +109,11 @@ const [subCategoryId, setSubCategoryId] = useState("");
     selectedSort?.ascending,
     page,
     limit,
-    appliedFilters.minPrice,
-    appliedFilters.maxPrice,
+    appliedMinPrice,
+    appliedMaxPrice,
     appliedSearch,
-    appliedFilters.minRate,
-    appliedFilters.maxRate,
+    appliedMinRate,
+    appliedMaxRate,
     brandId,
     subCategoryId
   );
@@ -122,33 +123,38 @@ const [subCategoryId, setSubCategoryId] = useState("");
   const currentLimit = data?.limit || limit;
   const totalPages = Math.ceil(totalCount / currentLimit);
 
+  const handleCategoryChange = (e) => {
+    updateParams({
+      categoryId: e.target.value,
+      brandId: "",
+      subCategoryId: "",
+    });
+  };
+
+  const handleBrandChange = (e) => {
+    updateParams({ brandId: e.target.value });
+  };
+
+  const handleSubCategoryChange = (e) => {
+    updateParams({ subCategoryId: e.target.value });
+  };
+
+  const handleSortChange = (e) => {
+    updateParams({ sort: e.target.value });
+  };
+
   const handleSearch = (e) => {
     e.preventDefault();
-    setAppliedSearch(searchInput.trim());
-    setPage(1);
+    updateParams({ search: searchInput.trim() });
   };
 
   const handleClearSearch = () => {
     setSearchInput("");
-    setAppliedSearch("");
-    setPage(1);
+    updateParams({ search: "" });
   };
-
-  const handleSortChange = (e) => {
-    setSortOption(e.target.value);
-    setPage(1);
-  };
-  const handleBrandChange = (e) => {
-    setBrandId(e.target.value);
-    setPage(1);
-  };
-  const handleSubCategoryChange = (e) => {
-  setSubCategoryId(e.target.value);
-  setPage(1);
-};
 
   const handlePageChange = (event, value) => {
-    setPage(value);
+    updateParams({ page: value }, false);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -185,14 +191,12 @@ const [subCategoryId, setSubCategoryId] = useState("");
 
     setFilterError("");
 
-    setAppliedFilters({
+    updateParams({
       minPrice,
       maxPrice,
       minRate,
       maxRate,
     });
-
-    setPage(1);
   };
 
   const handleClearFilters = () => {
@@ -202,14 +206,12 @@ const [subCategoryId, setSubCategoryId] = useState("");
     setMaxRate("");
     setFilterError("");
 
-    setAppliedFilters({
+    updateParams({
       minPrice: "",
       maxPrice: "",
       minRate: "",
       maxRate: "",
     });
-
-    setPage(1);
   };
 
   return (
@@ -253,10 +255,10 @@ const [subCategoryId, setSubCategoryId] = useState("");
           brandsLoading={brandsLoading}
           brandsError={brandsError}
           subCategories={subCategories}
-subCategoryId={subCategoryId}
-handleSubCategoryChange={handleSubCategoryChange}
-subCategoriesLoading={subCategoriesLoading}
-subCategoriesError={subCategoriesError}
+          subCategoryId={subCategoryId}
+          handleSubCategoryChange={handleSubCategoryChange}
+          subCategoriesLoading={subCategoriesLoading}
+          subCategoriesError={subCategoriesError}
         />
       </Box>
 
@@ -288,8 +290,8 @@ subCategoriesError={subCategoriesError}
         handleClearFilters={handleClearFilters}
       />
 
-     {isPending ? (
-  <ProductSkeleton count={8} />
+      {isPending ? (
+        <ProductSkeleton count={8} />
       ) : isError ? (
         <Alert severity="error">
           {t("products.loadError")}
